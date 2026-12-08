@@ -13,6 +13,7 @@ def lapor():
         kota = request.form.get("kota")
         cerita = request.form.get("cerita")
         conn = sqlite3.connect("tombol_aman.db")
+        conn.execute(CREATE TABLE IF NOT EXIST laporan (kota TEXT, cerita TEXT)")
         conn.execute("INSERT INTO laporan (kota, cerita) VALUES (?, ?)", (kota, cerita))
         conn.commit()
         conn.close()
