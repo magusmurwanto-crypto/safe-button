@@ -7,7 +7,7 @@ app = Flask(__name__)
 def index():
     return render_template("index.html")
 
-@app.route("/lapor", methods=["GET", "POST"])
+@app.route('/lapor', methods=['post'])
 def lapor():
     if request.method == "POST":
         kota = request.form.get("kota")
@@ -18,7 +18,7 @@ def lapor():
         conn.commit()
         conn.close()
         return "Laporan terkirim. Terima kasih, Anda tidak sendiri."
-    return render_template("lapor.html")
+    return render_template('lapor.html')
 
 @app.route("/edukasi")
 def edukasi():
