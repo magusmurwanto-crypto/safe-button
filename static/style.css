@@ -1,14 +1,6 @@
 .aman-box {
   background-color: black;
-  background-image: url('logo.jpg');
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
-  padding: 40px 20px;
-  min-height: 300px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  padding: 20px;
   border-radius: 14px;
   border: 2px solid #f59e0b;
   color: white;
