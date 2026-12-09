@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Game Motor Balap NUSABAYA</title>
+<style>
+body{margin:0;background:#111;color:white;font-family:sans-serif;text-align:center;overflow:hidden}
+h2{margin:10px 0 0}
+#jalan{position:relative;width:300px;height:500px;background:#333;margin:10px auto;border-left:4px dashed yellow;border-right:4px dashed yellow;overflow:hidden;border-radius:10px}
+#motor{position:absolute;bottom:20px;left:125px;font-size:50px;transition:left 0.1s}
+.mobil{position:absolute;font-size:45px}
+#skor{font-size:20px;font-weight:bold}
+button{padding:15px 25px;font-size:20px;border:none;border-radius:10px;margin:5px;background:#f59e0b;font-weight:bold}
+#btnMulai{background:red;color:white}
+</style>
+</head>
+<body>
+<h2>🏍️ MOTOR BALAP NUSABAYA</h2>
+<p id="skor">Skor: 0 | Nyawa: 3</p>
+<div id="jalan">
+<div id="motor">🏍️</div>
+</div>
+<br>
+<button onclick="kiri()">⬅️ KIRI</button>
+<button id="btnMulai" onclick="mulai()">▶️ MULAI</button>
+<button onclick="kanan()">KANAN ➡️</button>
+<p>Geser jari di jalan juga bisa!</p>
+
+<script>
+let motor = document.getElementById('motor');
+let jalan = document.getElementById('jalan');
+let skorEl = document.getElementById('skor');
+let pos = 125, skor = 0, nyawa = 3, jalanGame = false, interval;
+
+function kiri(){ pos = Math.max(0, pos-50); motor.style.left = pos+'px'; }
+function kanan(){ pos = Math.min(250, pos+50); motor.style.left = pos+'px'; }
+
+jalan.addEventListener('touchmove', function(e){
+  let r = jalan.getBoundingClientRect();
+  let x = e.touches[0].clientX - r.left - 25;
+  pos = Math.max(0, Math.min(250, x));
+  motor.style.left = pos+'px';
+});
+
+function mulai(){
+  if(jalanGame) return;
+  jalanGame = true; skor = 0; nyawa = 3; pos = 125;
+  motor.style.left = pos+'px';
+  document.querySelectorAll('.mobil').forEach(m=>m.remove());
+  interval = setInterval(()=>{
+    skor++; skorEl.innerText = 'Skor: '+skor+' | Nyawa: '+nyawa;
+    if(skor % 20 == 0){
+      let m = document.createElement('div');
+      m.className='mobil'; m.innerText='🚗';
+      m.style.left = Math.floor(Math.random()*6)*50+'px';
+      m.style.top = '-50px';
+      jalan.appendChild(m);
+      let jatuh = setInterval(()=>{
+        let t = parseInt(m.style.top) + 5 + skor/50;
+        m.style.top = t+'px';
+        let ml = parseInt(m.style.left);
+        if(t > 400 && t < 480 && Math.abs(ml-pos) < 40){
+          nyawa--; skorEl.innerText='Skor: '+skor+' | Nyawa: '+nyawa;
+          m.remove(); clearInterval(jatuh);
+          if(nyawa<=0){ alert('GAME OVER! Skor kamu: '+skor); clearInterval(interval); jalanGame=false; }
+        }
+        if(t>520){ m.remove(); clearInterval(jatuh); }
+      }, 30);
+    }
+  }, 100);
+}
+</script>
+</body>
+</html>
