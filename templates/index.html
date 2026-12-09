@@ -1,13 +1,20 @@
 <!DOCTYPE html>
 <html>
-<head><title>Tombol Panik</title></head>
-<body style="text-align:center; font-family:sans-serif; padding:30px">
-<h1>BUTUH BANTUAN?</h1>
-<p>Tekan tombol di bawah kalau dalam bahaya.</p>
+<head>
+<title>Tombol Panik</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body style="text-align:center; font-family:sans-serif; padding:30px; background:black; color:white;">
+<h2>Tombol Panik</h2>
+<p>Tekan tombol merah di bawah kalau dalam bahaya</p>
+
+<div class="aman-box">
 <form action="/lapor" method="post">
 <input type="hidden" name="lokasi" value="Lokasi belum diketahui">
-<button type="submit" style="width:200px;height:200px;border-radius:50%;background:red;color:white;font-size:24px;border:none">TOMBOL PANIK</button>
+<button type="submit" style="width:200px; height:200px; border-radius:50%; background:red; color:white; font-size:20px; border:none;">PANIK</button>
 </form>
-<p style="margin-top:20px;color:grey">Kamu tidak sendiri.</p>
+</div>
+
+<p style="margin-top:20px; color:gray;">Kamu tidak sendiri</p>
 </body>
 </html>
