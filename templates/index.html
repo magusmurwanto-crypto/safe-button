@@ -4,19 +4,24 @@
 <title>Tombol Panik</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body style="text-align:center; font-family:sans-serif; padding:30px; background:black; color:white;">
-<h2>Tombol Panik</h2>
-<p>Tekan tombol merah di bawah kalau dalam bahaya</p>
-
-<div class="aman-box">
-<img src="{{ url_for('static', filename='logo.jpg') }}" style="width:100%; max-width:300px; border-radius:12px; margin-bottom:20px;">
-<br>
-<form action="/lapor" method="post">
-<input type="hidden" name="lokasi" value="Lokasi belum diketahui">
-<button type="submit" style="width:200px; height:200px; border-radius:50%; background:red; color:white; font-size:20px; border:none;">PANIK</button>
-</form>
+<body>
+<div class="container">
+  <div class="logo-area">
+    <img class="logo" src="{{ url_for('static', filename='logo.jpg') }}">
+  </div>
+  <div class="button-area">
+    <div style="text-align:center;">
+      <h2>Tombol Panik</h2>
+      <p>Tekan tombol merah di bawah kalau dalam bahaya</p>
+      <div class="aman-box">
+        <form action="/lapor" method="post">
+          <input type="hidden" name="lokasi" value="Lokasi belum diketahui">
+          <button type="submit" class="panik">PANIK</button>
+        </form>
+      </div>
+      <p style="margin-top:20px; color:gray;">Kamu tidak sendiri</p>
+    </div>
+  </div>
 </div>
-
-<p style="margin-top:20px; color:gray;">Kamu tidak sendiri</p>
 </body>
 </html>
