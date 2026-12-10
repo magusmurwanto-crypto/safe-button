@@ -4,19 +4,19 @@
 <title>Laporan Terkirim</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body style="text-align:center; font-family:sans-serif; padding:30px; background:black; color:white;">
-<h2>Laporan Berhasil Terkirim!</h2>
-<p>Bantuan sedang dalam perjalanan. Tetap tenang ya.</p>
-
-<div class="aman-box">
-<img src="{{ url_for('static', filename='logo.jpg') }}" style="width:100%; max-width:300px; border-radius:12px; margin-bottom:20px;">
-<br>
-<p style="font-size:50px;">✅</p>
-<p>Lokasi kamu sudah terkirim.</p>
-<p style="color:gray; font-size:14px;">Tetap di tempat yang aman, jangan panik.</p>
-<a href="/" style="display:inline-block; margin-top:15px; padding:10px 20px; background:#f59e0b; color:black; text-decoration:none; border-radius:10px; font-weight:bold;">Kembali</a>
+<body>
+<div class="container">
+  <div class="logo-area">
+    <img class="logo" src="{{ url_for('static', filename='logo.jpg') }}">
+  </div>
+  <div class="button-area">
+    <div style="text-align:center; padding:20px;">
+      <div style="font-size:100px;">✅</div>
+      <h1 style="font-size:40px;">Laporan Berhasil Terkirim!</h1>
+      <p style="font-size:22px;">Bantuan sedang dalam perjalanan.<br>Tetap tenang, kami segera datang.</p>
+      <a href="/" style="display:inline-block; margin-top:20px; padding:15px 30px; background:red; color:white; text-decoration:none; border-radius:10px; font-size:20px; font-weight:bold;">KEMBALI</a>
+    </div>
+  </div>
 </div>
-
-<p style="margin-top:20px; color:gray;">Kamu tidak sendiri</p>
 </body>
 </html>
