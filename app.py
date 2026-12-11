@@ -6,7 +6,7 @@ app = Flask(__name__)
 def index():
     return render_template('index.html')
 
-@app.route('/lapor', methods=['POST'])
+@app.route('/lapor', methods=['GET' 'POST'])
 def lapor():
     return render_template('lapor.html')
 
