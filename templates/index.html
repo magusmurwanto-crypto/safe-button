@@ -1,8 +1,19 @@
-DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
-<title>Tombol Panik</title>
+<title>NUSABAYA - Login</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+.form-box { width: 90%; max-width: 400px; text-align: left; }
+.form-box h2 { text-align: center; font-size: 32px; margin-bottom: 5px; }
+.form-box p { text-align: center; color: #555; }
+.tab { display: flex; margin: 20px 0; background: #eee; border-radius: 10px; padding: 5px; }
+.tab button { flex: 1; padding: 12px; border: none; border-radius: 8px; font-weight: bold; font-size: 18px; cursor: pointer; background: transparent; }
+.tab button.active { background: red; color: white; }
+input { width: 100%; padding: 14px; margin: 8px 0; border: 1px solid #ccc; border-radius: 10px; font-size: 16px; box-sizing: border-box; }
+.btn-masuk { width: 100%; padding: 15px; background: red; color: white; border: none; border-radius: 10px; font-size: 20px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+#lokasi-info { text-align:center; font-size:14px; color:green; margin-top:10px; }
+</style>
 </head>
 <body>
 <div class="container">
@@ -10,18 +21,74 @@ DOCTYPE html>
     <img class="logo" src="{{ url_for('static', filename='logo.jpg') }}">
   </div>
   <div class="button-area">
-    <div style="text-align:center;">
-      <h2>Tombol Panik</h2>
-      <p>Tekan tombol merah di bawah kalau dalam bahaya</p>
-      <div class="aman-box">
-        <form action="/lapor" method="post">
-          <input type="hidden" name="lokasi" value="Lokasi belum diketahui">
-          <button type="submit" class="panik">PANIK</button>
-        </form>
+    <div class="form-box">
+      <h2>Selamat Datang di NUSABAYA</h2>
+      <p>Silakan Login / Daftar untuk Melapor</p>
+
+      <div class="tab">
+        <button id="btnLogin" class="active" onclick="showLogin()">LOGIN</button>
+        <button id="btnReg" onclick="showReg()">REGISTER</button>
       </div>
-      <p style="margin-top:20px; color:gray;">Kamu tidak sendiri</p>
+
+      <!-- LOGIN -->
+      <div id="formLogin">
+        <label>Username</label>
+        <input type="text" id="loginUser" placeholder="Masukkan Username">
+        <label>Password</label>
+        <input type="password" placeholder="Masukkan Password">
+        <button class="btn-masuk" onclick="loginLacak()">MASUK & LACAK LOKASI</button>
+        <p id="lokasi-info"></p>
+      </div>
+
+      <!-- REGISTER -->
+      <div id="formReg" style="display:none;">
+        <label>Username</label>
+        <input type="text" placeholder="Buat Username">
+        <label>Nomor Pasport</label>
+        <input type="text" placeholder="Nomor NIK / KTP">
+        <label>Password</label>
+        <input type="password" placeholder="Buat Password">
+        <button class="btn-masuk">DAFTAR</button>
+      </div>
     </div>
   </div>
 </div>
+
+<script>
+function showLogin(){
+  document.getElementById('formLogin').style.display='block';
+  document.getElementById('formReg').style.display='none';
+  document.getElementById('btnLogin').classList.add('active');
+  document.getElementById('btnReg').classList.remove('active');
+}
+function showReg(){
+  document.getElementById('formLogin').style.display='none';
+  document.getElementById('formReg').style.display='block';
+  document.getElementById('btnLogin').classList.remove('active');
+  document.getElementById('btnReg').classList.add('active');
+}
+
+// INI BUAT LACAK LOKASI PAS LOGIN - BERLAKU DI SELURUH DUNIA!
+function loginLacak(){
+  document.getElementById('lokasi-info').innerText = "Sedang melacak lokasi... Mohon Izinkan Lokasi...";
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var lat = pos.coords.latitude;
+      var lng = pos.coords.longitude;
+      // Simpan lokasi
+      localStorage.setItem('lat', lat);
+      localStorage.setItem('lng', lng);
+      localStorage.setItem('username', document.getElementById('loginUser').value);
+      document.getElementById('lokasi-info').innerText = "Lokasi Ketangkap! Lat: " + lat + ", Lng: " + lng + " - Masuk...";
+      setTimeout(function(){ window.location.href='/lapor'; }, 1500);
+    }, function(){
+      alert("Lokasi ditolak, tapi tetap masuk ya!");
+      window.location.href='/lapor';
+    });
+  } else {
+    window.location.href='/lapor';
+  }
+}
+</script>
 </body>
 </html>
