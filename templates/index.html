@@ -4,20 +4,19 @@
 <title>NUSABAYA - Login</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 <style>
-.form-box { width: 92%; max-width: 400px; text-align: left; }
-.form-box h2 { text-align: center; font-size: 24px; margin: 0; }
-.form-box p { text-align: center; color: #555; font-size: 14px; margin: 5px 0; }
-.tab { display: flex; margin: 10px 0; background: #eee; border-radius: 10px; padding: 4px; }
-.tab button { flex: 1; padding: 10px; border: none; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer; background: transparent; }
+.form-box { width: 92%; max-width: 400px; text-align: left; padding-bottom: 20px; }
+.form-box h2 { text-align: center; font-size: 19px; margin: 0; line-height:1.2; }
+.form-box p { text-align: center; color: #555; font-size: 11px; margin: 2px 0; }
+.tab { display: flex; margin: 6px 0; background: #eee; border-radius: 10px; padding: 3px; }
+.tab button { flex: 1; padding: 7px; border: none; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; background: transparent; }
 .tab button.active { background: red; color: white; }
-.pilih-id { display: flex; gap: 8px; margin: 6px 0; }
-.pilih-id button { flex: 1; padding: 10px; border: 2px solid #ccc; border-radius: 8px; font-weight: bold; background: white; cursor: pointer; }
+.pilih-id { display: flex; gap: 8px; margin: 4px 0; }
+.pilih-id button { flex: 1; padding: 7px; border: 2px solid #ccc; border-radius: 8px; font-weight: bold; background: white; cursor: pointer; font-size:13px; }
 .pilih-id button.active { background: #007bff; color: white; border-color: #007bff; }
-label { font-size: 15px; font-weight: bold; display: block; margin-top: 6px; }
-input { width: 100%; padding: 9px; margin: 2px 0; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; box-sizing: border-box; display: block; }
-.btn-masuk { width: 100%; padding: 13px; background: red; color: white; border: none; border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 12px; }
-.button-area { overflow-y: auto !important; padding: 10px !important; display: flex; align-items: flex-start; }
-#lokasi-info { text-align:center; font-size:13px; color:green; margin-top:8px; }
+label { font-size: 13px; font-weight: bold; display: block; margin-top: 3px; }
+input { width: 100%; padding: 6px 8px; margin: 1px 0; border: 1px solid #ccc; border-radius: 8px; font-size: 13px; display: block; }
+.btn-masuk { width: 100%; padding: 10px; background: red; color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 8px; }
+#lokasi-info { text-align:center; font-size:11px; color:green; margin-top:5px; }
 </style>
 </head>
 <body>
@@ -33,7 +32,6 @@ input { width: 100%; padding: 9px; margin: 2px 0; border: 1px solid #ccc; border
         <button id="btnLogin" class="active" onclick="showLogin()">LOGIN</button>
         <button id="btnReg" onclick="showReg()">REGISTER</button>
       </div>
-
       <div id="formLogin">
         <label>Username</label>
         <input type="text" id="loginUser" placeholder="Masukkan Username">
@@ -42,78 +40,29 @@ input { width: 100%; padding: 9px; margin: 2px 0; border: 1px solid #ccc; border
         <button class="btn-masuk" onclick="loginLacak()">MASUK & LACAK LOKASI</button>
         <p id="lokasi-info"></p>
       </div>
-
       <div id="formReg" style="display:none;">
         <label>Username</label>
         <input type="text" placeholder="Buat Username">
-
         <label>Daftar Pakai:</label>
         <div class="pilih-id">
           <button type="button" id="btnPasport" class="active" onclick="pilihPasport()">PASPORT</button>
           <button type="button" id="btnNIK" onclick="pilihNIK()">NIK</button>
         </div>
-
-        <div id="fieldPasport">
-          <label>Nomor Pasport</label>
-          <input type="text" placeholder="Isi Nomor Pasport">
-        </div>
-        <div id="fieldNIK" style="display:none;">
-          <label>NIK</label>
-          <input type="text" placeholder="Isi Nomor NIK / KTP">
-        </div>
-
+        <div id="fieldPasport"><label>Nomor Pasport</label><input type="text" placeholder="Isi Nomor Pasport"></div>
+        <div id="fieldNIK" style="display:none;"><label>NIK</label><input type="text" placeholder="Isi Nomor NIK / KTP"></div>
         <label>Password</label>
         <input type="password" placeholder="Buat Password">
         <button class="btn-masuk">DAFTAR</button>
-        <p style="font-size:12px; color:#777;">Bisa pilih mau daftar pakai Pasport atau NIK ya!</p>
       </div>
     </div>
   </div>
 </div>
 <script>
-function showLogin(){
-  document.getElementById('formLogin').style.display='block';
-  document.getElementById('formReg').style.display='none';
-  document.getElementById('btnLogin').classList.add('active');
-  document.getElementById('btnReg').classList.remove('active');
-}
-function showReg(){
-  document.getElementById('formLogin').style.display='none';
-  document.getElementById('formReg').style.display='block';
-  document.getElementById('btnLogin').classList.remove('active');
-  document.getElementById('btnReg').classList.add('active');
-}
-function pilihPasport(){
-  document.getElementById('fieldPasport').style.display='block';
-  document.getElementById('fieldNIK').style.display='none';
-  document.getElementById('btnPasport').classList.add('active');
-  document.getElementById('btnNIK').classList.remove('active');
-}
-function pilihNIK(){
-  document.getElementById('fieldPasport').style.display='none';
-  document.getElementById('fieldNIK').style.display='block';
-  document.getElementById('btnPasport').classList.remove('active');
-  document.getElementById('btnNIK').classList.add('active');
-}
-function loginLacak(){
-  document.getElementById('lokasi-info').innerText = "Sedang melacak lokasi... Mohon Izinkan Lokasi...";
-  if (navigator.geolocation) {
-    navigator.geolocation.getCurrentPosition(function(pos){
-      var lat = pos.coords.latitude;
-      var lng = pos.coords.longitude;
-      localStorage.setItem('lat', lat);
-      localStorage.setItem('lng', lng);
-      localStorage.setItem('username', document.getElementById('loginUser').value);
-      document.getElementById('lokasi-info').innerText = "Lokasi Ketangkap! Lat: " + lat + ", Lng: " + lng + " - Masuk...";
-      setTimeout(function(){ window.location.href='/lapor'; }, 1500);
-    }, function(){
-      alert("Lokasi ditolak, tapi tetap masuk ya!");
-      window.location.href='/lapor';
-    });
-  } else {
-    window.location.href='/lapor';
-  }
-}
+function showLogin(){ document.getElementById('formLogin').style.display='block'; document.getElementById('formReg').style.display='none'; document.getElementById('btnLogin').classList.add('active'); document.getElementById('btnReg').classList.remove('active'); }
+function showReg(){ document.getElementById('formLogin').style.display='none'; document.getElementById('formReg').style.display='block'; document.getElementById('btnLogin').classList.remove('active'); document.getElementById('btnReg').classList.add('active'); }
+function pilihPasport(){ document.getElementById('fieldPasport').style.display='block'; document.getElementById('fieldNIK').style.display='none'; document.getElementById('btnPasport').classList.add('active'); document.getElementById('btnNIK').classList.remove('active'); }
+function pilihNIK(){ document.getElementById('fieldPasport').style.display='none'; document.getElementById('fieldNIK').style.display='block'; document.getElementById('btnPasport').classList.remove('active'); document.getElementById('btnNIK').classList.add('active'); }
+function loginLacak(){ document.getElementById('lokasi-info').innerText="Sedang melacak lokasi..."; if(navigator.geolocation){ navigator.geolocation.getCurrentPosition(function(pos){ localStorage.setItem('lat',pos.coords.latitude); localStorage.setItem('lng',pos.coords.longitude); localStorage.setItem('username',document.getElementById('loginUser').value); document.getElementById('lokasi-info').innerText="Lokasi Ketangkap! Masuk..."; setTimeout(function(){ window.location.href='/lapor'; },1200); }, function(){ window.location.href='/lapor'; }); } else { window.location.href='/lapor'; } }
 </script>
 </body>
 </html>
