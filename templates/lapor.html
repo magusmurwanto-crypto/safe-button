@@ -14,9 +14,26 @@
       <div style="font-size:100px;">✅</div>
       <h1 style="font-size:40px;">Laporan Berhasil Terkirim!</h1>
       <p style="font-size:22px;">Bantuan sedang dalam perjalanan.<br>Tetap tenang, kami segera datang.</p>
-      <a href="/" style="display:inline-block; margin-top:20px; padding:15px 30px; background:red; color:white; text-decoration:none; border-radius:10px; font-size:20px; font-weight:bold;">KEMBALI</a>
+      <p id="lokasi-text" style="font-size:16px; color:#555;"></p>
+      <button onclick="kirim()" style="padding:15px 30px; background:#25D366; color:white; border:none; border-radius:10px; font-size:20px; font-weight:bold; cursor:pointer; margin-top:10px;">KIRIM KE NOMOR AYAH 📲</button>
+      <br>
+      <a href="/" style="display:inline-block; margin-top:15px; color:red; font-weight:bold;">KEMBALI</a>
     </div>
   </div>
 </div>
+<script>
+var lat = localStorage.getItem('lat');
+var lng = localStorage.getItem('lng');
+var user = localStorage.getItem('username') || "User";
+if(lat && lng){
+  document.getElementById('lokasi-text').innerText = "Lokasi: " + lat + ", " + lng;
+}
+function kirim(){
+  var nomorAyah = "6282322025693";
+  var maps = "https://www.google.com/maps?q=" + lat + "," + lng;
+  var pesan = "🚨 DARURAT NUSABAYA!%0AUsername: " + user + "%0ALokasi: " + lat + ", " + lng + "%0AMaps: " + maps + "%0AMohon segera dibantu!";
+  window.open("https://wa.me/" + nomorAyah + "?text=" + pesan, "_blank");
+}
+</script>
 </body>
 </html>
