@@ -1,111 +1,384 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAFE BUTTON</title>
+<title>NUSABAYA - SAFE BUTTON</title>
 <style>
-*{box-sizing:border-box}
-body{font-family:Arial;text-align:center;background:#f2f2f2;padding:15px;margin:0}
-.card{background:white;padding:20px;border-radius:15px;max-width:430px;margin:auto;box-shadow:0 2px 10px #ccc}
-.header-kiri-kanan{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.header-kiri-kanan img{width:70px;height:auto;flex-shrink:0}
-.header-kiri-kanan h2{margin:0;font-size:22px;flex:1}
-input{width:90%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
-button{width:95%;padding:13px;margin:8px 0;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
-.btn-merah{background:#e11d48;color:white}
-.btn-hijau{background:#16a34a;color:white}
-.btn-abu{background:#e5e7eb}
-#hal-panik{display:none}
-#tombol-panik{width:190px;height:190px;border-radius:50%;background:#e11d48;color:white;font-size:20px;border:5px solid #881337}
+    * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-/* KALAU DITEGAKIN / PORTRAIT - BIAR NGGAK KEPOTONG */
-@media (orientation: portrait), (max-width: 500px) {
-  .card{padding:15px;max-width:95vw}
-  .header-kiri-kanan img{width:48px}
-  .header-kiri-kanan h2{font-size:18px}
-  #tombol-panik{width:160px;height:160px;font-size:17px}
-}
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: white;
+    color: #111;
+  }
+
+  /* ================= WRAP UTAMA ================= */
+  .wrap {
+    display: flex;
+    min-height: 100vh;
+    background-color: white;
+    width: 100%;
+  }
+
+  /* ================= KIRI - LOGO ================= */
+  .kiri {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background-color: white;
+  }
+
+  .kiri img {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    display: block;
+  }
+
+  /* ================= KANAN - LOGIN ================= */
+  .kanan {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 30px;
+    max-width: 600px;
+    width: 100%;
+    margin: auto;
+  }
+
+  .kanan h2 {
+    margin: 5px 0;
+    font-size: 24px;
+    text-align: center;
+    font-weight: bold;
+  }
+
+  .kanan p {
+    font-size: 13px;
+    text-align: center;
+    color: #555;
+    margin: 5px 0 15px 0;
+  }
+
+  .kanan label {
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 5px;
+    display: block;
+  }
+
+  /* ================= TAB LOGIN / REGISTER ================= */
+  .tab {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0;
+  }
+
+  .tab button {
+    flex: 1;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
+  }
+
+  .aktif {
+    background-color: #e11d48;
+    color: white;
+  }
+
+  .nonaktif {
+    background-color: #eeeeee;
+    color: #333;
+  }
+
+  /* ================= INPUT ================= */
+  input {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+  }
+
+  input:focus {
+    border-color: #e11d48;
+  }
+
+  /* ================= TOMBOL ================= */
+  .btn-merah {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: #e11d48;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  .btn-hijau {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: #16a34a;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  .btn-abu {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background-color: #eeeeee;
+    color: #333;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  /* ================= HALAMAN PANIK ================= */
+  #hal-panik {
+    display: none;
+  }
+
+  #tombol-panik {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background-color: #e11d48;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    border: 5px solid #881337;
+    cursor: pointer;
+    margin: 15px auto;
+    display: block;
+  }
+
+  #status-panik {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #e11d48;
+  }
+
+  #pesan {
+    color: red;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  #lokasi-info {
+    font-size: 12px;
+    color: #666;
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  /* =====================================================
+     KALAU DITEGAKIN / PORTRAIT -> JADI ATAS BAWAH
+     LOGO TETAP GEDE 320px, NGGAK KEPOTONG
+  ===================================================== */
+  @media (orientation: portrait), (max-width: 700px) {
+    .wrap {
+      flex-direction: column;
+      min-height: auto;
+    }
+
+    .kiri {
+      padding: 20px 20px 5px 20px;
+    }
+
+    .kiri img {
+      max-width: 320px;
+    }
+
+    .kanan {
+      padding: 5px 25px 20px 25px;
+    }
+
+    .kanan h2 {
+      font-size: 20px;
+    }
+
+    #tombol-panik {
+      width: 165px;
+      height: 165px;
+      font-size: 17px;
+    }
+  }
+
+  /* =====================================================
+     KALAU DITIDURIN / LANDSCAPE -> KIRI KANAN
+  ===================================================== */
+  @media (orientation: landscape) {
+    .wrap {
+      flex-direction: row;
+    }
+
+    .kiri img {
+      max-width: 420px;
+    }
+  }
 </style>
 </head>
 <body>
 
-<div class="card" id="hal-login">
-  <div class="header-kiri-kanan">
-    <img src="/static/logo.jpg">
-    <h2>SAFE BUTTON</h2>
-    <img src="/static/logo.jpg">
-  </div>
-  <p>Silahkan Login / Daftar Dulu</p>
-  <button type="button" class="btn-abu" onclick="showTab('login')">LOGIN</button>
-  <button type="button" class="btn-abu" onclick="showTab('register')">REGISTER</button>
-
-  <div id="tab-login">
-    <input type="text" id="loginUser" placeholder="Masukkan Username">
-    <input type="password" id="loginPass" placeholder="Masukkan Password">
-    <button type="button" class="btn-merah" onclick="loginLacak()">MASUK</button>
+<!-- =====================================================
+     HALAMAN 1 : LOGIN / REGISTER
+===================================================== -->
+<div class="wrap" id="hal-login">
+  <!-- KIRI : LOGO GEDE -->
+  <div class="kiri">
+    <img src="/static/logo.jpg" alt="Logo NUSABAYA">
   </div>
 
-  <div id="tab-register" style="display:none">
-    <input type="text" id="regUser" placeholder="Buat Username">
-    <input type="password" id="regPass" placeholder="Buat Password">
-    <button type="button" class="btn-hijau" onclick="daftarMasuk()">DAFTAR</button>
+  <!-- KANAN : FORM LOGIN -->
+  <div class="kanan">
+    <h2>Selamat Datang di NUSABAYA</h2>
+    <p>Silahkan Login / Daftar untuk Melapor</p>
+
+    <div class="tab">
+      <button type="button" id="btnLogin" class="aktif" onclick="showTab('login')">LOGIN</button>
+      <button type="button" id="btnReg" class="nonaktif" onclick="showTab('register')">REGISTER</button>
+    </div>
+
+    <!-- TAB LOGIN -->
+    <div id="tab-login">
+      <label>Username</label>
+      <input type="text" id="loginUser" placeholder="Agus" autocomplete="username">
+      <label>Password</label>
+      <input type="password" id="loginPass" placeholder="********" autocomplete="current-password">
+      <button type="button" class="btn-merah" onclick="loginLacak()">MASUK & LACAK LOKASI</button>
+      <p id="lokasi-info"></p>
+    </div>
+
+    <!-- TAB REGISTER -->
+    <div id="tab-register" style="display:none">
+      <label>Username</label>
+      <input type="text" id="regUser" placeholder="Buat Username" autocomplete="username">
+      <label>Password</label>
+      <input type="password" id="regPass" placeholder="Buat Password" autocomplete="new-password">
+      <button type="button" class="btn-hijau" onclick="daftarMasuk()">DAFTAR</button>
+    </div>
+
+    <p id="pesan"></p>
   </div>
-  <p id="pesan" style="color:red"></p>
 </div>
 
-<div class="card" id="hal-panik">
-  <div class="header-kiri-kanan">
-    <img src="/static/logo.jpg">
-    <h2>HALO, <span id="nama-user"></span>!</h2>
-    <img src="/static/logo.jpg">
+<!-- =====================================================
+     HALAMAN 2 : TOMBOL PANIK
+===================================================== -->
+<div class="wrap" id="hal-panik">
+  <!-- KIRI : LOGO GEDE -->
+  <div class="kiri">
+    <img src="/static/logo.jpg" alt="Logo NUSABAYA">
   </div>
-  <p>Kamu sudah LOGIN. Kalau darurat, tekan tombol di bawah!</p>
-  <button type="button" id="tombol-panik" onclick="kirimPanik()">KIRIM<br>LAPORAN<br>DARURAT</button>
-  <p id="status-panik"></p>
-  <button type="button" class="btn-abu" onclick="logout()">LOGOUT</button>
+
+  <!-- KANAN : TOMBOL PANIK  -->
+  <div class="kanan" style="text-align:center; align-items:center;">
+    <h2>HALO, <span id="nama-user"></span>!</h2>
+    <p>Kamu sudah LOGIN. Kalau darurat, tekan tombol di bawah!</p>
+    <button type="button" id="tombol-panik" onclick="kirimPanik()">KIRIM<br>LAPORAN<br>DARURAT</button>
+    <p id="status-panik"></p>
+    <p id="lokasi-panik" style="font-size:12px; color:#666;"></p>
+    <button type="button" class="btn-abu" onclick="logout()">LOGOUT</button>
+  </div>
 </div>
 
 <script>
-function showTab(t){
-  document.getElementById('tab-login').style.display = (t==='login' ? 'block' : 'none');
-  document.getElementById('tab-register').style.display = (t==='register' ? 'block' : 'none');
-}
-function daftarMasuk(){
-  var u = document.getElementById('regUser').value.trim();
-  var p = document.getElementById('regPass').value.trim();
-  if(u==="" || p===""){ document.getElementById('pesan').innerText="Isi Username dan Password dulu ya!"; return; }
-  localStorage.setItem('username', u);
-  localStorage.setItem('password', p);
-  alert("Pendaftaran Berhasil! Selamat Datang, " + u + "!");
-  masukPanik(u);
-}
-function loginLacak(){
-  var u = document.getElementById('loginUser').value.trim();
-  var p = document.getElementById('loginPass').value.trim();
-  var userSimpan = localStorage.getItem('username');
-  var passSimpan = localStorage.getItem('password');
-  if(u!=="" && u===userSimpan && p===passSimpan){
-    alert("Login Berhasil! Selamat Datang, " + u + "!");
-    masukPanik(u);
-  } else {
-    document.getElementById('pesan').innerText="Username atau Password Salah!";
-    alert("Username atau Password Salah!");
+
+  function showTab(t) {
+    document.getElementById('tab-login').style.display = (t === 'login' ? 'block' : 'none');
+    document.getElementById('tab-register').style.display = (t === 'register' ? 'block' : 'none');
+    document.getElementById('btnLogin').className = (t === 'login' ? 'aktif' : 'nonaktif');
+    document.getElementById('btnReg').className = (t === 'register' ? 'aktif' : 'nonaktif');
   }
-}
-function masukPanik(u){
-  document.getElementById('hal-login').style.display='none';
-  document.getElementById('hal-panik').style.display='block';
-  document.getElementById('nama-user').innerText=u;
-}
-function kirimPanik(){
-  document.getElementById('status-panik').innerText="Laporan Darurat Terkirim! Tunggu Bantuan!";
-  alert("Laporan Darurat Terkirim!");
-}
-function logout(){
-  document.getElementById('hal-panik').style.display='none';
-  document.getElementById('hal-login').style.display='block';
-}
+  
+  function daftarMasuk() {
+    var u = document.getElementById('regUser').value.trim();
+    var p = document.getElementById('regPass').value.trim();
+
+    if (u === "" || p === "") {
+      document.getElementById('pesan').innerText = "Isi Username dan Password dulu ya!";
+      return;
+    }
+
+    localStorage.setItem('username', u);
+    localStorage.setItem('password', p);
+
+    alert("Pendaftaran Berhasil! Selamat Datang, " + u + "!");
+    masukPanik(u);
+  }
+
+  function loginLacak() {
+    var u = document.getElementById('loginUser').value.trim();
+    var p = document.getElementById('loginPass').value.trim();
+
+    var userSimpan = localStorage.getItem('username');
+    var passSimpan = localStorage.getItem('password');
+
+    if (u !== "" && u === userSimpan && p === passSimpan) {
+      alert("Login Berhasil! Selamat Datang, " + u + "!");
+      lacakLokasi();
+      masukPanik(u);
+    } else {
+      document.getElementById('pesan').innerText = "Username atau Password Salah!";
+      alert("Username atau Password Salah!");
+    }
+  }
+
+  function lacakLokasi() {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(function(pos) {
+        var lat = pos.coords.latitude;
+        var lon = pos.coords.longitude;
+        document.getElementById('lokasi-info').innerText = "Lokasi terdeteksi: " + lat + ", " + lon;
+        document.getElementById('lokasi-panik').innerText = "Lokasi kamu: " + lat + ", " + lon;
+        localStorage.setItem('lat', lat);
+        localStorage.setItem('lon', lon);
+      }, function() {
+        document.getElementById('lokasi-info').innerText = "Izin lokasi ditolak, tetap bisa login.";
+      });
+    }
+  }
+
+  function masukPanik(u) {
+    document.getElementById('hal-login').style.display = 'none';
+    document.getElementById('hal-panik').style.display = 'flex';
+    document.getElementById('nama-user').innerText = u;
+  }
+
+  function kirimPanik() {
+    document.getElementById('status-panik').innerText = "Laporan Darurat Terkirim! Tunggu Bantuan!";
+    alert("Laporan Darurat Terkirim!");
+  }
+
+  function logout() {
+    document.getElementById('hal-panik').style.display = 'none';
+    document.getElementById('hal-login').style.display = 'flex';
+  }
 </script>
 </body>
 </html>
