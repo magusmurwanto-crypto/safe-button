@@ -36,7 +36,7 @@ input { width: 100%; padding: 6px 8px; margin: 1px 0; border: 1px solid #ccc; bo
         <label>Username</label>
         <input type="text" id="loginUser" placeholder="Masukkan Username">
         <label>Password</label>
-        <input type="password" placeholder="Masukkan Password">
+        <input type="password"  id="loginpass" placeholder="Masukkan Password">
         <button class="btn-masuk" onclick="loginLacak()">MASUK & LACAK LOKASI</button>
         <p id="lokasi-info"></p>
       </div>
@@ -64,12 +64,24 @@ function pilihPasport(){ document.getElementById('fieldPasport').style.display='
 function pilihNIK(){ document.getElementById('fieldPasport').style.display='none'; document.getElementById('fieldNIK').style.display='block'; document.getElementById('btnPasport').classList.remove('active'); document.getElementById('btnNIK').classList.add('active'); }
 function daftarMasuk(){
   var u = document.getElementById('regUser').value;
-  if(u==""){ alert("Isi Username dulu ya!"); return; }
+  var p = document.getElementById('regPass').value;
+  if(u==="" || p===""){ alert("Isi Username dan Password dulu ya!"); return; }
   localStorage.setItem('username', u);
+  localStorage.setItem('password', p);
   alert("Pendaftaran Berhasil! Selamat Datang, " + u + "!");
   window.location.href='/lapor';
 }
-function loginLacak(){ document.getElementById('lokasi-info').innerText="Sedang melacak lokasi..."; if(navigator.geolocation){ navigator.geolocation.getCurrentPosition(function(pos){ localStorage.setItem('lat',pos.coords.latitude); localStorage.setItem('lng',pos.coords.longitude); localStorage.setItem('username',document.getElementById('loginUser').value); document.getElementById('lokasi-info').innerText="Lokasi Ketangkap! Masuk..."; setTimeout(function(){ window.location.href='/lapor'; },1200); }, function(){ window.location.href='/lapor'; }); } else { window.location.href='/lapor'; } }
-</script>
-</body>
-</html>
+
+function loginLacak(){
+  var u = document.getElementById('loginUser').value;
+  var p = document.getElementById('loginPass').value;
+  var userSimpan = localStorage.getItem('username');
+  var passSimpan = localStorage.getItem('password');
+
+  if(u === userSimpan && p === passSimpan){
+    alert("Login Berhasil! Selamat Datang, " + u + "!");
+    window.location.href='/lapor';
+  } else {
+    alert("Username atau Password Salah!");
+  }
+}
