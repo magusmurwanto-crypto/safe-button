@@ -1,87 +1,91 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>NUSABAYA - Login</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAFE BUTTON</title>
 <style>
-.form-box { width: 92%; max-width: 400px; text-align: left; padding-bottom: 20px; }
-.form-box h2 { text-align: center; font-size: 19px; margin: 0; line-height:1.2; }
-.form-box p { text-align: center; color: #555; font-size: 11px; margin: 2px 0; }
-.tab { display: flex; margin: 6px 0; background: #eee; border-radius: 10px; padding: 3px; }
-.tab button { flex: 1; padding: 7px; border: none; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; background: transparent; }
-.tab button.active { background: red; color: white; }
-.pilih-id { display: flex; gap: 8px; margin: 4px 0; }
-.pilih-id button { flex: 1; padding: 7px; border: 2px solid #ccc; border-radius: 8px; font-weight: bold; background: white; cursor: pointer; font-size:13px; }
-.pilih-id button.active { background: #007bff; color: white; border-color: #007bff; }
-label { font-size: 13px; font-weight: bold; display: block; margin-top: 3px; }
-input { width: 100%; padding: 6px 8px; margin: 1px 0; border: 1px solid #ccc; border-radius: 8px; font-size: 13px; display: block; }
-.btn-masuk { width: 100%; padding: 10px; background: red; color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 8px; }
-#lokasi-info { text-align:center; font-size:11px; color:green; margin-top:5px; }
+body{font-family:Arial;text-align:center;background:#f2f2f2;padding:20px}
+.card{background:white;padding:20px;border-radius:15px;max-width:400px;margin:auto;box-shadow:0 2px 10px #ccc}
+input{width:90%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+button{width:95%;padding:13px;margin:8px 0;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
+.btn-merah{background:#e11d48;color:white}
+.btn-hijau{background:#16a34a;color:white}
+.btn-abu{background:#e5e7eb}
+#hal-panik{display:none}
+#tombol-panik{width:200px;height:200px;border-radius:50%;background:#e11d48;color:white;font-size:20px;border:5px solid #881337}
 </style>
 </head>
 <body>
-<div class="container">
-  <div class="logo-area">
-    <img class="logo" src="{{ url_for('static', filename='logo.jpg') }}">
+
+<div class="card" id="hal-login">
+  <h2>SAFE BUTTON</h2>
+  <p>Silahkan Login / Daftar Dulu</p>
+  <button type="button" class="btn-abu" onclick="showTab('login')">LOGIN</button>
+  <button type="button" class="btn-abu" onclick="showTab('register')">REGISTER</button>
+
+  <div id="tab-login">
+    <input type="text" id="loginUser" placeholder="Masukkan Username">
+    <input type="password" id="loginPass" placeholder="Masukkan Password">
+    <button type="button" class="btn-merah" onclick="loginLacak()">MASUK</button>
   </div>
-  <div class="button-area">
-    <div class="form-box">
-      <h2>Selamat Datang di NUSABAYA</h2>
-      <p>Silakan Login / Daftar untuk Melapor</p>
-      <div class="tab">
-        <button id="btnLogin" class="active" onclick="showLogin()">LOGIN</button>
-        <button id="btnReg" onclick="showReg()">REGISTER</button>
-      </div>
-      <div id="formLogin">
-        <label>Username</label>
-        <input type="text" id="loginUser" placeholder="Masukkan Username">
-        <label>Password</label>
-        <input type="password"  id="loginPass" placeholder="Masukkan Password">
-        <button class="btn-masuk" onclick="loginLacak()">MASUK & LACAK LOKASI</button>
-        <p id="lokasi-info"></p>
-      </div>
-      <div id="formReg" style="display:none;">
-        <label>Username</label>
-        <input type="text" id="regUser" placeholder="Buat Username">
-        <label>Daftar Pakai:</label>
-        <div class="pilih-id">
-          <button type="button" id="btnPasport" class="active" onclick="pilihPasport()">PASPORT</button>
-          <button type="button" id="btnNIK" onclick="pilihNIK()">NIK</button>
-        </div>
-        <div id="fieldPasport"><label>Nomor Pasport</label><input type="text" id="regPasport" placeholder="Isi Nomor Pasport"></div>
-        <div id="fieldNIK" style="display:none;"><label>NIK</label><input type="text" id="regNIK" placeholder="Isi Nomor NIK / KTP"></div>
-        <label>Password</label>
-        <input type="password" id="regPass" placeholder="Buat Password">
-        <button class="btn-masuk" type="button" onclick="daftarMasuk()">DAFTAR</button>
-      </div>
-    </div>
+
+  <div id="tab-register" style="display:none">
+    <input type="text" id="regUser" placeholder="Buat Username">
+    <input type="password" id="regPass" placeholder="Buat Password">
+    <button type="button" class="btn-hijau" onclick="daftarMasuk()">DAFTAR</button>
   </div>
+  <p id="pesan" style="color:red"></p>
 </div>
+
+<div class="card" id="hal-panik">
+  <h2>HALO, <span id="nama-user"></span>!</h2>
+  <p>Kamu sudah LOGIN. Kalau darurat, tekan tombol di bawah!</p>
+  <button type="button" id="tombol-panik" onclick="kirimPanik()">KIRIM<br>LAPORAN<br>DARURAT</button>
+  <p id="status-panik"></p>
+  <button type="button" class="btn-abu" onclick="logout()">LOGOUT</button>
+</div>
+
 <script>
-function showLogin(){ document.getElementById('formLogin').style.display='block'; document.getElementById('formReg').style.display='none'; document.getElementById('btnLogin').classList.add('active'); document.getElementById('btnReg').classList.remove('active'); }
-function showReg(){ document.getElementById('formLogin').style.display='none'; document.getElementById('formReg').style.display='block'; document.getElementById('btnLogin').classList.remove('active'); document.getElementById('btnReg').classList.add('active'); }
-function pilihPasport(){ document.getElementById('fieldPasport').style.display='block'; document.getElementById('fieldNIK').style.display='none'; document.getElementById('btnPasport').classList.add('active'); document.getElementById('btnNIK').classList.remove('active'); }
-function pilihNIK(){ document.getElementById('fieldPasport').style.display='none'; document.getElementById('fieldNIK').style.display='block'; document.getElementById('btnPasport').classList.remove('active'); document.getElementById('btnNIK').classList.add('active'); }
+function showTab(t){
+  document.getElementById('tab-login').style.display = (t==='login' ? 'block' : 'none');
+  document.getElementById('tab-register').style.display = (t==='register' ? 'block' : 'none');
+}
 function daftarMasuk(){
-  var u = document.getElementById('regUser').value;
-  var p = document.getElementById('regPass').value;
-  if(u==="" || p===""){ alert("Isi Username dan Password dulu ya!"); return; }
+  var u = document.getElementById('regUser').value.trim();
+  var p = document.getElementById('regPass').value.trim();
+  if(u==="" || p===""){ document.getElementById('pesan').innerText="Isi Username dan Password dulu ya!"; return; }
   localStorage.setItem('username', u);
   localStorage.setItem('password', p);
   alert("Pendaftaran Berhasil! Selamat Datang, " + u + "!");
-  window.location.href='/lapor';
+  masukPanik(u);
 }
-
 function loginLacak(){
-  var u = document.getElementById('loginUser').value;
-  var p = document.getElementById('loginPass').value;
+  var u = document.getElementById('loginUser').value.trim();
+  var p = document.getElementById('loginPass').value.trim();
   var userSimpan = localStorage.getItem('username');
   var passSimpan = localStorage.getItem('password');
-
-  if(u === userSimpan && p === passSimpan){
+  if(u!=="" && u===userSimpan && p===passSimpan){
     alert("Login Berhasil! Selamat Datang, " + u + "!");
-    window.location.href='/lapor';
+    masukPanik(u);
   } else {
+    document.getElementById('pesan').innerText="Username atau Password Salah!";
     alert("Username atau Password Salah!");
   }
 }
+function masukPanik(u){
+  document.getElementById('hal-login').style.display='none';
+  document.getElementById('hal-panik').style.display='block';
+  document.getElementById('nama-user').innerText=u;
+}
+function kirimPanik(){
+  document.getElementById('status-panik').innerText="Laporan Darurat Terkirim! Tunggu Bantuan!";
+  alert("Laporan Darurat Terkirim!");
+}
+function logout(){
+  document.getElementById('hal-panik').style.display='none';
+  document.getElementById('hal-login').style.display='block';
+}
+</script>
+</body>
+</html>
