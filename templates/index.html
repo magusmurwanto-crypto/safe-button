@@ -5,22 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SAFE BUTTON</title>
 <style>
-body{font-family:Arial;text-align:center;background:#f2f2f2;padding:20px}
-.card{background:white;padding:20px;border-radius:15px;max-width:400px;margin:auto;box-shadow:0 2px 10px #ccc}
+*{box-sizing:border-box}
+body{font-family:Arial;text-align:center;background:#f2f2f2;padding:15px;margin:0}
+.card{background:white;padding:20px;border-radius:15px;max-width:430px;margin:auto;box-shadow:0 2px 10px #ccc}
+.header-kiri-kanan{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.header-kiri-kanan img{width:70px;height:auto;flex-shrink:0}
+.header-kiri-kanan h2{margin:0;font-size:22px;flex:1}
 input{width:90%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
 button{width:95%;padding:13px;margin:8px 0;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
 .btn-merah{background:#e11d48;color:white}
 .btn-hijau{background:#16a34a;color:white}
 .btn-abu{background:#e5e7eb}
 #hal-panik{display:none}
-#tombol-panik{width:200px;height:200px;border-radius:50%;background:#e11d48;color:white;font-size:20px;border:5px solid #881337}
+#tombol-panik{width:190px;height:190px;border-radius:50%;background:#e11d48;color:white;font-size:20px;border:5px solid #881337}
+
+/* KALAU DITEGAKIN / PORTRAIT - BIAR NGGAK KEPOTONG */
+@media (orientation: portrait), (max-width: 500px) {
+  .card{padding:15px;max-width:95vw}
+  .header-kiri-kanan img{width:48px}
+  .header-kiri-kanan h2{font-size:18px}
+  #tombol-panik{width:160px;height:160px;font-size:17px}
+}
 </style>
 </head>
 <body>
 
 <div class="card" id="hal-login">
-  <img src="/static/logo.jpg" style="width:100px">
-  <h2>SAFE BUTTON</h2>
+  <div class="header-kiri-kanan">
+    <img src="/static/logo.jpg">
+    <h2>SAFE BUTTON</h2>
+    <img src="/static/logo.jpg">
+  </div>
   <p>Silahkan Login / Daftar Dulu</p>
   <button type="button" class="btn-abu" onclick="showTab('login')">LOGIN</button>
   <button type="button" class="btn-abu" onclick="showTab('register')">REGISTER</button>
@@ -40,8 +55,11 @@ button{width:95%;padding:13px;margin:8px 0;border:none;border-radius:8px;font-si
 </div>
 
 <div class="card" id="hal-panik">
-  <img src="/static/logo.jpg" style="width:80px">
-  <h2>HALO, <span id="nama-user"></span>!</h2>
+  <div class="header-kiri-kanan">
+    <img src="/static/logo.jpg">
+    <h2>HALO, <span id="nama-user"></span>!</h2>
+    <img src="/static/logo.jpg">
+  </div>
   <p>Kamu sudah LOGIN. Kalau darurat, tekan tombol di bawah!</p>
   <button type="button" id="tombol-panik" onclick="kirimPanik()">KIRIM<br>LAPORAN<br>DARURAT</button>
   <p id="status-panik"></p>
