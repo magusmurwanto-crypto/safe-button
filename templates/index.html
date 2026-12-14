@@ -368,7 +368,9 @@
 
   function masukPanik(u) {
     document.getElementById('hal-login').style.display = 'none';
-    document.getElementById('hal-panik').style.display = 'flex';
+    var b = document.getElementById('hal-panik');
+    b.classlist.remove('hidden');
+    b.style.display = 'flex'; 
     document.getElementById('nama-user').innerText = u;
   }
 
