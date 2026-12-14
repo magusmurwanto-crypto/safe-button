@@ -260,8 +260,8 @@
     <p>Silahkan Login / Daftar untuk Melapor</p>
 
     <div class="tab">
-      <button type="button" id="btnReg" class="nonaktif" onclick="showTab('register')">REGISTER</button>
-      <button type="button" id="btnLogin" class="aktif" onclick="showTab('login')">LOGIN</button>  
+      <button type="button" id="btnReg" class="nonaktif" onclick="document.getElementById('tab-register').style.display='block';document.getElementById('tab-login').style.display='none';">REGISTER</button>
+      <button type="button" id="btnLogin" class="aktif" onclick="document.getElementById('tab-login').style.display='block';document.getElementById('tab-register').style.display='none';">LOGIN</button>  
     </div>
 
     <!-- TAB LOGIN -->
