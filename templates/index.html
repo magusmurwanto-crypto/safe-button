@@ -314,13 +314,13 @@
   document.getElementById('tab-register').style.display = (t == 'register' ? 'block' : 'none');
   var bL = document.getElementById('btnLogin');
   var bR = document.getElementById('btnReg');
-  if(bL) bL.className = (t == 'login' ? 'aktif' : 'nonaktif');
-  if(bR) bR.className = (t == 'register' ? 'aktif' : 'nonaktif');
+  if(bL) bL.className = (t === 'login' ? 'aktif' : 'nonaktif');
+  if(bR) bR.className = (t === 'register' ? 'aktif' : 'nonaktif');
 }  
   
   function daftarMasuk() {
-    var u = document.getElementById('regUser').value.trim();
-    var p = document.getElementById('regPass').value.trim();
+    const u = document.getElementById('regUser').value.trim();
+    const p = document.getElementById('regPass').value.trim();
 
     if (u === "" || p === "") {
       document.getElementById('pesan').innerText = "Isi Username dan Password dulu ya!";
@@ -386,12 +386,12 @@ function kirimPanik() {
     var linkLokasi = "https://www.google.com/maps?q=" + lat + "," + lon;
     var nama = document.getElementById('nama-user').innerText;
 
-    var pesan = "DARURAT TPPO! Saya butuh bantuan!%0A%0A" +
+    const pesan = "DARURAT TPPO! Saya butuh bantuan!%0A%0A" +
                 "Nama: " + nama + "%0A" +
                 "Lokasi saya: " + linkLokasi + "%0A" +
                 "Mohon segera ditolong!";
 
-    var nomorWA = "6282322025693";
+    const nomorWA = "6282322025693";
 
     document.getElementById('status-panik').innerText = "Laporan Darurat Terkirim! Membuka WhatsApp...";
     
