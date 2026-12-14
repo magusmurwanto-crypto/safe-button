@@ -370,10 +370,36 @@
     document.getElementById('nama-user').innerText = u;
   }
 
-  function kirimPanik() {
-    document.getElementById('status-panik').innerText = "Laporan Darurat Terkirim! Tunggu Bantuan!";
-    alert("Laporan Darurat Terkirim!");
+function kirimPanik() {
+  document.getElementById('status-panik').innerText = "Mengambil lokasi...";
+
+  if (!navigator.geolocation) {
+    alert("HP tidak bisa ambil lokasi");
+    return;
   }
+
+  navigator.geolocation.getCurrentPosition(function(pos) {
+    var lat = pos.coords.latitude;
+    var lon = pos.coords.longitude;
+    var linkLokasi = "https://www.google.com/maps?q=" + lat + "," + lon;
+    var nama = document.getElementById('nama-user').innerText;
+
+    var pesan = "DARURAT TPPO! Saya butuh bantuan!%0A%0A" +
+                "Nama: " + nama + "%0A" +
+                "Lokasi saya: " + linkLokasi + "%0A" +
+                "Mohon segera ditolong!";
+
+    var nomorWA = "6282322025693";
+
+    document.getElementById('status-panik').innerText = "Laporan Darurat Terkirim! Membuka WhatsApp...";
+    
+    window.open("https://wa.me/" + nomorWA + "?text=" + pesan, "_blank");
+
+  }, function() {
+    alert("Gagal ambil lokasi, nyalakan GPS ya");
+  });
+}
+   }
 
   function logout() {
     document.getElementById('hal-panik').style.display = 'none';
