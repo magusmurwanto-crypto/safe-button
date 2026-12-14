@@ -309,12 +309,14 @@
 
 <script>
 
-  function showTab(t) {
-    document.getElementById('tab-login').style.display = (t === 'login' ? 'block' : 'none');
-    document.getElementById('tab-register').style.display = (t === 'register' ? 'block' : 'none');
-    document.getElementById('btnLogin').className = (t === 'login' ? 'aktif' : 'nonaktif');
-    document.getElementById('btnReg').className = (t === 'register' ? 'aktif' : 'nonaktif');
-  }
+  function showTab(t){
+  document.getElementById('tab-login').style.display = (t == 'login' ? 'block' : 'none');
+  document.getElementById('tab-register').style.display = (t == 'register' ? 'block' : 'none');
+  var bL = document.getElementById('btnLogin');
+  var bR = document.getElementById('btnReg');
+  if(bL) bL.className = (t == 'login' ? 'aktif' : 'nonaktif');
+  if(bR) bR.className = (t == 'register' ? 'aktif' : 'nonaktif');
+}  
   
   function daftarMasuk() {
     var u = document.getElementById('regUser').value.trim();
