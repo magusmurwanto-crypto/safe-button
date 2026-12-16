@@ -10,7 +10,7 @@ body{margin:0;background:#e8f5e9;min-height:100vh;display:flex;justify-content:c
 .kotak{width:100%;max-width:900px;max-height:95vh;overflow-y:auto;background:#fff;border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.15);display:flex;gap:20px;align-items:center}
 .kiri{flex:1;text-align:center;flex-shrink:0;min-width:0}
 .kanan{flex:1.2;min-width:0;width:100%}
-.logo-img{width:100%;max-width:180px;height:auto;max-height:220px;object-fit:contain;margin:0 auto 8px;display:block}
+.logo-img{width:100%;max-width:180px;height:auto;max-height:220px;object-fit:contain;margin:0 auto 8px;display:block;cursor:pointer}
 h1{margin:5px 0 0;font-size:clamp(18px,3vw,24px);color:#1b5e20;line-height:1.2}
 h2{margin:2px 0 5px;font-size:clamp(14px,2.5vw,17px);color:#333;line-height:1.2}
 p.kecil{margin:0;color:#666;font-size:13px;line-height:1.3}
@@ -47,19 +47,19 @@ th{background:#1b5e20;color:#fff}
 <body>
 <div class="kotak">
 <div class="kiri">
-<img src="/static/logo.jpg" class="logo-img" alt="Logo NUSABAYA">
+<img src="/static/logo.jpg" class="logo-img" alt="Logo NUSABAYA" onclick="klikLogo()">
 <h1>SAFE BUTTON</h1>
-<h2>Selamat datang di NBP</h2>
+<h2>NBP</h2>
 <p class="kecil">Nusa Bayu Pratibodha - Komunitas</p>
 </div>
 <div class="kanan">
 <div class="tab">
 <button type="button" class="btn-login" onclick="showTab('login')">LOGIN</button>
 <button type="button" class="btn-reg" onclick="showTab('register')">REGISTER</button>
-<button type="button" class="btn-login" style="background:#1565c0" onclick="showTab('admin')">ADMIN</button>
+<button type="button" id="btnAdmin" class="btn-login sembunyi" style="background:#1565c0" onclick="showTab('admin')">ADMIN</button>
 </div>
 <div id="tab-login">
-<label>Username</label><input id="loginUser" type="text" placeholder="*****">
+<label>Username</label><input id="loginUser" type="text" placeholder="Masukkan Username">
 <label>Password</label><input id="loginPass" type="password" placeholder="********">
 <button type="button" class="btn-hijau" onclick="doLogin()">MASUK & LACAK LOKASI</button>
 <div id="pesanLogin" class="pesan"></div>
@@ -67,13 +67,13 @@ th{background:#1b5e20;color:#fff}
 <div id="tab-register" class="sembunyi">
 <label>Buat Username</label><input id="regUser" type="text" placeholder="Buat Username Baru">
 <label>Buat Password</label><input id="regPass" type="password" placeholder="Buat Password Baru">
-<label>No HP Kamu</label><input id="regHP" type="tel" placeholder="Contoh: 08*********">
+<label>No HP Kamu</label><input id="regHP" type="tel" placeholder="Contoh: 08**********">
 <label>NIK / Passport</label><input id="regNIK" type="text" placeholder="Isi NIK atau No Passport">
 <button type="button" class="btn-hijau" onclick="doRegister()">DAFTAR</button>
 <div id="pesanReg" class="pesan"></div>
 </div>
 <div id="tab-admin" class="sembunyi">
-<label>Password Admin</label><input id="adminPass" type="password" placeholder="Isi: admin123">
+<label>Password Admin</label><input id="adminPass" type="password" placeholder="Password Admin">
 <button type="button" class="btn-hijau" onclick="doAdmin()">LIHAT DATA MEMBER</button>
 <div id="listUser"></div>
 </div>
@@ -92,10 +92,19 @@ Lokasi: <span id="lokasiTxt">Belum dikirim</span><br><br>
 </div>
 </div>
 <script>
-let curUser="",curNIK="",curHP="";
+let curUser="",curNIK="",curHP="",klik=0;
 function showTab(t){
 ["login","register","admin","dash"].forEach(x=>document.getElementById("tab-"+x).style.display="none");
 document.getElementById("tab-"+t).style.display="block";
+}
+if(window.location.search.includes("admin=1")){
+document.getElementById("btnAdmin").classList.remove("sembunyi");
+showTab("admin");
+}
+function klikLogo(){
+klik++;
+if(klik>=5){document.getElementById("btnAdmin").classList.remove("sembunyi");showTab("admin");alert("Mode Admin Terbuka!");klik=0;}
+setTimeout(()=>{klik=0},2000);
 }
 async function doRegister(){
 let u=document.getElementById("regUser").value, p=document.getElementById("regPass").value, h=document.getElementById("regHP").value, n=document.getElementById("regNIK").value;
@@ -114,28 +123,33 @@ else document.getElementById("pesanLogin").innerText=j.msg;
 }
 async function doAdmin(){
 if(document.getElementById("adminPass").value!=="admin123"){alert("Password Admin salah!");return;}
-let r=await fetch("/api/users"); let data=await r.json();
+let r=await fetch("/api/users");
+let data=await r.json();
 let html="<table><tr><th>Username</th><th>No HP</th><th>NIK</th></tr>";
 data.forEach(x=>{html+="<tr><td>"+x.username+"</td><td>"+x.nohp+"</td><td>"+x.nik+"</td></tr>"});
 html+="</table><p>Total: "+data.length+" member</p>";
 document.getElementById("listUser").innerHTML=html;
 }
 function cekLokasi(){
-if(navigator.geolocation){navigator.geolocation.getCurrentPosition(pos=>{document.getElementById("lokasiTxt").innerText="Lat: "+pos.coords.latitude+", Lon: "+pos.coords.longitude; alert("Lokasi Ketemu!")})}
+if(navigator.geolocation){navigator.geolocation.getCurrentPosition(pos=>{document.getElementById("lokasiTxt").innerText="Lat: "+pos.coords.latitude+", Lon: "+pos.coords.longitude;alert("Lokasi Ketemu!")})}
 }
 async function doSOS(){
-let hp=document.getElementById("hpTujuan").value; let hp62=hp; if(hp.charAt(0)==="0") hp62="62"+hp.substring(1);
+let hp=document.getElementById("hpTujuan").value;
+let hp62=hp;
+if(hp.charAt(0)==="0") hp62="62"+hp.substring(1);
 document.getElementById("lokasiTxt").innerText="Mengirim SOS ke "+hp+"...";
 if(navigator.geolocation){
 navigator.geolocation.getCurrentPosition(async pos=>{
 let lat=pos.coords.latitude, lon=pos.coords.longitude;
 await fetch("/api/sos",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:curUser,nik:curNIK,nohp:curHP,lat:lat,lon:lon})});
 let link="https://maps.google.com/?q="+lat+","+lon;
-let pesan="🚨 SOS DARURAT - SAFE BUTTON NBP 🚨%0A%0ANama: "+curUser+"%0ANIK / Passport: "+curNIK+"%0ANo HP: "+curHP+"%0ALokasi: "+link+"%0ALat: "+lat+", Lon: "+lon+"%0A%0ATolong bantuan segera!";
+let pesan="SOS DARURAT - SAFE BUTTON NBP - Nama: "+curUser+" - NIK: "+curNIK+" - No HP: "+curHP+" - Lokasi: "+link;
 document.getElementById("lokasiTxt").innerText="SOS Terkirim ke "+hp+"!";
-window.open("https://wa.me/"+hp62+"?text="+pesan,"_blank");
+window.open("https://wa.me/"+hp62+"?text="+encodeURIComponent(pesan),"_blank");
 });
-} else { window.open("https://wa.me/"+hp62+"?text="+encodeURIComponent("SOS DARURAT! Nama: "+curUser)," _blank"); }
+} else {
+window.open("https://wa.me/"+hp62+"?text="+encodeURIComponent("SOS DARURAT! Nama: "+curUser),"_blank");
+}
 }
 </script>
 </body>
