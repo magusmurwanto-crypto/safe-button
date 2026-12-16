@@ -26,16 +26,13 @@ input{width:100%;padding:13px;border:2px solid #ddd;border-radius:10px;font-size
 .sembunyi{display:none}
 .dash{background:#f1f8e9;border-radius:12px;padding:15px;margin-top:15px;text-align:center}
 .footer{margin-top:10px;font-size:12px;color:#888;text-align:center}
-/* PAGE 2 - TOMBOL PANIK */
 .btn-panik{width:160px;height:160px;border-radius:50%;background:#d32f2f;color:#fff;border:6px solid #ffca28;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(211,47,47,.4)}
-/* POTRAIT = TEGAK */
 @media (max-width:600px){
 .kotak{flex-direction:column;max-width:420px;padding:20px}
 .logo{width:85px;height:85px;font-size:30px}
 .kiri,.kanan{width:100%}
 .btn-panik{width:150px;height:150px;font-size:20px}
 }
-/* LANDSCAPE = MIRING */
 @media (min-width:601px) and (orientation:landscape){
 .kotak{flex-direction:row;align-items:center}
 .logo{width:120px;height:120px}
@@ -46,10 +43,10 @@ input{width:100%;padding:13px;border:2px solid #ddd;border-radius:10px;font-size
 <body>
 <div class="kotak">
 <div class="kiri">
-<div class="logo">NBP</div>
+<div class="logo.jpg" style="witdh:150px;height:150px;border-radius:50%;object-fit:cover:margin:0 auto 50px;display:block;border:10px solid#ffca28;background:#fff">
 <h1>SAFE BUTTON</h1>
-<h2>Selamat Datang di NBP</h2>
-<p class="kecil">Nusa Baya Pratama - Komunitas</p>
+<h2>Welcome</h2>
+<p class="kecil">Komunitas - Nusa Baya Pratibodha</p>
 </div>
 <div class="kanan">
 <div class="tab">
@@ -69,24 +66,30 @@ input{width:100%;padding:13px;border:2px solid #ddd;border-radius:10px;font-size
 <input id="regUser" type="text" placeholder="Buat Username Baru" autocomplete="username">
 <label>Buat Password</label>
 <input id="regPass" type="password" placeholder="Buat Password Baru" autocomplete="new-password">
-<button type="button" class="btn-hijau" onclick="var u=document.getElementById('regUser').value;var p=document.getElementById('regPass').value;if(u===''||p===''){document.getElementById('pesanReg').innerText='Isi dulu!'}else{localStorage.setItem('username',u);localStorage.setItem('password',p);document.getElementById('pesanReg').innerText='Berhasil Daftar '+u+'! Silahkan LOGIN!';alert('Berhasil Daftar '+u)}">DAFTAR</button>
+<label>No HP Kamu</label>
+<input id="regHP" type="tel" placeholder="Contoh: 08**********" autocomplete="tel">
+<label>NIK / Passport</label>
+<input id="regNIK" type="text" placeholder="Isi NIK atau No Passport" autocomplete="off">
+<button type="button" class="btn-hijau" onclick="var u=document.getElementById('regUser').value;var p=document.getElementById('regPass').value;var h=document.getElementById('regHP').value;var n=document.getElementById('regNIK').value;if(u===''||p===''||h===''||n===''){document.getElementById('pesanReg').innerText='Isi semua ya! Username, Password, No HP & NIK / Passport!'}else{localStorage.setItem('username',u);localStorage.setItem('password',p);localStorage.setItem('nohp',h);localStorage.setItem('nik',n);document.getElementById('pesanReg').innerText='Berhasil Daftar '+u+'! Silahkan LOGIN!';alert('Berhasil Daftar '+u)}">DAFTAR</button>
 <div id="pesanReg" class="pesan"></div>
 </div>
 <div id="tab-dash" class="sembunyi">
 <div class="dash">
 <b style="font-size:18px">Halo, <span id="namaUser">User</span>!</b><br>
 <span style="color:green;font-weight:800">● AKTIF & AMAN</span><br><br>
+<label>No HP Tujuan SOS (WA Admin)</label>
+<input id="hpTujuan" type="tel" value="082322025693" placeholder="No HP Admin">
+<br>
 <span style="font-size:13px">Kalau ada bahaya, pencet tombol merah di bawah ini ya!</span><br><br>
-<button type="button" class="btn-panik" onclick="document.getElementById('lokasiTxt').innerText='Mengirim SOS...';if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(pos){document.getElementById('lokasiTxt').innerText='SOS Terkirim! Lat: '+pos.coords.latitude+', Lon: '+pos.coords.longitude;alert('SOS TERKIRIM! Bantuan Segera Datang!')})}else{alert('SOS TERKIRIM!')}">🚨<br>PANIK<br>SOS</button>
+<button type="button" class="btn-panik" onclick="var nama=document.getElementById('namaUser').innerText;var hp=document.getElementById('hpTujuan').value;var hp62=hp;if(hp.charAt(0)==='0'){hp62='62'+hp.substring(1)};var nik=localStorage.getItem('nik')||'-';var nohpUser=localStorage.getItem('nohp')||'-';document.getElementById('lokasiTxt').innerText='Mengirim SOS ke '+hp+'...';if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(pos){var lat=pos.coords.latitude;var lon=pos.coords.longitude;var link='https://maps.google.com/?q='+lat+','+lon;var pesan='🚨 SOS DARURAT - SAFE BUTTON NBP 🚨%0A%0ANama: '+nama+'%0ANIK / Passport: '+nik+'%0ANo HP: '+nohpUser+'%0ALokasi: '+link+'%0ALat: '+lat+', Lon: '+lon+'%0A%0ATolong bantuan segera!';document.getElementById('lokasiTxt').innerText='SOS Terkirim ke '+hp+'!';window.open('https://wa.me/'+hp62+'?text='+pesan,'_blank')})}else{window.open('https://wa.me/'+hp62+'?text='+encodeURIComponent('🚨 SOS DARURAT! Nama: '+nama+' NIK: '+nik),'_blank')}">🚨<br>PANIK<br>SOS</button>
 <br><br>
 Lokasi: <span id="lokasiTxt">Belum dikirim</span><br><br>
 <button type="button" class="btn-hijau" onclick="if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(pos){document.getElementById('lokasiTxt').innerText='Lat: '+pos.coords.latitude+', Lon: '+pos.coords.longitude;alert('Lokasi Ketemu!')})}">CEK LOKASI SAYA</button>
 <button type="button" class="btn-kuning" onclick="document.getElementById('tab-dash').style.display='none';document.getElementById('tab-login').style.display='block'">KELUAR / LOGOUT</button>
 </div>
 </div>
-<div class="footer">© 2026 NBP - Nusa Bayu Pratama | SAFE BUTTON</div>
+<div class="footer">© 2026 NBP - Nusa Baya Pratama | SAFE BUTTON</div>
 </div>
 </div>
 </body>
-</html>   
 </html>
