@@ -48,8 +48,8 @@ input{width:100%;padding:13px;border:2px solid #ddd;border-radius:10px;font-size
 <div class="kiri">
 <div class="logo">NBP</div>
 <h1>SAFE BUTTON</h1>
-<h2>Selamat Datang di NUSABAYA</h2>
-<p class="kecil">Nusa Bayu Pratama - Komunitas</p>
+<h2>Selamat Datang di NBP</h2>
+<p class="kecil">Nusa Baya Pratama - Komunitas</p>
 </div>
 <div class="kanan">
 <div class="tab">
@@ -58,7 +58,7 @@ input{width:100%;padding:13px;border:2px solid #ddd;border-radius:10px;font-size
 </div>
 <div id="tab-login">
 <label>Username</label>
-<input id="loginUser" type="text" placeholder="Masukkan Username" autocomplete="username">
+<input id="loginUser" type="text" placeholder="*****" autocomplete="username">
 <label>Password</label>
 <input id="loginPass" type="password" placeholder="********" autocomplete="current-password">
 <button type="button" class="btn-hijau" onclick="var u=document.getElementById('loginUser').value;var p=document.getElementById('loginPass').value;var su=localStorage.getItem('username');var sp=localStorage.getItem('password');if(u===''||p===''){document.getElementById('pesanLogin').innerText='Isi Username & Password dulu!'}else if(u===su&&p===sp){document.getElementById('namaUser').innerText=u;document.getElementById('tab-login').style.display='none';document.getElementById('tab-register').style.display='none';document.getElementById('tab-dash').style.display='block'}else{document.getElementById('pesanLogin').innerText='Username / Password salah! Daftar dulu ya!'}">MASUK & LACAK LOKASI</button>
