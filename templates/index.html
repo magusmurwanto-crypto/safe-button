@@ -280,7 +280,7 @@
       <input type="text" id="regUser" placeholder="Buat Username" autocomplete="username">
       <label>Password</label>
       <input type="password" id="regPass" placeholder="Buat Password" autocomplete="new-password">
-      <button type="button" class="btn-hijau" onclick="alert('TES DAFTAR')">DAFTAR</button>
+      <button type="button" class="btn-hijau" onclick="daftarmasuk()">DAFTAR</button>
     </div>
 
     <p id="pesan"></p>
@@ -319,39 +319,36 @@
 }  
   
   function daftarMasuk() {
-    alert("Tombol DAFTAR kepencet!");
-    const u = document.getElementById('regUser').value.trim();
-    const p = document.getElementById('regPass').value.trim();
-    
-    if (u === "" || p === "") {
-      document.getElementById('pesan').innerText = "Isi Username dan Password dulu ya!";
-      return;
-    }
-
-    localStorage.setItem('username', u);
-    localStorage.setItem('password', p);
-
-    alert("Pendaftaran Berhasil! Selamat Datang, " + u + "!");
-    masukPanik(u);
+  var u = document.getElementById('regUser').value.trim();
+  var p = document.getElementById('regPass').value.trim();
+  if (u === "" || p === "") {
+    alert("Isi dulu Username dan Password nya!");
+    return;
   }
+  localStorage.setItem('username', u);
+  localStorage.setItem('password', p);
+  alert("Berhasil Daftar " + u + "! Sekarang silahkan MASUK!");
+  switchTab('login');
+}
 
-  function loginLacak() {
-    var u = document.getElementById('loginUser').value.trim();
-    var p = document.getElementById('loginPass').value.trim();
-
-    var userSimpan = localStorage.getItem('username');
-    var passSimpan = localStorage.getItem('password');
-
-    if (u !== "" && u === userSimpan && p === passSimpan) {
-      alert("Login Berhasil! Selamat Datang, " + u + "!");
-      lacakLokasi();
-      masukPanik(u);
-    } else {
-      document.getElementById('pesan').innerText = "Username atau Password Salah!";
-      alert("Username atau Password Salah!");
-    }
+function loginMasuk() {
+  var u = document.getElementById('loginUser').value.trim();
+  var p = document.getElementById('loginPass').value.trim();
+  var userSimpan = localStorage.getItem('username');
+  var passSimpan = localStorage.getItem('password');
+  if (u === "" || p === "") {
+    alert("Isi dulu Username dan Password nya!");
+    return;
   }
-
+  if (u === userSimpan && p === passSimpan) {
+    alert("Login Berhasil! Selamat Datang " + u);
+    document.getElementById('hal-login').style.display = 'none';
+    document.getElementById('hal-panik').style.display = 'block';
+    document.getElementById('nama-user').innerText = u;
+  } else {
+    alert("Username atau Password Salah!");
+  }
+}
   function lacakLokasi() {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(function(pos) {
