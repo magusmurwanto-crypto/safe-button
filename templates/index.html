@@ -319,9 +319,10 @@
 }  
   
   function daftarMasuk() {
+    alert("Tombol DAFTAR kepencet!");
     const u = document.getElementById('regUser').value.trim();
     const p = document.getElementById('regPass').value.trim();
-
+    
     if (u === "" || p === "") {
       document.getElementById('pesan').innerText = "Isi Username dan Password dulu ya!";
       return;
@@ -369,7 +370,7 @@
   function masukPanik(u) {
     document.getElementById('hal-login').style.display = 'none';
     var b = document.getElementById('hal-panik');
-    b.classlist.remove('hidden');
+    b.classList.remove('hidden');
     b.style.display = 'flex'; 
     document.getElementById('nama-user').innerText = u;
   }
