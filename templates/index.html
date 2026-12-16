@@ -6,36 +6,37 @@
 <title>NBP - SAFE BUTTON</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#e8f5e9;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:15px}
-.kotak{width:100%;max-width:900px;background:#fff;border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.15);display:flex;gap:20px;align-items:center}
-.kiri{flex:1;text-align:center}
-.kanan{flex:1.2}
-.logo{width:110px;height:110px;background:#1b5e20;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;margin:0 auto 10px;border:4px solid #ffca28}
-h1{margin:5px 0 0;font-size:22px;color:#1b5e20}
-h2{margin:2px 0 5px;font-size:16px;color:#333}
-p.kecil{margin:0;color:#666;font-size:13px}
+body{margin:0;background:#e8f5e9;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:12px}
+.kotak{width:100%;max-width:900px;max-height:95vh;overflow-y:auto;background:#fff;border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.15);display:flex;gap:20px;align-items:center}
+.kiri{flex:1;text-align:center;flex-shrink:0;min-width:0}
+.kanan{flex:1.2;min-width:0;width:100%}
+.logo-img{width:100%;max-width:180px;height:auto;max-height:220px;object-fit:contain;margin:0 auto 8px;display:block}
+h1{margin:5px 0 0;font-size:clamp(18px,3vw,24px);color:#1b5e20;line-height:1.2}
+h2{margin:2px 0 5px;font-size:clamp(14px,2.5vw,17px);color:#333;line-height:1.2}
+p.kecil{margin:0;color:#666;font-size:13px;line-height:1.3}
 .tab{display:flex;gap:10px;margin:15px 0}
 .tab button{flex:1;padding:12px;border:none;border-radius:10px;font-weight:800;cursor:pointer;font-size:15px}
 .btn-login{background:#1b5e20;color:#fff}
 .btn-reg{background:#ffca28;color:#000}
-label{display:block;text-align:left;font-weight:700;margin:12px 0 5px;font-size:14px}
-input{width:100%;padding:13px;border:2px solid #ddd;border-radius:10px;font-size:15px;outline:none}
-.btn-hijau{width:100%;padding:14px;margin-top:18px;background:#2e7d32;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer}
+label{display:block;text-align:left;font-weight:700;margin:10px 0 5px;font-size:14px}
+input{width:100%;padding:12px;border:2px solid #ddd;border-radius:10px;font-size:15px;outline:none}
+.btn-hijau{width:100%;padding:14px;margin-top:15px;background:#2e7d32;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer}
 .btn-kuning{width:100%;padding:14px;margin-top:10px;background:#ffca28;color:#000;border:none;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer}
 .pesan{margin-top:12px;font-weight:700;color:#1b5e20;min-height:20px;text-align:center}
 .sembunyi{display:none}
 .dash{background:#f1f8e9;border-radius:12px;padding:15px;margin-top:15px;text-align:center}
 .footer{margin-top:10px;font-size:12px;color:#888;text-align:center}
-.btn-panik{width:160px;height:160px;border-radius:50%;background:#d32f2f;color:#fff;border:6px solid #ffca28;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(211,47,47,.4)}
-@media (max-width:600px){
-.kotak{flex-direction:column;max-width:420px;padding:20px}
-.logo{width:85px;height:85px;font-size:30px}
-.kiri,.kanan{width:100%}
-.btn-panik{width:150px;height:150px;font-size:20px}
+.btn-panik{width:150px;height:150px;border-radius:50%;background:#d32f2f;color:#fff;border:6px solid #ffca28;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(211,47,47,.4)}
+@media (max-width:600px), (orientation:portrait){
+.kotak{flex-direction:column;max-width:420px;max-height:95vh;padding:18px;gap:10px}
+.logo-img{max-width:140px;max-height:140px}
+.btn-panik{width:140px;height:140px;font-size:20px}
 }
 @media (min-width:601px) and (orientation:landscape){
-.kotak{flex-direction:row;align-items:center}
-.logo{width:120px;height:120px}
+.kotak{flex-direction:row;align-items:center;max-width:900px}
+.kiri{flex:0 0 40%}
+.kanan{flex:1}
+.logo-img{max-width:220px;max-height:240px}
 .btn-panik{width:120px;height:120px;font-size:18px;border-width:4px}
 }
 </style>
@@ -43,9 +44,9 @@ input{width:100%;padding:13px;border:2px solid #ddd;border-radius:10px;font-size
 <body>
 <div class="kotak">
 <div class="kiri">
-<div class="logo.jpg" style="witdh:150px;height:150px;border-radius:50%;object-fit:cover:margin:0 auto 50px;display:block;border:10px solid#ffca28;background:#fff">
+<img src="/static/logo.jpg" class="logo-img" alt="Logo NUSABAYA">
 <h1>SAFE BUTTON</h1>
-<h2>Welcome</h2>
+<h2>Selamat Datang di NUSABAYA</h2>
 <p class="kecil">Komunitas - Nusa Baya Pratibodha</p>
 </div>
 <div class="kanan">
@@ -55,7 +56,7 @@ input{width:100%;padding:13px;border:2px solid #ddd;border-radius:10px;font-size
 </div>
 <div id="tab-login">
 <label>Username</label>
-<input id="loginUser" type="text" placeholder="*****" autocomplete="username">
+<input id="loginUser" type="text" placeholder="******" autocomplete="username">
 <label>Password</label>
 <input id="loginPass" type="password" placeholder="********" autocomplete="current-password">
 <button type="button" class="btn-hijau" onclick="var u=document.getElementById('loginUser').value;var p=document.getElementById('loginPass').value;var su=localStorage.getItem('username');var sp=localStorage.getItem('password');if(u===''||p===''){document.getElementById('pesanLogin').innerText='Isi Username & Password dulu!'}else if(u===su&&p===sp){document.getElementById('namaUser').innerText=u;document.getElementById('tab-login').style.display='none';document.getElementById('tab-register').style.display='none';document.getElementById('tab-dash').style.display='block'}else{document.getElementById('pesanLogin').innerText='Username / Password salah! Daftar dulu ya!'}">MASUK & LACAK LOKASI</button>
@@ -88,7 +89,7 @@ Lokasi: <span id="lokasiTxt">Belum dikirim</span><br><br>
 <button type="button" class="btn-kuning" onclick="document.getElementById('tab-dash').style.display='none';document.getElementById('tab-login').style.display='block'">KELUAR / LOGOUT</button>
 </div>
 </div>
-<div class="footer">© 2026 NBP - Nusa Baya Pratama | SAFE BUTTON</div>
+<div class="footer">© 2026 NBP - Nusa Baya Pratibodha | SAFE BUTTON</div>
 </div>
 </div>
 </body>
