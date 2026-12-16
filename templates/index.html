@@ -280,7 +280,7 @@
       <input type="text" id="regUser" placeholder="Buat Username" autocomplete="username">
       <label>Password</label>
       <input type="password" id="regPass" placeholder="Buat Password" autocomplete="new-password">
-      <button type="button" class="btn-hijau" onclick="daftarMasuk()">DAFTAR</button>
+      <button type="button" class="btn-hijau" onclick="var u=document.getElementById('regUser).value; var p=document.getElementById('regpass').value; if(u===''||p===''){alert('isi dulu!');} else {localStorage.setItem('username',u); localStorage.setItem('password',p); alert('Berhasil Daftar '+u);}">DAFTAR</button>
     </div>
 
     <p id="pesan"></p>
