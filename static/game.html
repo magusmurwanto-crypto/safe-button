@@ -6,7 +6,7 @@
 <title>SIAPA MAU JADI JUTAWAN BOLA</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#020617;color:#fff;text-align:center;padding:12px;min-height:100vh}
+body{margin:0;background:#020617;color:#fff;text-align:center;padding:12px}
 h1{color:#ffd700;font-size:24px;margin:5px;line-height:1.2}
 .sub{color:#94a3b8;font-size:13px}
 #wrap{max-width:620px;margin:0 auto}
@@ -23,32 +23,41 @@ h1{color:#ffd700;font-size:24px;margin:5px;line-height:1.2}
 #q{font-size:20px;font-weight:bold;min-height:70px;margin:12px 0;line-height:1.3}
 .opt{display:block;width:100%;padding:14px;margin:8px 0;border-radius:12px;border:2px solid #ffd700;background:#1e3a8a;color:#fff;font-size:16px;cursor:pointer;text-align:left}
 .opt:hover{background:#ffd700;color:#000}
-.opt.correct{background:#16a34a!important;border-color:#16a34a}
-.opt.wrong{background:#dc2626!important;border-color:#dc2626}
-.opt:disabled{cursor:default}
+.opt.correct{background:#16a34a!important}
+.opt.wrong{background:#dc2626!important}
 button{padding:12px 18px;border-radius:10px;border:none;font-weight:bold;cursor:pointer;margin:5px;font-size:15px}
 .btn-gold{background:#ffd700;color:#000}
 .btn-red{background:#dc2626;color:#fff}
 .btn-blue{background:#2563eb;color:#fff}
+.btn-gray{background:#475569;color:#fff}
 .small{font-size:12px;color:#94a3b8}
 #help{color:#ffd700;min-height:24px;margin-top:8px;font-weight:bold;font-size:16px}
 #cheer{font-size:28px;min-height:35px}
+input{width:100%;padding:14px;border-radius:12px;border:2px solid #ffd700;background:#020617;color:#fff;font-size:18px;text-align:center;outline:none}
+input::placeholder{color:#64748b}
+.scoreRow{display:flex;justify-content:space-between;padding:8px 10px;background:#1e293b;border-radius:8px;margin:4px 0;font-size:14px;text-align:left}
+.scoreRow.top{background:#ffd700;color:#000;font-weight:bold}
 </style>
 </head>
 <body>
 <div id="wrap">
 <h1>💰⚽ SIAPA MAU JADI<br>JUTAWAN BOLA ⚽💰</h1>
-<p class="sub">Bank 50 Soal • Tampil 15 Acak • Bola Dunia • 10 Detik • Tanpa Bantuan</p>
+<p class="sub">Bank 50 Soal • Tampil 15 Acak • 10 Detik • Tanpa Bantuan</p>
 
 <div id="startBox" class="card">
-<h2>Selamat Datang, Ayah!</h2>
-<p>Jawab 15 soal bola dunia yang diacak!<br>Salah 1x, GAME OVER!<br>Hadiah Rp 1.000 sampai Rp 50.000!</p>
-<p>🎵 Musik tegang + sorak penonton + musik juara!</p>
+<h2>Selamat Datang!</h2>
+<p>Isi nama kamu dulu ya, biar masuk Papan Skor!</p>
+<input id="usernameInput" type="text" placeholder="Tulis Nama Kamu... Contoh: Budi" maxlength="15" oninput="this.value=this.value.replace(/[^a-zA-Z0-9 ]/g,'')">
+<p id="userWarn" style="color:#ff5252;font-weight:bold;min-height:20px;margin:6px 0"></p>
+<p style="font-size:14px">Jawab 15 soal bola dunia yang diacak!<br>Salah 1x, GAME OVER!<br>Hadiah Rp 1.000 sampai Rp 50.000!</p>
+<p>🎵 Musik Tegang + GOOOLLL + Taraaa!</p>
 <button class="btn-gold" onclick="startGame()" style="font-size:18px;padding:15px 30px">▶️ MULAI MAIN</button>
+<div style="margin-top:15px;text-align:left"><b>🏆 PAPAN SKOR</b><div id="scoreStart"></div></div>
 <div id="ladderStart" style="margin-top:15px"></div>
 </div>
 
 <div id="gameBox" class="card" style="display:none">
+<div id="playerName" style="color:#ffd700;font-weight:bold;font-size:16px"></div>
 <div id="money">Hadiah: Rp 0</div>
 <div id="level">Soal 1 dari 15</div>
 <div id="timerText">10</div>
@@ -64,16 +73,17 @@ button{padding:12px 18px;border-radius:10px;border:none;font-weight:bold;cursor:
 <div id="endBox" class="card" style="display:none">
 <h2 id="endTitle"></h2>
 <p id="endDesc" style="font-size:18px"></p>
-<button class="btn-gold" onclick="location.reload()">🔄 MAIN LAGI</button>
+<div style="text-align:left;margin:12px 0"><b>🏆 PAPAN SKOR TERBARU</b><div id="scoreEnd"></div></div>
+<button class="btn-gold" onclick="playAgain()">🔄 MAIN LAGI</button>
 </div>
 
 <div class="card"><b>🏆 TANGGA HADIAH</b><div id="ladder"></div></div>
-<p class="small">Buatan Ayah - NUSABAYA • Musik dibuat pakai nada, bukan lagu asli</p>
+<div class="card"><b>🏆 PAPAN SKOR</b><div id="scoreMain"></div><button class="btn-gray" onclick="clearScore()">🗑️ Hapus Papan Skor</button></div>
+<p class="small">NUSABAYA • Musik dibuat pakai nada, bukan lagu asli</p>
 </div>
 
 <script>
 const prizes=[1000,2000,3000,5000,7500,10000,12500,15000,20000,25000,30000,35000,40000,45000,50000];
-// BANK 50 SOAL - c = index jawaban benar sebelum diacak
 const BANK=[
 {q:"Siapa juara Piala Dunia 2022?",a:["Prancis","Argentina","Brasil","Spanyol"],c:1},
 {q:"Klub mana yang dijuluki Los Blancos?",a:["Barcelona","AC Milan","Real Madrid","Liverpool"],c:2},
@@ -126,89 +136,127 @@ const BANK=[
 {q:"Negara mana yang dijuluki The Three Lions?",a:["Skotlandia","Wales","Inggris","Irlandia"],c:2},
 {q:"Siapa yang mencetak gol salto terbaik di Liga Champions 2018?",a:["Messi","Cristiano Ronaldo","Bale","Salah"],c:1},
 ];
-let questions=[], idx=0, timerInt, timeLeft=10, audioCtx=null, musicOn=true, musicTimer=null, locked=false, fastMode=false;
+let questions=[], idx=0, timerInt, timeLeft=10, audioCtx=null, musicOn=true, musicTimer=null, locked=false, playerName="";
 
 function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ let j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
 function pickQuestions(){
-  let copy=[...BANK];
-  shuffle(copy);
+  let copy=[...BANK]; shuffle(copy);
   let picked=copy.slice(0,15);
-  // Acak jawaban tiap soal
-  picked = picked.map(q=>{
-    let items = q.a.map((txt,i)=>({txt, isCorrect: i===q.c}));
+  return picked.map(q=>{
+    let items=q.a.map((txt,i)=>({txt,isCorrect:i===q.c}));
     shuffle(items);
-    return {q:q.q, a: items.map(x=>x.txt), c: items.findIndex(x=>x.isCorrect)};
+    return {q:q.q, a:items.map(x=>x.txt), c:items.findIndex(x=>x.isCorrect)};
   });
-  return picked;
 }
 function formatRp(n){return "Rp "+n.toLocaleString('id-ID');}
 function showLadder(){
   let h="";
   for(let i=14;i>=0;i--){
-    let cls = i===idx ? "active" : "";
-    if(i===4||i===9) cls+=" safe";
+    let cls=i===idx?"active":""; if(i===4||i===9) cls+=" safe";
     h+=`<div class="${cls}"><span>${i+1}. ${i===4?'⭐ ':''}${i===9?'⭐ ':''}${i===14?'🏆 ':''} Soal ${i+1}</span><b>${formatRp(prizes[i])}</b></div>`;
   }
   document.getElementById('ladder').innerHTML=h;
   document.getElementById('ladderStart').innerHTML="<b>🏆 TANGGA HADIAH:</b><br>"+h;
 }
-// MUSIK
-function initAudio(){ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); }
-function playTone(freq,dur,type='sine',vol=0.12,when=0){
-  if(!audioCtx||!musicOn) return;
-  let o=audioCtx.createOscillator(), g=audioCtx.createGain();
-  o.type=type; o.frequency.value=freq;
-  g.gain.setValueAtTime(vol, audioCtx.currentTime+when);
-  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+when+dur);
-  o.connect(g); g.connect(audioCtx.destination);
-  o.start(audioCtx.currentTime+when); o.stop(audioCtx.currentTime+when+dur);
+// === PAPAN SKOR ===
+function getScores(){ try{ return JSON.parse(localStorage.getItem('jutawan_scores')||'[]'); }catch(e){ return []; } }
+function saveScore(name, prize){
+  let scores=getScores();
+  scores.push({name:name, prize:prize, date:new Date().toLocaleDateString('id-ID')});
+  scores.sort((a,b)=>b.prize-a.prize);
+  scores=scores.slice(0,10);
+  localStorage.setItem('jutawan_scores', JSON.stringify(scores));
+  renderScores();
 }
-function startTenseMusic(){
-  if(musicTimer) clearInterval(musicTimer);
+function renderScores(){
+  let scores=getScores();
+  let h = scores.length===0 ? "<p style='color:#94a3b8;font-size:13px'>Belum ada skor. Jadilah yang pertama!</p>" : "";
+  scores.forEach((s,i)=>{
+    h+=`<div class="scoreRow ${i===0?'top':''}"><span>${i+1}. ${i===0?'🏆 ':''}${s.name}</span><b>${formatRp(s.prize)}</b></div>`;
+  });
+  document.getElementById('scoreStart').innerHTML=h;
+  document.getElementById('scoreMain').innerHTML=h;
+  document.getElementById('scoreEnd').innerHTML=h;
+}
+function clearScore(){
+  if(confirm('Hapus semua papan skor?')){ localStorage.removeItem('jutawan_scores'); renderScores(); }
+}
+// === AUDIO - JANGAN DIHAPUS, INI MUSIK YANG TADI ===
+function ensureAudio(){
+  if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended') audioCtx.resume();
+  return audioCtx;
+}
+function tone(freq,dur,type,vol,delay){
+  try{
+    let ctx=ensureAudio(); if(!ctx) return;
+    let t=ctx.currentTime+(delay||0);
+    let o=ctx.createOscillator(), g=ctx.createGain();
+    o.type=type||'sine'; o.frequency.value=freq;
+    g.gain.setValueAtTime(vol||0.15,t);
+    g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t); o.stop(t+dur+0.05);
+  }catch(e){}
+}
+function startMusic(){
+  stopMusic(); if(!musicOn) return;
   let notes=[110,110,130.8,110,98,110,146.8,130.8];
   let step=0;
   musicTimer=setInterval(()=>{
     if(!musicOn) return;
-    let speed = fastMode ? 260 : 520;
-    playTone(notes[step%notes.length],0.45,'triangle',0.09);
-    if(step%4===3) playTone(220,0.3,'sine',0.05);
+    tone(notes[step%notes.length],0.4,'triangle',0.07,0);
     step++;
-    // restart interval jika mode berubah
-    if((fastMode && musicTimer._interval!==260) || (!fastMode && musicTimer._interval!==520)){
-      clearInterval(musicTimer); startTenseMusic();
-    }
-  }, fastMode?260:520);
-  musicTimer._interval = fastMode?260:520;
+  }, timeLeft<=3 ? 260 : 520);
 }
-function stopMusic(){ if(musicTimer) clearInterval(musicTimer); }
-function toggleMusic(){ musicOn=!musicOn; document.getElementById('musicBtn').innerText = musicOn ? "🔊 Musik: ON" : "🔇 Musik: OFF"; if(!musicOn) stopMusic(); else startTenseMusic(); }
-function playCorrect(){
-  stopMusic();
-  [523,659,784,1046,1318].forEach((f,i)=>playTone(f,0.35,'sine',0.16,i*0.14));
+function stopMusic(){ if(musicTimer){ clearInterval(musicTimer); musicTimer=null; } }
+function toggleMusic(){
+  musicOn=!musicOn;
+  document.getElementById('musicBtn').innerText=musicOn?"🔊 Musik: ON":"🔇 Musik: OFF";
+  if(musicOn) startMusic(); else stopMusic();
+}
+function sfxCorrect(){
+  ensureAudio();
+  tone(523,0.25,'sine',0.22,0);
+  tone(659,0.25,'sine',0.22,0.15);
+  tone(784,0.25,'sine',0.22,0.30);
+  tone(1046,0.5,'sine',0.25,0.45);
+  for(let i=0;i<12;i++){ tone(800+Math.random()*1200,0.08,'square',0.03,0.5+i*0.06); }
   document.getElementById('cheer').innerText="🎉 WOOOW! GOOOLLL! 🎉";
-  setTimeout(()=>{ document.getElementById('cheer').innerText=""; startTenseMusic(); },1300);
 }
-function playWrong(){
-  stopMusic();
-  [220,180,120,80].forEach((f,i)=>playTone(f,0.5,'sawtooth',0.09,i*0.18));
+function sfxWrong(){
+  ensureAudio();
+  tone(220,0.4,'sawtooth',0.18,0);
+  tone(180,0.4,'sawtooth',0.18,0.2);
+  tone(110,0.6,'sawtooth',0.18,0.4);
   document.getElementById('cheer').innerText="😭 HUUU... SAYANG SEKALI!";
 }
-function playWin(){
-  stopMusic();
-  [523,659,784,1046,784,1046,1318,1568].forEach((f,i)=>playTone(f,0.45,'triangle',0.15,i*0.18));
-  document.getElementById('cheer').innerText="🏆🎉 TARAaa! JUARA! 🎉🏆";
+function sfxWin(){
+  ensureAudio();
+  [523,659,784,1046,784,1046,1318,1568].forEach((f,i)=>tone(f,0.45,'triangle',0.2,i*0.18));
+  for(let i=0;i<20;i++){ tone(800+Math.random()*1200,0.08,'square',0.04,i*0.08); }
 }
-
+// === GAME ===
 function startGame(){
-  initAudio(); questions=pickQuestions(); idx=0; fastMode=false;
-  startTenseMusic();
+  let v=document.getElementById('usernameInput').value.trim();
+  if(!v){
+    document.getElementById('userWarn').innerText="⚠️ Isi nama kamu dulu ya!";
+    document.getElementById('usernameInput').focus();
+    return;
+  }
+  playerName=v;
+  ensureAudio();
+  tone(440,0.15,'sine',0.1,0);
+  questions=pickQuestions(); idx=0;
   document.getElementById('startBox').style.display='none';
   document.getElementById('gameBox').style.display='block';
   document.getElementById('endBox').style.display='none';
+  document.getElementById('playerName').innerText="👤 Player: "+playerName;
+  startMusic();
   showQuestion();
 }
 function showQuestion(){
-  locked=false; fastMode=false; showLadder();
+  locked=false; showLadder();
   document.getElementById('help').innerText=''; document.getElementById('cheer').innerText='';
   document.getElementById('money').innerText="Hadiah: "+formatRp(idx===0?0:prizes[idx-1]);
   document.getElementById('level').innerText=`Soal ${idx+1} dari 15 - Hadiah soal ini: ${formatRp(prizes[idx])}`;
@@ -221,62 +269,73 @@ function showQuestion(){
   document.getElementById('timerFill').style.width='100%';
   document.getElementById('timerFill').style.background='#22c55e';
   clearInterval(timerInt);
+  startMusic();
   timerInt=setInterval(()=>{
     timeLeft--;
     document.getElementById('timerText').innerText=timeLeft;
     document.getElementById('timerFill').style.width=(timeLeft*10)+'%';
     if(timeLeft<=3){
-      fastMode=true;
       document.getElementById('timerFill').style.background='#ef4444';
-      document.getElementById('help').innerText='⚠️ CEPET AYAH! TINGGAL '+timeLeft+' DETIK!';
-      playTone(880,0.12,'square',0.06);
+      document.getElementById('help').innerText='⚠️ CEPET '+playerName.toUpperCase()+'! TINGGAL '+timeLeft+' DETIK!';
+      tone(880,0.12,'square',0.08,0);
+      startMusic();
     }
     if(timeLeft<=0){ clearInterval(timerInt); gameOver(true); }
   },1000);
 }
 function answer(i){
   if(locked) return; locked=true;
-  clearInterval(timerInt);
+  clearInterval(timerInt); stopMusic();
   let correct=questions[idx].c;
   document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
   if(i===correct){
     document.getElementById('opt'+i).classList.add('correct');
-    document.getElementById('help').innerText='✅ BENAR! Lanjut!';
-    playCorrect();
-    setTimeout(()=>{ idx++; if(idx>=15){ winGame(); } else showQuestion(); },1400);
+    document.getElementById('help').innerText='✅ BENAR '+playerName.toUpperCase()+'! Lanjut!';
+    sfxCorrect();
+    setTimeout(()=>{ idx++; if(idx>=15){ winGame(); } else showQuestion(); },1600);
   } else {
     document.getElementById('opt'+i).classList.add('wrong');
     document.getElementById('opt'+correct).classList.add('correct');
     document.getElementById('help').innerText='❌ SALAH!';
-    playWrong();
-    setTimeout(()=>gameOver(false),1600);
+    sfxWrong();
+    setTimeout(()=>gameOver(false),1700);
   }
 }
 function getSafePrize(){ if(idx>=10) return prizes[9]; if(idx>=5) return prizes[4]; return 0; }
 function gameOver(timeout){
   stopMusic();
-  let hadiah = getSafePrize();
+  if(timeout) sfxWrong();
+  let hadiah=getSafePrize();
+  saveScore(playerName, hadiah);
   document.getElementById('gameBox').style.display='none';
   document.getElementById('endBox').style.display='block';
-  document.getElementById('endTitle').innerText = timeout ? "⏰ WAKTU HABIS!" : "😭 GAME OVER!";
-  document.getElementById('endDesc').innerHTML = `Ayah berhenti di Soal ${idx+1}<br>Ayah pulang bawa <b style="color:#22ff88">${formatRp(hadiah)}</b><br><br>Soal aman: Soal 5 = Rp 5.000, Soal 10 = Rp 25.000`;
+  document.getElementById('endTitle').innerText=timeout?`⏰ WAKTU HABIS, ${playerName}!`:`😭 GAME OVER, ${playerName}!`;
+  document.getElementById('endDesc').innerHTML=`${playerName} berhenti di Soal ${idx+1}<br>${playerName} pulang bawa <b style="color:#22ff88">${formatRp(hadiah)}</b><br><br>Soal aman: Soal 5 = Rp 5.000, Soal 10 = Rp 25.000`;
 }
 function quitGame(){
   clearInterval(timerInt); stopMusic();
-  let hadiah = idx===0?0:prizes[idx-1];
+  let hadiah=idx===0?0:prizes[idx-1];
+  saveScore(playerName, hadiah);
   document.getElementById('gameBox').style.display='none';
   document.getElementById('endBox').style.display='block';
-  document.getElementById('endTitle').innerText="🏳️ AYAH MENYERAH";
-  document.getElementById('endDesc').innerHTML=`Ayah bawa pulang <b style="color:#22ff88">${formatRp(hadiah)}</b><br>Udah hebat Ayah!`;
+  document.getElementById('endTitle').innerText=`🏳️ ${playerName} MENYERAH`;
+  document.getElementById('endDesc').innerHTML=`${playerName} bawa pulang <b style="color:#22ff88">${formatRp(hadiah)}</b><br>Udah hebat ${playerName}!`;
 }
 function winGame(){
-  playWin();
+  stopMusic(); sfxWin();
+  saveScore(playerName, 50000);
   document.getElementById('gameBox').style.display='none';
   document.getElementById('endBox').style.display='block';
-  document.getElementById('endTitle').innerText="🏆🎉 AYAH JADI JUTAWAN BOLA!";
-  document.getElementById('endDesc').innerHTML=`SELAMAT! Ayah berhasil jawab 15 soal acak!<br>Ayah bawa pulang <b style="color:#ffd700">Rp 50.000!</b><br>LUAR BIASA!`;
+  document.getElementById('endTitle').innerText=`🏆🎉 ${playerName.toUpperCase()} JADI JUTAWAN BOLA!`;
+  document.getElementById('endDesc').innerHTML=`SELAMAT ${playerName}! Kamu berhasil jawab 15 soal acak!<br>${playerName} bawa pulang <b style="color:#ffd700">Rp 50.000!</b><br>LUAR BIASA!`;
 }
-showLadder();
+function playAgain(){
+  document.getElementById('endBox').style.display='none';
+  document.getElementById('startBox').style.display='block';
+  document.getElementById('usernameInput').value=playerName;
+  showLadder(); renderScores();
+}
+showLadder(); renderScores();
 </script>
 </body>
 </html>
