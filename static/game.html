@@ -25,11 +25,14 @@ h1{color:#ffd700;font-size:24px;margin:5px;line-height:1.2}
 .opt:hover{background:#ffd700;color:#000}
 .opt.correct{background:#16a34a!important}
 .opt.wrong{background:#dc2626!important}
+.opt.hiddenOpt{opacity:0.2;text-decoration:line-through;pointer-events:none}
 button{padding:12px 18px;border-radius:10px;border:none;font-weight:bold;cursor:pointer;margin:5px;font-size:15px}
 .btn-gold{background:#ffd700;color:#000}
 .btn-red{background:#dc2626;color:#fff}
 .btn-blue{background:#2563eb;color:#fff}
 .btn-gray{background:#475569;color:#fff}
+.btn-help{background:#9333ea;color:#fff;width:100%;font-size:15px}
+.btn-help:disabled{background:#334155;color:#94a3b8;cursor:not-allowed}
 .small{font-size:12px;color:#94a3b8}
 #help{color:#ffd700;min-height:24px;margin-top:8px;font-weight:bold;font-size:16px}
 #cheer{font-size:28px;min-height:35px}
@@ -37,19 +40,22 @@ input{width:100%;padding:14px;border-radius:12px;border:2px solid #ffd700;backgr
 input::placeholder{color:#64748b}
 .scoreRow{display:flex;justify-content:space-between;padding:8px 10px;background:#1e293b;border-radius:8px;margin:4px 0;font-size:14px;text-align:left}
 .scoreRow.top{background:#ffd700;color:#000;font-weight:bold}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin:4px}
+.b-easy{background:#16a34a}.b-med{background:#eab308;color:#000}.b-hard{background:#f97316}.b-vhard{background:#dc2626}
+.helpBox{background:#2e1065;border:2px dashed #a855f7;border-radius:12px;padding:10px;margin:10px 0}
 </style>
 </head>
 <body>
 <div id="wrap">
 <h1>💰⚽ SIAPA MAU JADI<br>JUTAWAN BOLA ⚽💰</h1>
-<p class="sub">Bank 50 Soal • Tampil 15 Acak • 10 Detik • Tanpa Bantuan</p>
+<p class="sub">Bank 100 Soal • 20 Soal: 5 Gampang, 5 Agak Susah, 5 Susah, 5 Susah Banget • 15 Detik • Bantuan 50:50 cuma 2x!</p>
 
 <div id="startBox" class="card">
 <h2>Selamat Datang!</h2>
 <p>Isi nama kamu dulu ya, biar masuk Papan Skor!</p>
-<input id="usernameInput" type="text" placeholder="Tulis Nama Kamu... Contoh: Budi" maxlength="15" oninput="this.value=this.value.replace(/[^a-zA-Z0-9 ]/g,'')">
+<input id="usernameInput" type="text" placeholder="Tulis Nama Kamu... Contoh: Budi" maxlength="15">
 <p id="userWarn" style="color:#ff5252;font-weight:bold;min-height:20px;margin:6px 0"></p>
-<p style="font-size:14px">Jawab 15 soal bola dunia yang diacak!<br>Salah 1x, GAME OVER!<br>Hadiah Rp 1.000 sampai Rp 50.000!</p>
+<p style="font-size:14px">20 Soal! Makin ke atas makin susah!<br>Soal Aman: 5, 10, 15, 20<br>💡 Bantuan 50:50: 1x di SUSAH + 1x di SUSAH BANGET!<br>Hadiah Rp 1.000 sampai Rp 50.000!</p>
 <p>🎵 Musik Tegang + GOOOLLL + Taraaa!</p>
 <button class="btn-gold" onclick="startGame()" style="font-size:18px;padding:15px 30px">▶️ MULAI MAIN</button>
 <div style="margin-top:15px;text-align:left"><b>🏆 PAPAN SKOR</b><div id="scoreStart"></div></div>
@@ -59,12 +65,18 @@ input::placeholder{color:#64748b}
 <div id="gameBox" class="card" style="display:none">
 <div id="playerName" style="color:#ffd700;font-weight:bold;font-size:16px"></div>
 <div id="money">Hadiah: Rp 0</div>
-<div id="level">Soal 1 dari 15</div>
-<div id="timerText">10</div>
+<div id="level">Soal 1 dari 20</div>
+<div id="diffBadge"></div>
+<div id="timerText">15</div>
 <div id="timerBar"><div id="timerFill"></div></div>
 <div id="cheer"></div>
 <button class="btn-blue" onclick="toggleMusic()" id="musicBtn">🔊 Musik: ON</button>
 <button class="btn-red" onclick="quitGame()">🏳️ MENYERAH</button>
+<div id="helpBox" class="helpBox" style="display:none">
+<div style="font-size:13px;color:#d8b4fe">💡 BANTUAN 50:50 - Hilangkan 2 Jawaban Salah!</div>
+<button class="btn-help" id="helpBtn" onclick="useFiftyFifty()">💡 PAKAI BANTUAN - HILANGKAN 2 JAWABAN SALAH!</button>
+<div id="helpLeft" style="font-size:12px;color:#d8b4fe"></div>
+</div>
 <div id="q"></div>
 <div id="opts"></div>
 <div id="help"></div>
@@ -77,88 +89,156 @@ input::placeholder{color:#64748b}
 <button class="btn-gold" onclick="playAgain()">🔄 MAIN LAGI</button>
 </div>
 
-<div class="card"><b>🏆 TANGGA HADIAH</b><div id="ladder"></div></div>
+<div class="card"><b>🏆 TANGGA HADIAH - AMAN DI 5, 10, 15, 20</b><div id="ladder"></div></div>
 <div class="card"><b>🏆 PAPAN SKOR</b><div id="scoreMain"></div><button class="btn-gray" onclick="clearScore()">🗑️ Hapus Papan Skor</button></div>
 <p class="small">NUSABAYA • Musik dibuat pakai nada, bukan lagu asli</p>
 </div>
 
 <script>
-const prizes=[1000,2000,3000,5000,7500,10000,12500,15000,20000,25000,30000,35000,40000,45000,50000];
-const BANK=[
-{q:"Siapa juara Piala Dunia 2022?",a:["Prancis","Argentina","Brasil","Spanyol"],c:1},
+const prizes=[1000,1500,2000,2500,3000,4000,5000,6000,7500,10000,12500,15000,17500,20000,25000,30000,35000,40000,45000,50000];
+const SAFE_IDX=[4,9,14,19];
+const EASY=[
+{q:"Berapa pemain 1 tim di lapangan?",a:["9","10","11","12"],c:2},
+{q:"Berapa lama waktu normal pertandingan?",a:["60 menit","80 menit","90 menit","120 menit"],c:2},
+{q:"Liga Inggris disebut?",a:["La Liga","Serie A","Premier League","Bundesliga"],c:2},
+{q:"Siapa yang dijuluki CR7?",a:["Messi","Neymar","Cristiano Ronaldo","Mbappe"],c:2},
 {q:"Klub mana yang dijuluki Los Blancos?",a:["Barcelona","AC Milan","Real Madrid","Liverpool"],c:2},
-{q:"Berapa lama waktu normal pertandingan sepak bola?",a:["60 menit","80 menit","90 menit","120 menit"],c:2},
-{q:"Siapa kapten Timnas Indonesia di Piala Asia 2023?",a:["Asnawi Mangkualam","Pratama Arhan","Elkan Baggott","Marselino Ferdinan"],c:0},
-{q:"Liga Inggris disebut juga?",a:["La Liga","Serie A","Premier League","Bundesliga"],c:2},
-{q:"Siapa yang dijuluki CR7?",a:["Lionel Messi","Neymar","Cristiano Ronaldo","Kylian Mbappe"],c:2},
-{q:"Piala Dunia 2026 diadakan di mana?",a:["Qatar","Amerika, Kanada & Meksiko","Jerman","Arab Saudi"],c:1},
-{q:"Berapa pemain 1 tim di lapangan?",a:["9 orang","10 orang","11 orang","12 orang"],c:2},
-{q:"Klub mana yang bermarkas di Old Trafford?",a:["Man City","Chelsea","Arsenal","Manchester United"],c:3},
-{q:"Siapa pelatih Timnas Indonesia dari Korea Selatan?",a:["Park Hang-seo","Shin Tae-yong","Kim Pan-gon","Philippe Troussier"],c:1},
 {q:"Negara mana paling banyak juara Piala Dunia?",a:["Jerman","Argentina","Brasil","Italia"],c:2},
-{q:"Apa nama bola resmi Piala Dunia 2022?",a:["Jabulani","Telstar","Al Rihla","Brazuca"],c:2},
-{q:"Siapa yang dijuluki La Pulga?",a:["Cristiano Ronaldo","Lionel Messi","Paolo Maldini","Ronaldinho"],c:1},
-{q:"Klub mana juara Liga Champions 2024?",a:["Man City","Real Madrid","Bayern Munich","Inter Milan"],c:1},
 {q:"Persija Jakarta dari kota mana?",a:["Surabaya","Bandung","Jakarta","Medan"],c:2},
-{q:"Siapa top skor sepanjang masa Piala Dunia?",a:["Miroslav Klose","Ronaldo Nazario","Pele","Gerd Muller"],c:0},
-{q:"Negara mana juara Euro 2024?",a:["Inggris","Prancis","Spanyol","Italia"],c:2},
-{q:"Klub mana yang dijuluki The Reds di Inggris?",a:["Chelsea","Liverpool","Arsenal","Tottenham"],c:1},
-{q:"Berapa kali Brasil juara Piala Dunia?",a:["3 kali","4 kali","5 kali","6 kali"],c:2},
-{q:"Siapa pemain yang terkenal dengan tendangan SiUUU?",a:["Messi","Neymar","Cristiano Ronaldo","Mbappe"],c:2},
-{q:"Stadion Gelora Bung Karno ada di kota mana?",a:["Bandung","Surabaya","Jakarta","Medan"],c:2},
+{q:"Berapa jumlah kartu kuning sebelum kartu merah?",a:["1","2","3","4"],c:1},
+{q:"Klub mana yang bermarkas di Old Trafford?",a:["Man City","Chelsea","Arsenal","Man United"],c:3},
 {q:"Liga Spanyol disebut?",a:["Serie A","La Liga","Ligue 1","Bundesliga"],c:1},
-{q:"Siapa kiper legendaris Italia yang dijuluki Superman?",a:["Iker Casillas","Gianluigi Buffon","Manuel Neuer","Edwin van der Sar"],c:1},
-{q:"Klub mana yang dijuluki Blaugrana?",a:["Real Madrid","Barcelona","Atletico Madrid","Sevilla"],c:1},
-{q:"Berapa jarak titik penalti dari gawang?",a:["9 meter","11 meter","12 meter","16 meter"],c:1},
-{q:"Siapa yang mencetak gol tangan Tuhan 1986?",a:["Pele","Maradona","Messi","Cruyff"],c:1},
-{q:"Negara mana tuan rumah Piala Dunia 2018?",a:["Brasil","Rusia","Qatar","Jerman"],c:1},
-{q:"Klub mana yang punya julukan Si Nyonya Tua?",a:["AC Milan","Inter Milan","Juventus","AS Roma"],c:2},
-{q:"Siapa pelatih Real Madrid yang botak dan terkenal?",a:["Pep Guardiola","Zinedine Zidane","Carlo Ancelotti","Jose Mourinho"],c:1},
-{q:"Pemain Indonesia yang main di Port FC Thailand?",a:["Asnawi Mangkualam","Witan Sulaeman","Egy Maulana","Saddil Ramdani"],c:0},
-{q:"Berapa menit perpanjangan waktu jika seri di babak gugur?",a:["15 menit","30 menit","45 menit","60 menit"],c:1},
-{q:"Siapa yang dijuluki The Special One?",a:["Pep Guardiola","Jurgen Klopp","Jose Mourinho","Carlo Ancelotti"],c:2},
-{q:"Klub mana juara Liga Inggris 2023-2024?",a:["Arsenal","Liverpool","Manchester City","Chelsea"],c:2},
-{q:"Negara mana yang dijuluki Tim Samba?",a:["Argentina","Brasil","Spanyol","Portugal"],c:1},
-{q:"Siapa pencetak gol terbanyak Timnas Indonesia?",a:["Bambang Pamungkas","Boaz Solossa","Kurniawan Dwi Yulianto","Irfan Bachdim"],c:0},
-{q:"Apa nama piala untuk klub terbaik Eropa?",a:["Piala Dunia","Liga Champions","Euro","Copa America"],c:1},
-{q:"Siapa yang dijuluki King Leo?",a:["Cristiano Ronaldo","Neymar","Lionel Messi","Ronaldinho"],c:2},
-{q:"Klub mana yang bermarkas di Anfield?",a:["Everton","Liverpool","Man United","Leeds"],c:1},
-{q:"Berapa jumlah kartu kuning sebelum kena kartu merah?",a:["1","2","3","4"],c:1},
-{q:"Negara mana juara Copa America 2024?",a:["Brasil","Uruguay","Argentina","Kolombia"],c:2},
-{q:"Siapa pemain muda Prancis yang lari nya kencang banget?",a:["Griezmann","Mbappe","Dembele","Pogba"],c:1},
-{q:"Klub mana yang dijuluki Die Roten?",a:["Dortmund","Bayern Munich","Leverkusen","Schalke"],c:1},
-{q:"Siapa yang jadi top skor Piala Dunia 2022?",a:["Lionel Messi","Kylian Mbappe","Julian Alvarez","Olivier Giroud"],c:1},
+{q:"Stadion Gelora Bung Karno di kota mana?",a:["Bandung","Surabaya","Jakarta","Medan"],c:2},
 {q:"Persib Bandung dari kota mana?",a:["Jakarta","Surabaya","Bandung","Semarang"],c:2},
-{q:"Apa sebutan untuk gol dari jarak jauh yang indah?",a:["Gol bunuh diri","Gol spektakuler","Gol offside","Gol penalti"],c:1},
-{q:"Siapa kapten Argentina saat juara Piala Dunia 2022?",a:["Di Maria","Messi","Otamendi","Martinez"],c:1},
+{q:"Siapa yang dijuluki La Pulga?",a:["Ronaldo","Lionel Messi","Maldini","Ronaldinho"],c:1},
+{q:"Klub mana yang dijuluki The Reds di Inggris?",a:["Chelsea","Liverpool","Arsenal","Tottenham"],c:1},
 {q:"Liga Italia disebut?",a:["La Liga","Serie A","Bundesliga","Ligue 1"],c:1},
-{q:"Siapa kiper Jerman yang suka maju sampai tengah lapangan?",a:["Buffon","Casillas","Manuel Neuer","Courtois"],c:2},
-{q:"Negara mana yang dijuluki The Three Lions?",a:["Skotlandia","Wales","Inggris","Irlandia"],c:2},
-{q:"Siapa yang mencetak gol salto terbaik di Liga Champions 2018?",a:["Messi","Cristiano Ronaldo","Bale","Salah"],c:1},
+{q:"Berapa jarak titik penalti dari gawang?",a:["9 meter","11 meter","12 meter","16 meter"],c:1},
+{q:"Negara mana yang dijuluki Tim Samba?",a:["Argentina","Brasil","Spanyol","Portugal"],c:1},
+{q:"Apa nama piala klub terbaik Eropa?",a:["Piala Dunia","Liga Champions","Euro","Copa America"],c:1},
+{q:"Klub mana yang bermarkas di Anfield?",a:["Everton","Liverpool","Man United","Leeds"],c:1},
+{q:"Siapa yang dijuluki King Leo?",a:["Ronaldo","Neymar","Lionel Messi","Ronaldinho"],c:2},
+{q:"Warna kartu untuk pelanggaran keras?",a:["Kuning","Merah","Hijau","Biru"],c:1},
+{q:"Siapa yang menendang bola dari tengah pertama kali?",a:["Kiper","Striker","Wasit","Bek"],c:1},
+{q:"Berapa gawang dalam 1 lapangan?",a:["1","2","3","4"],c:1},
+{q:"Posisi yang boleh pegang bola pakai tangan?",a:["Striker","Bek","Kiper","Gelandang"],c:2},
+{q:"Siapa yang memimpin pertandingan?",a:["Pelatih","Wasit","Kapten","Kiper"],c:1},
 ];
-let questions=[], idx=0, timerInt, timeLeft=10, audioCtx=null, musicOn=true, musicTimer=null, locked=false, playerName="";
+const MEDIUM=[
+{q:"Siapa juara Piala Dunia 2022?",a:["Prancis","Argentina","Brasil","Spanyol"],c:1},
+{q:"Siapa kapten Timnas Indonesia di Piala Asia 2023?",a:["Asnawi Mangkualam","Pratama Arhan","Elkan Baggott","Marselino Ferdinan"],c:0},
+{q:"Piala Dunia 2026 diadakan di mana?",a:["Qatar","Amerika, Kanada & Meksiko","Jerman","Arab Saudi"],c:1},
+{q:"Siapa pelatih Timnas Indonesia dari Korea?",a:["Park Hang-seo","Shin Tae-yong","Kim Pan-gon","Troussier"],c:1},
+{q:"Apa nama bola resmi Piala Dunia 2022?",a:["Jabulani","Telstar","Al Rihla","Brazuca"],c:2},
+{q:"Klub mana juara Liga Champions 2024?",a:["Man City","Real Madrid","Bayern","Inter"],c:1},
+{q:"Negara mana juara Euro 2024?",a:["Inggris","Prancis","Spanyol","Italia"],c:2},
+{q:"Berapa kali Brasil juara Piala Dunia?",a:["3","4","5","6"],c:2},
+{q:"Siapa pemain yang terkenal SiUUU?",a:["Messi","Neymar","Cristiano Ronaldo","Mbappe"],c:2},
+{q:"Negara mana tuan rumah Piala Dunia 2018?",a:["Brasil","Rusia","Qatar","Jerman"],c:1},
+{q:"Klub mana juara Liga Inggris 2023-2024?",a:["Arsenal","Liverpool","Man City","Chelsea"],c:2},
+{q:"Negara mana juara Copa America 2024?",a:["Brasil","Uruguay","Argentina","Kolombia"],c:2},
+{q:"Siapa kapten Argentina saat juara 2022?",a:["Di Maria","Messi","Otamendi","Martinez"],c:1},
+{q:"Negara mana yang dijuluki The Three Lions?",a:["Skotlandia","Wales","Inggris","Irlandia"],c:2},
+{q:"Siapa yang jadi top skor Piala Dunia 2022?",a:["Messi","Kylian Mbappe","Alvarez","Giroud"],c:1},
+{q:"Siapa pencetak gol terbanyak Timnas Indonesia?",a:["Bambang Pamungkas","Boaz Solossa","Kurniawan","Irfan Bachdim"],c:0},
+{q:"Klub mana yang dijuluki Blaugrana?",a:["Real Madrid","Barcelona","Atletico","Sevilla"],c:1},
+{q:"Klub mana yang dijuluki Si Nyonya Tua?",a:["AC Milan","Inter","Juventus","AS Roma"],c:2},
+{q:"Klub mana yang dijuluki Die Roten?",a:["Dortmund","Bayern Munich","Leverkusen","Schalke"],c:1},
+{q:"Berapa menit perpanjangan waktu jika seri?",a:["15","30","45","60"],c:1},
+{q:"Siapa yang dijuluki The Special One?",a:["Pep","Klopp","Jose Mourinho","Ancelotti"],c:2},
+{q:"Pemain Indonesia yang main di Port FC Thailand?",a:["Asnawi Mangkualam","Witan","Egy","Saddil"],c:0},
+{q:"Siapa kiper Jerman yang suka maju ke tengah?",a:["Buffon","Casillas","Manuel Neuer","Courtois"],c:2},
+{q:"Siapa yang mencetak gol tangan Tuhan 1986?",a:["Pele","Maradona","Messi","Cruyff"],c:1},
+{q:"Siapa pelatih Real Madrid yang botak?",a:["Pep","Zinedine Zidane","Ancelotti","Mourinho"],c:1},
+];
+const HARD=[
+{q:"Siapa top skor sepanjang masa Piala Dunia?",a:["Miroslav Klose","Ronaldo Nazario","Pele","Gerd Muller"],c:0},
+{q:"Siapa kiper legendaris Italia dijuluki Superman?",a:["Casillas","Gianluigi Buffon","Neuer","Van der Sar"],c:1},
+{q:"Siapa yang mencetak gol salto terbaik di UCL 2018?",a:["Messi","Cristiano Ronaldo","Bale","Salah"],c:1},
+{q:"Siapa yang mencetak gol spektakuler dari jarak jauh disebut?",a:["Gol bunuh diri","Gol spektakuler","Gol offside","Gol penalti"],c:1},
+{q:"Siapa pemain muda Prancis yang larinya kencang?",a:["Griezmann","Mbappe","Dembele","Pogba"],c:1},
+{q:"Tahun berapa Indonesia pertama ikut Piala Asia?",a:["1996","2000","2004","2007"],c:0},
+{q:"Siapa pelatih yang bawa Italia juara Piala Dunia 2006?",a:["Ancelotti","Marcello Lippi","Conte","Mancini"],c:1},
+{q:"Klub mana yang dijuluki Bianconeri?",a:["Inter","AC Milan","Juventus","Napoli"],c:2},
+{q:"Berapa kali Jerman juara Piala Dunia?",a:["2","3","4","5"],c:2},
+{q:"Siapa yang dijuluki El Fenomeno?",a:["Ronaldinho","Ronaldo Nazario","Rivaldo","Romario"],c:1},
+{q:"Stadion mana yang jadi final Piala Dunia 2022?",a:["Al Bayt","Lusail","Al Thumama","Education City"],c:1},
+{q:"Siapa yang dijuluki The Egyptian King?",a:["Mane","Salah","Hazard","Mahrez"],c:1},
+{q:"Klub mana yang dijuluki The Gunners?",a:["Chelsea","Arsenal","Tottenham","West Ham"],c:1},
+{q:"Siapa yang dijuluki Il Capitano di AC Milan?",a:["Maldini","Baresi","Nesta","Gattuso"],c:0},
+{q:"Negara mana yang dijuluki Oranje?",a:["Belgia","Belanda","Jerman","Denmark"],c:1},
+{q:"Siapa top skor Liga Inggris sepanjang masa?",a:["Rooney","Alan Shearer","Kane","Aguero"],c:1},
+{q:"Klub mana yang dijuluki Los Colchoneros?",a:["Sevilla","Real Madrid","Atletico Madrid","Valencia"],c:2},
+{q:"Siapa yang dijuluki Si Anak Ajaib dari Rosario?",a:["Di Maria","Messi","Aguero","Dybala"],c:1},
+{q:"Berapa kali Italia juara Piala Dunia?",a:["2","3","4","5"],c:2},
+{q:"Siapa yang bawa Leicester juara Liga Inggris 2016?",a:["Mourinho","Ranieri","Guardiola","Klopp"],c:1},
+{q:"Klub mana yang dijuluki The Blues di London?",a:["Arsenal","Chelsea","Fulham","Brentford"],c:1},
+{q:"Siapa yang dijuluki The Professor di Arsenal?",a:["Wenger","Ferguson","Mourinho","Ancelotti"],c:0},
+{q:"Negara mana yang dijuluki Les Bleus?",a:["Belgia","Prancis","Italia","Spanyol"],c:1},
+{q:"Siapa yang dijuluki O Rei?",a:["Maradona","Pele","Cruyff","Di Stefano"],c:1},
+{q:"Klub mana yang dijuluki Rossoneri?",a:["Inter","AC Milan","Juventus","Roma"],c:1},
+];
+const VHARD=[
+{q:"Siapa yang mencetak gol tercepat di Piala Dunia?",a:["Hakan Sukur","Klose","Pele","Ronaldo"],c:0},
+{q:"Berapa detik gol tercepat Piala Dunia oleh Hakan Sukur?",a:["9 detik","11 detik","15 detik","20 detik"],c:1},
+{q:"Siapa satu-satunya pemain yang juara Piala Dunia 3x?",a:["Maradona","Pele","Messi","Beckenbauer"],c:1},
+{q:"Negara mana yang pertama kali juara Piala Dunia 1930?",a:["Brasil","Uruguay","Italia","Argentina"],c:1},
+{q:"Siapa yang dijuluki Der Kaiser?",a:["Beckenbauer","Muller","Rummenigge","Matthaus"],c:0},
+{q:"Klub mana yang pertama juara Liga Champions 1956?",a:["Barcelona","Real Madrid","AC Milan","Benfica"],c:1},
+{q:"Siapa yang dijuluki El Pibe de Oro?",a:["Messi","Maradona","Aguero","Riquelme"],c:1},
+{q:"Berapa kali Uruguay juara Piala Dunia?",a:["1","2","3","4"],c:1},
+{q:"Siapa pelatih yang menang treble di 2 negara berbeda?",a:["Pep Guardiola","Mourinho","Ancelotti","Ferguson"],c:0},
+{q:"Stadion Maracana ada di kota mana?",a:["Sao Paulo","Rio de Janeiro","Brasilia","Salvador"],c:1},
+{q:"Siapa yang dijuluki The Divine Ponytail?",a:["Baggio","Del Piero","Totti","Pirlo"],c:0},
+{q:"Tahun berapa Piala Dunia pertama diadakan?",a:["1928","1930","1934","1938"],c:1},
+{q:"Siapa yang dijuluki El Loco Bielsa?",a:["Simeone","Marcelo Bielsa","Pochettino","Gallardo"],c:1},
+{q:"Negara mana yang dijuluki La Roja?",a:["Portugal","Spanyol","Chile","Meksiko"],c:1},
+{q:"Siapa yang mencetak 5 gol dalam 9 menit di Bundesliga?",a:["Lewandowski","Haaland","Kane","Muller"],c:0},
+{q:"Klub mana yang dijuluki The Old Lady dalam bahasa Inggris?",a:["Inter","Juventus","AC Milan","Roma"],c:1},
+{q:"Siapa yang dijuluki The Black Pearl?",a:["Eusebio","Pele","Garrincha","Vava"],c:1},
+{q:"Berapa kali Argentina juara Piala Dunia sampai 2022?",a:["2","3","4","5"],c:1},
+{q:"Siapa yang dijuluki El Nino Torres?",a:["Villa","Fernando Torres","Morata","Pedro"],c:1},
+{q:"Negara mana yang dijuluki Samurai Biru?",a:["Korea","Jepang","China","Thailand"],c:1},
+{q:"Siapa yang dijuluki The Wall di Jerman?",a:["Neuer","Kahn","Lehmann","Ter Stegen"],c:1},
+{q:"Klub mana yang dijuluki The Toffees?",a:["Liverpool","Everton","Leeds","Newcastle"],c:1},
+{q:"Siapa yang dijuluki El Cholo?",a:["Simeone","Zidane","Conte","Allegri"],c:0},
+{q:"Tahun berapa Brasil kalah 1-7 dari Jerman di Piala Dunia?",a:["2010","2014","2018","2006"],c:1},
+{q:"Siapa yang dijuluki The Maestro Pirlo?",a:["Gattuso","Andrea Pirlo","Seedorf","De Rossi"],c:1},
+];
+let questions=[], idx=0, timerInt, timeLeft=15, audioCtx=null, musicOn=true, musicTimer=null, locked=false, playerName="";
+let helpHardUsed=false, helpVHardUsed=false, fiftyUsedThisQ=false;
 
 function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ let j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
+function pickFrom(list, n, usedSet){
+  let pool=list.filter((_,i)=>!usedSet.has(list[i].q));
+  if(pool.length<n) pool=[...list];
+  shuffle(pool);
+  let picked=pool.slice(0,n);
+  picked.forEach(q=>usedSet.add(q.q));
+  return picked;
+}
 function pickQuestions(){
-  let copy=[...BANK]; shuffle(copy);
-  let picked=copy.slice(0,15);
-  return picked.map(q=>{
-    let items=q.a.map((txt,i)=>({txt,isCorrect:i===q.c}));
+  let usedSet=new Set();
+  try{ let prev=JSON.parse(localStorage.getItem('jutawan_last_q')||'[]'); prev.forEach(q=>usedSet.add(q)); }catch(e){}
+  let all=[...pickFrom(EASY,5,usedSet),...pickFrom(MEDIUM,5,usedSet),...pickFrom(HARD,5,usedSet),...pickFrom(VHARD,5,usedSet)];
+  try{ localStorage.setItem('jutawan_last_q', JSON.stringify(all.map(q=>q.q))); }catch(e){}
+  return all.map((q,i)=>{
+    let level = i<5 ? 'GAMPANG' : i<10 ? 'AGAK SUSAH' : i<15 ? 'SUSAH' : 'SUSAH BANGET';
+    let items=q.a.map((txt,ix)=>({txt,isCorrect:ix===q.c}));
     shuffle(items);
-    return {q:q.q, a:items.map(x=>x.txt), c:items.findIndex(x=>x.isCorrect)};
+    return {q:q.q, a:items.map(x=>x.txt), c:items.findIndex(x=>x.isCorrect), level:level};
   });
 }
 function formatRp(n){return "Rp "+n.toLocaleString('id-ID');}
 function showLadder(){
   let h="";
-  for(let i=14;i>=0;i--){
-    let cls=i===idx?"active":""; if(i===4||i===9) cls+=" safe";
-    h+=`<div class="${cls}"><span>${i+1}. ${i===4?'⭐ ':''}${i===9?'⭐ ':''}${i===14?'🏆 ':''} Soal ${i+1}</span><b>${formatRp(prizes[i])}</b></div>`;
+  for(let i=19;i>=0;i--){
+    let cls=i===idx?"active":""; if(SAFE_IDX.includes(i)) cls+=" safe";
+    h+=`<div class="${cls}"><span>${i+1}. ${SAFE_IDX.includes(i)?'⭐ ':''}${i===19?'🏆 ':''} Soal ${i+1}</span><b>${formatRp(prizes[i])}</b></div>`;
   }
   document.getElementById('ladder').innerHTML=h;
   document.getElementById('ladderStart').innerHTML="<b>🏆 TANGGA HADIAH:</b><br>"+h;
 }
-// === PAPAN SKOR ===
 function getScores(){ try{ return JSON.parse(localStorage.getItem('jutawan_scores')||'[]'); }catch(e){ return []; } }
 function saveScore(name, prize){
   let scores=getScores();
@@ -171,17 +251,13 @@ function saveScore(name, prize){
 function renderScores(){
   let scores=getScores();
   let h = scores.length===0 ? "<p style='color:#94a3b8;font-size:13px'>Belum ada skor. Jadilah yang pertama!</p>" : "";
-  scores.forEach((s,i)=>{
-    h+=`<div class="scoreRow ${i===0?'top':''}"><span>${i+1}. ${i===0?'🏆 ':''}${s.name}</span><b>${formatRp(s.prize)}</b></div>`;
-  });
+  scores.forEach((s,i)=>{ h+=`<div class="scoreRow ${i===0?'top':''}"><span>${i+1}. ${i===0?'🏆 ':''}${s.name}</span><b>${formatRp(s.prize)}</b></div>`; });
   document.getElementById('scoreStart').innerHTML=h;
   document.getElementById('scoreMain').innerHTML=h;
   document.getElementById('scoreEnd').innerHTML=h;
 }
-function clearScore(){
-  if(confirm('Hapus semua papan skor?')){ localStorage.removeItem('jutawan_scores'); renderScores(); }
-}
-// === AUDIO - JANGAN DIHAPUS, INI MUSIK YANG TADI ===
+function clearScore(){ if(confirm('Hapus semua papan skor?')){ localStorage.removeItem('jutawan_scores'); renderScores(); } }
+// === AUDIO - JANGAN DIHAPUS ===
 function ensureAudio(){
   if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
   if(audioCtx.state==='suspended') audioCtx.resume();
@@ -203,11 +279,7 @@ function startMusic(){
   stopMusic(); if(!musicOn) return;
   let notes=[110,110,130.8,110,98,110,146.8,130.8];
   let step=0;
-  musicTimer=setInterval(()=>{
-    if(!musicOn) return;
-    tone(notes[step%notes.length],0.4,'triangle',0.07,0);
-    step++;
-  }, timeLeft<=3 ? 260 : 520);
+  musicTimer=setInterval(()=>{ if(!musicOn) return; tone(notes[step%notes.length],0.4,'triangle',0.07,0); step++; }, timeLeft<=3 ? 260 : 520);
 }
 function stopMusic(){ if(musicTimer){ clearInterval(musicTimer); musicTimer=null; } }
 function toggleMusic(){
@@ -217,18 +289,13 @@ function toggleMusic(){
 }
 function sfxCorrect(){
   ensureAudio();
-  tone(523,0.25,'sine',0.22,0);
-  tone(659,0.25,'sine',0.22,0.15);
-  tone(784,0.25,'sine',0.22,0.30);
-  tone(1046,0.5,'sine',0.25,0.45);
+  tone(523,0.25,'sine',0.22,0); tone(659,0.25,'sine',0.22,0.15); tone(784,0.25,'sine',0.22,0.30); tone(1046,0.5,'sine',0.25,0.45);
   for(let i=0;i<12;i++){ tone(800+Math.random()*1200,0.08,'square',0.03,0.5+i*0.06); }
   document.getElementById('cheer').innerText="🎉 WOOOW! GOOOLLL! 🎉";
 }
 function sfxWrong(){
   ensureAudio();
-  tone(220,0.4,'sawtooth',0.18,0);
-  tone(180,0.4,'sawtooth',0.18,0.2);
-  tone(110,0.6,'sawtooth',0.18,0.4);
+  tone(220,0.4,'sawtooth',0.18,0); tone(180,0.4,'sawtooth',0.18,0.2); tone(110,0.6,'sawtooth',0.18,0.4);
   document.getElementById('cheer').innerText="😭 HUUU... SAYANG SEKALI!";
 }
 function sfxWin(){
@@ -236,35 +303,81 @@ function sfxWin(){
   [523,659,784,1046,784,1046,1318,1568].forEach((f,i)=>tone(f,0.45,'triangle',0.2,i*0.18));
   for(let i=0;i<20;i++){ tone(800+Math.random()*1200,0.08,'square',0.04,i*0.08); }
 }
-// === GAME ===
+function sfxHelp(){
+  ensureAudio();
+  tone(880,0.15,'sine',0.2,0); tone(1100,0.2,'sine',0.2,0.15); tone(1320,0.25,'sine',0.2,0.3);
+}
+// === BANTUAN 50:50 - 2x AJA ===
+function updateHelpBox(){
+  let box=document.getElementById('helpBox');
+  let btn=document.getElementById('helpBtn');
+  let left=document.getElementById('helpLeft');
+  // Cuma muncul di soal 11-20 (idx >=10)
+  if(idx<10){ box.style.display='none'; return; }
+  box.style.display='block';
+  let isHard = idx>=10 && idx<15;
+  let isVHard = idx>=15;
+  let used = isHard ? helpHardUsed : helpVHardUsed;
+  if(used || fiftyUsedThisQ){
+    btn.disabled=true;
+    btn.innerText="💡 BANTUAN UDAH DIPAKAI DI LEVEL INI!";
+    left.innerText = `Sisa: SUSAH ${helpHardUsed?'0/1 - HABIS':'1/1'}, SUSAH BANGET ${helpVHardUsed?'0/1 - HABIS':'1/1'}`;
+  } else {
+    btn.disabled=false;
+    btn.innerText = isHard ? "💡 PAKAI BANTUAN SUSAH - HILANGKAN 2 JAWABAN SALAH!" : "💡 PAKAI BANTUAN SUSAH BANGET - HILANGKAN 2 JAWABAN SALAH!";
+    left.innerText = `Sisa: SUSAH ${helpHardUsed?'0/1 - HABIS':'1/1'}, SUSAH BANGET ${helpVHardUsed?'0/1 - HABIS':'1/1'}`;
+  }
+}
+function useFiftyFifty(){
+  if(locked || fiftyUsedThisQ) return;
+  let isHard = idx>=10 && idx<15;
+  let isVHard = idx>=15;
+  if(isHard && helpHardUsed) return;
+  if(isVHard && helpVHardUsed) return;
+  if(idx<10) return;
+  // Tandai terpakai
+  if(isHard) helpHardUsed=true;
+  if(isVHard) helpVHardUsed=true;
+  fiftyUsedThisQ=true;
+  sfxHelp();
+  // Hilangkan 2 jawaban salah secara acak
+  let correct=questions[idx].c;
+  let wrongIdx=[0,1,2,3].filter(i=>i!==correct);
+  shuffle(wrongIdx);
+  let toHide=wrongIdx.slice(0,2);
+  toHide.forEach(i=>{
+    let el=document.getElementById('opt'+i);
+    if(el){ el.classList.add('hiddenOpt'); el.disabled=true; }
+  });
+  document.getElementById('help').innerText='💡 2 JAWABAN SALAH UDAH DIHILANGKAN! Tinggal 2 pilihan!';
+  updateHelpBox();
+}
 function startGame(){
   let v=document.getElementById('usernameInput').value.trim();
-  if(!v){
-    document.getElementById('userWarn').innerText="⚠️ Isi nama kamu dulu ya!";
-    document.getElementById('usernameInput').focus();
-    return;
-  }
+  if(!v){ document.getElementById('userWarn').innerText="⚠️ Isi nama kamu dulu ya!"; document.getElementById('usernameInput').focus(); return; }
   playerName=v;
-  ensureAudio();
-  tone(440,0.15,'sine',0.1,0);
+  ensureAudio(); tone(440,0.15,'sine',0.1,0);
   questions=pickQuestions(); idx=0;
+  helpHardUsed=false; helpVHardUsed=false; fiftyUsedThisQ=false;
   document.getElementById('startBox').style.display='none';
   document.getElementById('gameBox').style.display='block';
   document.getElementById('endBox').style.display='none';
   document.getElementById('playerName').innerText="👤 Player: "+playerName;
-  startMusic();
-  showQuestion();
+  startMusic(); showQuestion();
 }
 function showQuestion(){
-  locked=false; showLadder();
+  locked=false; fiftyUsedThisQ=false; showLadder(); updateHelpBox();
   document.getElementById('help').innerText=''; document.getElementById('cheer').innerText='';
   document.getElementById('money').innerText="Hadiah: "+formatRp(idx===0?0:prizes[idx-1]);
-  document.getElementById('level').innerText=`Soal ${idx+1} dari 15 - Hadiah soal ini: ${formatRp(prizes[idx])}`;
+  document.getElementById('level').innerText=`Soal ${idx+1} dari 20 - Hadiah soal ini: ${formatRp(prizes[idx])}`;
+  let lvl=questions[idx].level;
+  let cls=lvl==='GAMPANG'?'b-easy':lvl==='AGAK SUSAH'?'b-med':lvl==='SUSAH'?'b-hard':'b-vhard';
+  document.getElementById('diffBadge').innerHTML=`<span class="badge ${cls}">${idx<5?'🟢 ':idx<10?'🟡 ':idx<15?'🟠 ':'🔴 '}${lvl}</span>`;
   document.getElementById('q').innerText=questions[idx].q;
   let html='';
   questions[idx].a.forEach((txt,i)=>{ html+=`<button class="opt" id="opt${i}" onclick="answer(${i})">${['A','B','C','D'][i]}. ${txt}</button>`; });
   document.getElementById('opts').innerHTML=html;
-  timeLeft=10;
+  timeLeft=15;
   document.getElementById('timerText').innerText=timeLeft;
   document.getElementById('timerFill').style.width='100%';
   document.getElementById('timerFill').style.background='#22c55e';
@@ -273,7 +386,7 @@ function showQuestion(){
   timerInt=setInterval(()=>{
     timeLeft--;
     document.getElementById('timerText').innerText=timeLeft;
-    document.getElementById('timerFill').style.width=(timeLeft*10)+'%';
+    document.getElementById('timerFill').style.width=(timeLeft/15*100)+'%';
     if(timeLeft<=3){
       document.getElementById('timerFill').style.background='#ef4444';
       document.getElementById('help').innerText='⚠️ CEPET '+playerName.toUpperCase()+'! TINGGAL '+timeLeft+' DETIK!';
@@ -292,7 +405,7 @@ function answer(i){
     document.getElementById('opt'+i).classList.add('correct');
     document.getElementById('help').innerText='✅ BENAR '+playerName.toUpperCase()+'! Lanjut!';
     sfxCorrect();
-    setTimeout(()=>{ idx++; if(idx>=15){ winGame(); } else showQuestion(); },1600);
+    setTimeout(()=>{ idx++; if(idx>=20){ winGame(); } else showQuestion(); },1600);
   } else {
     document.getElementById('opt'+i).classList.add('wrong');
     document.getElementById('opt'+correct).classList.add('correct');
@@ -301,7 +414,11 @@ function answer(i){
     setTimeout(()=>gameOver(false),1700);
   }
 }
-function getSafePrize(){ if(idx>=10) return prizes[9]; if(idx>=5) return prizes[4]; return 0; }
+function getSafePrize(){
+  let safe=0;
+  SAFE_IDX.forEach(si=>{ if(idx>si) safe=prizes[si]; });
+  return safe;
+}
 function gameOver(timeout){
   stopMusic();
   if(timeout) sfxWrong();
@@ -310,7 +427,7 @@ function gameOver(timeout){
   document.getElementById('gameBox').style.display='none';
   document.getElementById('endBox').style.display='block';
   document.getElementById('endTitle').innerText=timeout?`⏰ WAKTU HABIS, ${playerName}!`:`😭 GAME OVER, ${playerName}!`;
-  document.getElementById('endDesc').innerHTML=`${playerName} berhenti di Soal ${idx+1}<br>${playerName} pulang bawa <b style="color:#22ff88">${formatRp(hadiah)}</b><br><br>Soal aman: Soal 5 = Rp 5.000, Soal 10 = Rp 25.000`;
+  document.getElementById('endDesc').innerHTML=`${playerName} berhenti di Soal ${idx+1} (${questions[idx].level})<br>${playerName} pulang bawa <b style="color:#22ff88">${formatRp(hadiah)}</b><br><br>Soal Aman: 5 = Rp 3.000, 10 = Rp 10.000, 15 = Rp 25.000, 20 = Rp 50.000`;
 }
 function quitGame(){
   clearInterval(timerInt); stopMusic();
@@ -327,7 +444,7 @@ function winGame(){
   document.getElementById('gameBox').style.display='none';
   document.getElementById('endBox').style.display='block';
   document.getElementById('endTitle').innerText=`🏆🎉 ${playerName.toUpperCase()} JADI JUTAWAN BOLA!`;
-  document.getElementById('endDesc').innerHTML=`SELAMAT ${playerName}! Kamu berhasil jawab 15 soal acak!<br>${playerName} bawa pulang <b style="color:#ffd700">Rp 50.000!</b><br>LUAR BIASA!`;
+  document.getElementById('endDesc').innerHTML=`SELAMAT ${playerName}! Kamu berhasil jawab 20 soal!<br>${playerName} bawa pulang <b style="color:#ffd700">Rp 50.000!</b><br>LUAR BIASA! LEWATIN SEMUA LEVEL!`;
 }
 function playAgain(){
   document.getElementById('endBox').style.display='none';
