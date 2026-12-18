@@ -2,104 +2,224 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Moto GP Kota - Balap Lap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIAPA MAU JADI JUTAWAN BOLA</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101521;color:#fff;font-family:Arial,sans-serif;touch-action:none}
-#wrap{position:relative;width:100%;height:100%;height:100dvh;overflow:hidden}canvas{display:block;width:100%;height:100%}
-.hud{position:absolute;top:env(safe-area-inset-top,8px);left:0;right:0;display:flex;justify-content:center;gap:7px;padding:10px;pointer-events:none;flex-wrap:wrap}
-.pill{background:#101521dc;border:1px solid #ffffff35;border-radius:12px;padding:8px 11px;font-size:clamp(12px,3vw,16px);font-weight:900;box-shadow:0 4px 14px #0005}
-#title{position:absolute;top:62px;left:0;right:0;text-align:center;font-weight:900;font-size:clamp(14px,4vw,21px);text-shadow:0 2px 5px #000;pointer-events:none}
-.controls{position:absolute;bottom:calc(17px + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;justify-content:space-between;padding:0 22px;pointer-events:none}
-.control{pointer-events:auto;width:clamp(68px,17vw,88px);height:clamp(68px,17vw,88px);border-radius:50%;border:2px solid #ffffff9c;background:#111827c9;color:#fff;font-size:32px;font-weight:bold;touch-action:none;user-select:none}
-.control:active,.control.active{background:#ffd52a;color:#111}
-#hint{position:absolute;bottom:112px;left:0;right:0;text-align:center;font-size:12px;text-shadow:0 2px 5px #000;pointer-events:none}
-#overlay{position:absolute;inset:0;background:#07101bdc;display:flex;align-items:center;justify-content:center;padding:18px}
-.panel{width:min(440px,94vw);background:linear-gradient(145deg,#25364e,#111827);border:1px solid #ffffff35;border-radius:22px;padding:24px 20px;text-align:center;box-shadow:0 18px 60px #0009}
-.panel h1{color:#ffd52a;font-size:clamp(26px,7vw,38px);margin:0 0 10px}.panel p{line-height:1.5;color:#e1e8f0}
-button{cursor:pointer}#start{border:0;border-radius:14px;background:#ffd52a;color:#111;font-size:18px;font-weight:900;padding:14px 28px;min-width:190px;box-shadow:0 5px 0 #ad8100}
-@media(min-width:800px){.controls{padding:0 9vw}}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#020617;color:#fff;text-align:center;padding:12px;min-height:100vh}
+h1{color:#ffd700;font-size:24px;margin:5px;line-height:1.2}
+.sub{color:#94a3b8;font-size:13px}
+#wrap{max-width:620px;margin:0 auto}
+.card{background:#0f172a;border:3px solid #ffd700;border-radius:20px;padding:18px;margin:12px 0}
+#ladder{text-align:left;font-size:14px}
+#ladder div{padding:6px 10px;border-radius:8px;margin:2px 0;background:#1e293b;display:flex;justify-content:space-between}
+#ladder div.active{background:#ffd700;color:#000;font-weight:bold}
+#ladder div.safe{border:1px solid #22c55e}
+#money{font-size:22px;color:#22ff88;font-weight:bold}
+#level{font-size:13px;color:#ffd700;margin:6px}
+#timerBar{height:12px;background:#334155;border-radius:20px;overflow:hidden;margin:10px 0}
+#timerFill{height:100%;width:100%;background:#22c55e;transition:width 1s linear}
+#timerText{font-size:32px;font-weight:bold;color:#ff5252}
+#q{font-size:20px;font-weight:bold;min-height:70px;margin:12px 0;line-height:1.3}
+.opt{display:block;width:100%;padding:14px;margin:8px 0;border-radius:12px;border:2px solid #ffd700;background:#1e3a8a;color:#fff;font-size:16px;cursor:pointer;text-align:left}
+.opt:hover{background:#ffd700;color:#000}
+.opt.correct{background:#16a34a!important;border-color:#16a34a}
+.opt.wrong{background:#dc2626!important;border-color:#dc2626}
+.opt:disabled{cursor:default}
+button{padding:12px 18px;border-radius:10px;border:none;font-weight:bold;cursor:pointer;margin:5px;font-size:15px}
+.btn-gold{background:#ffd700;color:#000}
+.btn-red{background:#dc2626;color:#fff}
+.btn-blue{background:#2563eb;color:#fff}
+.small{font-size:12px;color:#94a3b8}
+#help{color:#ffd700;min-height:24px;margin-top:8px;font-weight:bold}
 </style>
 </head>
 <body>
 <div id="wrap">
-<canvas id="game"></canvas>
-<div class="hud">
- <div class="pill">🏁 LAP <span id="lap">1/3</span></div>
- <div class="pill">🏆 POSISI <span id="pos">4/4</span></div>
- <div class="pill">⏱️ <span id="time">00:00</span></div>
+<h1>💰⚽ SIAPA MAU JADI<br>JUTAWAN BOLA ⚽💰</h1>
+<p class="sub">15 Soal • Bola Dunia • Sedang • 10 Detik • Tanpa Bantuan</p>
+
+<div id="startBox" class="card">
+<h2>Selamat Datang, Ayah!</h2>
+<p>Jawab 15 soal bola dunia!<br>Salah 1x, GAME OVER!<br>Hadiah mulai Rp 1.000 sampai Rp 50.000!</p>
+<p>🎵 Musik tegang ala Millionaire akan nyala pas main!</p>
+<button class="btn-gold" onclick="startGame()" style="font-size:18px;padding:15px 30px">▶️ MULAI MAIN</button>
+<div id="ladderStart" style="margin-top:15px"></div>
 </div>
-<div id="title">🏍️ MOTO GP KOTA</div>
-<div id="hint">Salip pembalap lain dan selesaikan 3 lap!</div>
-<div class="controls"><button class="control" id="left">◀</button><button class="control" id="right">▶</button></div>
-<div id="overlay"><div class="panel">
-<h1>🏍️ MOTO GP KOTA</h1>
-<p>Balapan melawan 3 pembalap lain di sirkuit kota! Tidak ada nyawa. Salip lawan, jaga jalur, dan jadilah juara setelah menyelesaikan 3 lap.</p>
-<p><b>Kontrol:</b> tombol kiri/kanan di layar atau tombol panah keyboard.</p>
-<button id="start">MULAI BALAP</button>
-</div></div>
+
+<div id="gameBox" class="card" style="display:none">
+<div id="money">Hadiah: Rp 0</div>
+<div id="level">Soal 1 dari 15</div>
+<div id="timerText">10</div>
+<div id="timerBar"><div id="timerFill"></div></div>
+<button class="btn-blue" onclick="toggleMusic()" id="musicBtn">🔊 Musik: ON</button>
+<button class="btn-red" onclick="quitGame()">🏳️ MENYERAH</button>
+<div id="q"></div>
+<div id="opts"></div>
+<div id="help"></div>
 </div>
+
+<div id="endBox" class="card" style="display:none">
+<h2 id="endTitle"></h2>
+<p id="endDesc" style="font-size:18px"></p>
+<button class="btn-gold" onclick="location.reload()">🔄 MAIN LAGI</button>
+</div>
+
+<div class="card" id="ladderCard">
+<b>🏆 TANGGA HADIAH</b>
+<div id="ladder"></div>
+</div>
+<p class="small">Buatan Ayah - NUSABAYA • Musik dibuat pakai nada tegang, bukan lagu asli Millionaire</p>
+</div>
+
 <script>
-(()=>{
-const c=document.getElementById('game'),g=c.getContext('2d');
-const $=id=>document.getElementById(id);
-let W,H,dpr=1,roadY=0,cityY=0,playerLane=1,playerX=0,playerY=0;
-let running=false,finished=false,elapsed=0,last=0,lapProgress=0,lap=1,playerSpeed=0.56,ai=[],trackDistance=0;
-const TOTAL_LAPS=3,LANES=3;
-function road(){return {l:W*.2,r:W*.8,w:W*.6}}
-function laneX(n){let r=road();return r.l+r.w*(n+.5)/3}
-function resize(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';g.setTransform(dpr,0,0,dpr,0,0);playerY=H*.76;playerX=laneX(playerLane)}
-function building(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h);g.fillStyle='#ffffff24';g.fillRect(x+4,y+4,w-8,5);for(let a=0;a<Math.max(2,w/17);a++)for(let b=0;b<Math.max(2,h/24);b++){g.fillStyle=(a+b)%2?'#a9d8e8':'#ffd77c';g.globalAlpha=.58;g.fillRect(x+6+a*(w-12)/Math.max(2,w/17),y+15+b*20,Math.max(3,w/17-5),7);g.globalAlpha=1}}
-function scene(dt){
- let r=road(),sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#70b8d8');sky.addColorStop(.4,'#d6e2c9');sky.addColorStop(1,'#526e48');g.fillStyle=sky;g.fillRect(0,0,W,H);
- let gap=H*.43,off=cityY%gap;
- for(let side=0;side<2;side++)for(let i=-1;i<4;i++){let y=H*.23+i*gap+off,w=side?r.l-W*.02: r.l-W*.02,x=side?r.r+W*.02:0;building(x,y,w,Math.max(100,H*.35),['#927566','#687b85','#a28d73'][(i+5+side)%3])}
- g.fillStyle='#b4ad9e';g.fillRect(r.l-12,H*.22,12,H*.78);g.fillRect(r.r,H*.22,12,H*.78);
- g.fillStyle='#363a40';g.fillRect(r.l,H*.22,r.w,H*.78);g.fillStyle='#f5d86c';g.fillRect(r.l,H*.22,4,H*.78);g.fillRect(r.r-4,H*.22,4,H*.78);
- g.strokeStyle='#f4e7ae';g.lineWidth=3;g.setLineDash([25,22]);g.lineDashOffset=-roadY;for(let i=1;i<3;i++){let x=r.l+r.w*i/3;g.beginPath();g.moveTo(x,H*.22);g.lineTo(x,H);g.stroke()}g.setLineDash([]);
- // Start/finish stripe
- let sy=H*.22+((H*.55-(trackDistance%(H*.55))+H*.55)%(H*.55));
- if(sy>H*.22&&sy<H*.9){g.fillStyle='#fff';for(let i=0;i<12;i++)g.fillRect(r.l+i*r.w/12,sy, r.w/12,7);g.fillStyle='#111';for(let i=0;i<12;i++)if(i%2===0)g.fillRect(r.l+i*r.w/12,sy,r.w/12,7)}
+const prizes=[1000,2000,3000,5000,7500,10000,12500,15000,20000,25000,30000,35000,40000,45000,50000];
+const questions=[
+{q:"Siapa juara Piala Dunia 2022?",a:["Prancis","Argentina","Brasil","Spanyol"],c:1},
+{q:"Klub mana yang dijuluki Los Blancos?",a:["Barcelona","AC Milan","Real Madrid","Liverpool"],c:2},
+{q:"Berapa lama waktu normal pertandingan sepak bola?",a:["60 menit","80 menit","90 menit","120 menit"],c:2},
+{q:"Siapa kapten Timnas Indonesia di Piala Asia 2023?",a:["Asnawi Mangkualam","Pratama Arhan","Elkan Baggott","Marselino Ferdinan"],c:0},
+{q:"Liga Inggris disebut juga?",a:["La Liga","Serie A","Premier League","Bundesliga"],c:2},
+{q:"Siapa yang dijuluki CR7?",a:["Lionel Messi","Neymar","Cristiano Ronaldo","Kylian Mbappe"],c:2},
+{q:"Piala Dunia 2026 diadakan di negara mana?",a:["Qatar","Amerika, Kanada & Meksiko","Jerman","Arab Saudi"],c:1},
+{q:"Berapa jumlah pemain sepak bola dalam 1 tim di lapangan?",a:["9 orang","10 orang","11 orang","12 orang"],c:2},
+{q:"Klub mana yang bermarkas di Old Trafford?",a:["Manchester City","Chelsea","Arsenal","Manchester United"],c:3},
+{q:"Siapa pelatih Timnas Indonesia yang dari Korea Selatan?",a:["Park Hang-seo","Shin Tae-yong","Kim Pan-gon","Philippe Troussier"],c:1},
+{q:"Negara mana yang paling banyak juara Piala Dunia?",a:["Jerman","Argentina","Brasil","Italia"],c:2},
+{q:"Apa nama bola resmi Piala Dunia 2022?",a:["Jabulani","Telstar","Al Rihla","Brazuca"],c:2},
+{q:"Pemain mana yang dijuluki La Pulga?",a:["Cristiano Ronaldo","Lionel Messi","Paolo Maldini","Ronaldinho"],c:1},
+{q:"Klub mana yang juara Liga Champions 2024?",a:["Manchester City","Real Madrid","Bayern Munich","Inter Milan"],c:1},
+{q:"Di negara mana klub Persija Jakarta berasal?",a:["Surabaya","Bandung","Jakarta","Medan"],c:2},
+];
+let idx=0, timerInt, timeLeft=10, audioCtx=null, musicOn=true, musicTimer=null, locked=false;
+
+function formatRp(n){return "Rp "+n.toLocaleString('id-ID');}
+function showLadder(){
+  let h="";
+  for(let i=14;i>=0;i--){
+    let cls = i===idx ? "active" : "";
+    if(i===4||i===9) cls+=" safe";
+    h+=`<div class="${cls}"><span>${i+1}. ${i===4?'⭐ ':''}${i===9?'⭐ ':''}${i===14?'🏆 ':''} Soal ${i+1}</span><b>${formatRp(prizes[i])}</b></div>`;
+  }
+  document.getElementById('ladder').innerHTML=h;
+  document.getElementById('ladderStart').innerHTML="<b>🏆 TANGGA HADIAH:</b><br>"+h;
 }
-function bike(x,y,w,h,color,number){
- g.fillStyle='#0007';g.beginPath();g.ellipse(x,y+h*.84,w*.65,7,0,0,7);g.fill();
- round(x-w*.19,y+h*.08,w*.38,h*.25,7,'#101114');round(x-w*.19,y+h*.65,w*.38,h*.25,7,'#101114');
- g.fillStyle=color;g.beginPath();g.moveTo(x,y+h*.05);g.lineTo(x+w*.4,y+h*.35);g.lineTo(x+w*.28,y+h*.72);g.lineTo(x-w*.28,y+h*.72);g.lineTo(x-w*.4,y+h*.35);g.closePath();g.fill();
- round(x-w*.22,y+h*.32,w*.44,h*.28,6,'#f4d04f');
- g.fillStyle='#151a23';g.beginPath();g.ellipse(x,y+h*.2,w*.25,h*.18,0,0,Math.PI*2);g.fill();
- g.fillStyle='#e8f4ff';g.beginPath();g.arc(x,y+h*.14,w*.12,0,Math.PI*2);g.fill();
- g.fillStyle='#fff';g.font='bold '+Math.max(9,w*.27)+'px Arial';g.textAlign='center';g.fillText(number,x,y+h*.54);
+function initAudio(){
+  if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended') audioCtx.resume();
 }
-function round(x,y,w,h,r,col){g.fillStyle=col;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
-function reset(){elapsed=0;lapProgress=0;lap=1;trackDistance=0;playerLane=1;playerX=laneX(1);playerSpeed=.56;ai=[
- {name:'Rider 7',lane:0,progress:0,speed:.52,color:'#287bd4',num:'7'},
- {name:'Rider 12',lane:2,progress:0,speed:.59,color:'#f0a32c',num:'12'},
- {name:'Rider 21',lane:1,progress:-.11,speed:.55,color:'#8a5bd2',num:'21'}
-];}
-function position(){let ahead=ai.filter(a=>a.progress>lapProgress).length;return ahead+1}
-function start(){reset();running=true;finished=false;$('overlay').style.display='none';$('hint').textContent='Salip pembalap lain dan selesaikan 3 lap!'}
-function end(){running=false;finished=true;$('overlay').style.display='flex';$('overlay').querySelector('h1').textContent=position()===1?'🏆 KAMU JUARA!':'🏁 BALAPAN SELESAI';$('overlay').querySelector('p').innerHTML='Kamu finis di posisi <b>'+position()+'</b> setelah menyelesaikan '+TOTAL_LAPS+' lap.<br>Waktu: <b>'+formatTime(elapsed)+'</b>'; $('overlay').querySelectorAll('p')[1].textContent='Tekan tombol untuk balapan lagi.';$('start').textContent='BALAP LAGI'}
-function formatTime(t){let m=Math.floor(t/60),s=Math.floor(t%60);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
-function update(dt){
- if(!running)return;elapsed+=dt;let advance=playerSpeed*dt;lapProgress+=advance;trackDistance+=advance*H*1.2;roadY=(roadY+advance*H*1.4)%100;cityY=(cityY+advance*H*.8)%(H*.43);
- if(lapProgress>=1){lapProgress-=1;lap++;if(lap>TOTAL_LAPS){lap=TOTAL_LAPS;end()}}
- playerX+=(laneX(playerLane)-playerX)*Math.min(1,dt*12);
- ai.forEach(a=>{a.progress+=a.speed*dt;if(Math.random()<dt*.65){let next=Math.max(0,Math.min(2,a.lane+(Math.random()<.5?-1:1)));a.lane=next}});
- $('lap').textContent=Math.min(lap,TOTAL_LAPS)+'/'+TOTAL_LAPS;$('pos').textContent=position()+'/4';$('time').textContent=formatTime(elapsed);
+function playTone(freq,dur,type='sine',vol=0.12,when=0){
+  if(!audioCtx||!musicOn) return;
+  let o=audioCtx.createOscillator(), g=audioCtx.createGain();
+  o.type=type; o.frequency.value=freq;
+  g.gain.setValueAtTime(vol, audioCtx.currentTime+when);
+  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+when+dur);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(audioCtx.currentTime+when); o.stop(audioCtx.currentTime+when+dur);
 }
-function draw(){
- scene();let r=road();
- // rival bikes positioned according to relative progress; near riders appear lower
- ai.forEach(a=>{let delta=a.progress-lapProgress;let y=playerY-delta*H*1.05;if(y>H*.27&&y<H+60){let scale=.72+Math.max(0,(y-H*.3)/(H*.7))*.25;bike(laneX(a.lane),y,playerW()*scale,playerH()*scale,a.color,a.num)}});
- bike(playerX,playerY,playerW(),playerH(),'#ed303b','1');
+function startTenseMusic(){
+  if(musicTimer) clearInterval(musicTimer);
+  // Pola tegang ala Millionaire - nada rendah berulang, bukan lagu asli
+  let notes=[110,110,130.8,110,98,110,146.8,130.8];
+  let step=0;
+  musicTimer=setInterval(()=>{
+    if(!musicOn) return;
+    playTone(notes[step%notes.length],0.45,'triangle',0.08);
+    if(step%4===3) playTone(220,0.3,'sine',0.05);
+    step++;
+  },520);
 }
-function playerW(){return Math.max(26,Math.min(40,W*.075))}function playerH(){return playerW()*1.72}
-function loop(t){let dt=Math.min((t-last)/1000||0,.04);last=t;update(dt);draw();requestAnimationFrame(loop)}
-function move(d){if(running)playerLane=Math.max(0,Math.min(2,playerLane+d))}
-function bind(id,d){let b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('active');move(d)});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>b.classList.remove('active')))}
-bind('left',-1);bind('right',1);window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')move(-1);if(e.key==='ArrowRight'||e.key==='d')move(1)});
-$('start').addEventListener('click',start);window.addEventListener('resize',resize);resize();requestAnimationFrame(loop);
-})();
+function stopMusic(){ if(musicTimer) clearInterval(musicTimer); }
+function toggleMusic(){
+  musicOn=!musicOn;
+  document.getElementById('musicBtn').innerText = musicOn ? "🔊 Musik: ON" : "🔇 Musik: OFF";
+  if(!musicOn) stopMusic(); else startTenseMusic();
+}
+function playCorrect(){ [523,659,784,1046].forEach((f,i)=>playTone(f,0.35,'sine',0.15,i*0.15)); }
+function playWrong(){ [200,150,100].forEach((f,i)=>playTone(f,0.4,'sawtooth',0.08,i*0.15)); }
+
+function startGame(){
+  initAudio(); startTenseMusic();
+  idx=0;
+  document.getElementById('startBox').style.display='none';
+  document.getElementById('gameBox').style.display='block';
+  showQuestion();
+}
+function showQuestion(){
+  locked=false; showLadder();
+  document.getElementById('help').innerText='';
+  document.getElementById('money').innerText="Hadiah: "+formatRp(idx===0?0:prizes[idx-1]);
+  document.getElementById('level').innerText=`Soal ${idx+1} dari 15 - Hadiah soal ini: ${formatRp(prizes[idx])}`;
+  document.getElementById('q').innerText=questions[idx].q;
+  let html='';
+  questions[idx].a.forEach((txt,i)=>{
+    html+=`<button class="opt" id="opt${i}" onclick="answer(${i})">${['A','B','C','D'][i]}. ${txt}</button>`;
+  });
+  document.getElementById('opts').innerHTML=html;
+  timeLeft=10;
+  document.getElementById('timerText').innerText=timeLeft;
+  document.getElementById('timerFill').style.width='100%';
+  document.getElementById('timerFill').style.background='#22c55e';
+  clearInterval(timerInt);
+  timerInt=setInterval(()=>{
+    timeLeft--;
+    document.getElementById('timerText').innerText=timeLeft;
+    document.getElementById('timerFill').style.width=(timeLeft*10)+'%';
+    if(timeLeft<=3){ document.getElementById('timerFill').style.background='#ef4444'; playTone(880,0.15,'square',0.05); }
+    if(timeLeft<=0){ clearInterval(timerInt); gameOver(true); }
+  },1000);
+}
+function answer(i){
+  if(locked) return; locked=true;
+  clearInterval(timerInt);
+  let correct=questions[idx].c;
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  if(i===correct){
+    document.getElementById('opt'+i).classList.add('correct');
+    document.getElementById('help').innerText='✅ BENAR! Lanjut!';
+    playCorrect();
+    setTimeout(()=>{
+      idx++;
+      if(idx>=15){ winGame(); }
+      else showQuestion();
+    },1200);
+  } else {
+    document.getElementById('opt'+i).classList.add('wrong');
+    document.getElementById('opt'+correct).classList.add('correct');
+    document.getElementById('help').innerText='❌ SALAH!';
+    playWrong();
+    setTimeout(()=>gameOver(false),1400);
+  }
+}
+function getSafePrize(){
+  if(idx>=10) return prizes[9];
+  if(idx>=5) return prizes[4];
+  return 0;
+}
+function gameOver(timeout){
+  stopMusic();
+  let hadiah = getSafePrize();
+  document.getElementById('gameBox').style.display='none';
+  document.getElementById('endBox').style.display='block';
+  document.getElementById('endTitle').innerText = timeout ? "⏰ WAKTU HABIS!" : "😭 GAME OVER!";
+  document.getElementById('endDesc').innerHTML = `Ayah berhenti di Soal ${idx+1}<br>Ayah pulang bawa <b style="color:#22ff88">${formatRp(hadiah)}</b><br><br>Soal aman: Soal 5 = Rp 5.000, Soal 10 = Rp 25.000`;
+}
+function quitGame(){
+  clearInterval(timerInt); stopMusic();
+  let hadiah = idx===0?0:prizes[idx-1];
+  document.getElementById('gameBox').style.display='none';
+  document.getElementById('endBox').style.display='block';
+  document.getElementById('endTitle').innerText="🏳️ AYAH MENYERAH";
+  document.getElementById('endDesc').innerHTML=`Ayah bawa pulang <b style="color:#22ff88">${formatRp(hadiah)}</b><br>Udah hebat Ayah!`;
+}
+function winGame(){
+  stopMusic(); playCorrect();
+  document.getElementById('gameBox').style.display='none';
+  document.getElementById('endBox').style.display='block';
+  document.getElementById('endTitle').innerText="🏆🎉 AYAH JADI JUTAWAN BOLA!";
+  document.getElementById('endDesc').innerHTML=`SELAMAT! Ayah berhasil jawab 15 soal!<br>Ayah bawa pulang <b style="color:#ffd700">Rp 50.000!</b><br>LUAR BIASA!`;
+}
+showLadder();
 </script>
 </body>
 </html>
