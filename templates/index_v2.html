@@ -1,83 +1,102 @@
-# app.py - VERSI AMAN, LAMA + BARU JALAN BARENG
-from flask import Flask, render_template, request, jsonify
-import os
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PATROLI WARGA - V2</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#0f172a;color:white}
+.header{background:#1e293b;padding:15px;text-align:center;border-bottom:3px solid #facc15}
+.header h1{margin:0;color:#facc15;font-size:22px}
+.header p{margin:5px 0 0;font-size:13px;color:#cbd5e1}
+.box{max-width:480px;margin:15px auto;padding:0 12px}
+.card{background:#1e293b;padding:16px;border-radius:12px;margin-bottom:12px}
+input{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #334155;background:#0f172a;color:white}
+button{width:100%;padding:12px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:6px}
+.btn-kuning{background:#facc15;color:black} .btn-hijau{background:#22c55e;color:white} .btn-merah{background:#ef4444;color:white} .btn-biru{background:#3b82f6;color:white}
+.note{background:#0f172a;border-left:4px solid #facc15;padding:10px;margin:8px 0;border-radius:6px;font-size:13px;line-height:1.5}
+.hidden{display:none} .member{background:#0f172a;padding:10px;border-radius:8px;margin:6px 0;display:flex;justify-content:space-between;align-items:center}
+.small{font-size:12px;color:#94a3b8}
+</style>
+</head>
+<body>
+<div class="header"><h1>🚨 PATROLI WARGA - V2</h1><p>Batam | Aman, Cepat, Gotong Royong</p></div>
 
-app = Flask(__name__)
+<div class="box" id="hal-login">
+  <div class="card"><h3>Login Member</h3>
+  <input id="login-user" placeholder="Username">
+  <input id="login-pass" type="password" placeholder="Password">
+  <button class="btn-kuning" onclick="login()">MASUK</button>
+  <button class="btn-biru" onclick="show('hal-daftar')">DAFTAR BARU</button>
+  <p class="small">Admin: username admin / password admin123</p>
+  </div>
+  <div class="card"><h3>📋 11 Catatan Penting</h3>
+  <div class="note">1. Wajib lapor ke grup sebelum patroli.</div>
+  <div class="note">2. Patroli minimal 2 orang, jangan sendiri.</div>
+  <div class="note">3. Bawa senter, peluit & HP full baterai.</div>
+  <div class="note">4. Jangan main hakim sendiri, hubungi RT/RW.</div>
+  <div class="note">5. Foto / video jika ada kejadian mencurigakan.</div>
+  <div class="note">6. Cek pos, lampu jalan & portal setiap shift.</div>
+  <div class="note">7. Tamu di atas jam 22.00 wajib lapor.</div>
+  <div class="note">8. Dilarang minum / tidur saat jaga.</div>
+  <div class="note">9. SOS hanya untuk darurat beneran.</div>
+  <div class="note">10. Serah terima shift harus dicatat.</div>
+  <div class="note">11. Jaga nama baik warga, sopan & ramah.</div>
+  </div>
+</div>
 
-# --- SUPABASE SETUP ---
-# Nanti Ayah isi di Render: SUPABASE_URL dan SUPABASE_KEY
-SUPABASE_URL = os.environ.get("SUPABASE_URL", "")
-SUPABASE_KEY = os.environ.get("SUPABASE_KEY", "")
-supabase = None
-if SUPABASE_URL and SUPABASE_KEY:
-    try:
-        from supabase import create_client
-        supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
-        print("Supabase ON")
-    except Exception as e:
-        print("Supabase gagal, pakai memori dulu:", e)
+<div class="box hidden" id="hal-daftar">
+  <div class="card"><h3>Daftar Member Baru</h3>
+  <input id="reg-user" placeholder="Username">
+  <input id="reg-pass" type="password" placeholder="Password">
+  <input id="reg-nohp" placeholder="No HP / WA">
+  <input id="reg-nik" placeholder="NIK">
+  <button class="btn-hijau" onclick="daftar()">DAFTAR</button>
+  <button class="btn-biru" onclick="show('hal-login')">KEMBALI KE LOGIN</button></div>
+</div>
 
-# Memori cadangan kalau Supabase belum diisi
-users_memori = {}
+<div class="box hidden" id="hal-utama">
+  <div class="card"><h3>Halo, <span id="nama-user"></span> 👋</h3>
+  <p class="small">NIK: <span id="nik-user"></span> | HP: <span id="hp-user"></span></p>
+  <button class="btn-merah" onclick="sos()">🚨 SOS DARURAT - KIRIM LOKASI</button>
+  <button class="btn-biru" onclick="logout()">KELUAR</button></div>
+  <div class="card"><h3>👥 Daftar Member</h3><div id="list-member"></div></div>
+  <div class="card"><h3>📋 11 Catatan Penting</h3>
+  <div class="note">1. Wajib lapor ke grup sebelum patroli.</div>
+  <div class="note">2. Patroli minimal 2 orang, jangan sendiri.</div>
+  <div class="note">3. Bawa senter, peluit & HP full baterai.</div>
+  <div class="note">4. Jangan main hakim sendiri, hubungi RT/RW.</div>
+  <div class="note">5. Foto / video jika ada kejadian mencurigakan.</div>
+  <div class="note">6. Cek pos, lampu jalan & portal setiap shift.</div>
+  <div class="note">7. Tamu di atas jam 22.00 wajib lapor.</div>
+  <div class="note">8. Dilarang minum / tidur saat jaga.</div>
+  <div class="note">9. SOS hanya untuk darurat beneran.</div>
+  <div class="note">10. Serah terima shift harus dicatat.</div>
+  <div class="note">11. Jaga nama baik warga, sopan & ramah.</div>
+  </div>
+</div>
 
-def get_users():
-    if supabase:
-        r = supabase.table("users").select("*").execute()
-        return r.data or []
-    return list(users_memori.values())
-
-def find_user(username):
-    if supabase:
-        r = supabase.table("users").select("*").eq("username", username).execute()
-        return r.data[0] if r.data else None
-    return users_memori.get(username)
-
-# --- JALAN LAMA & BARU ---
-@app.route("/")
-def index_lama():
-    return render_template("index.html")  # YANG LAMA, AMAN
-
-@app.route("/v2")
-def index_baru():
-    return render_template("index_v2.html")  # YANG BARU, BUAT TES
-
-# --- API SAMA BUAT LAMA & BARU ---
-@app.route("/api/register", methods=["POST"])
-def register():
-    d = request.json
-    if find_user(d["username"]):
-        return jsonify({"ok": False, "msg": "Username sudah ada!"})
-    data = {"username": d["username"], "password": d["password"], "nohp": d["nohp"], "nik": d["nik"]}
-    if supabase:
-        supabase.table("users").insert(data).execute()
-    else:
-        users_memori[d["username"]] = data
-    return jsonify({"ok": True, "msg": "Daftar Berhasil! Silahkan Login!"})
-
-@app.route("/api/login", methods=["POST"])
-def login():
-    d = request.json
-    u = find_user(d["username"])
-    if u and u["password"] == d["password"]:
-        return jsonify({"ok": True, "username": u["username"], "nik": u["nik"], "nohp": u["nohp"]})
-    return jsonify({"ok": False, "msg": "Username / Password salah!"})
-
-@app.route("/api/users")
-def list_users():
-    return jsonify(get_users())
-
-@app.route("/api/users/<username>", methods=["DELETE"])
-def hapus_user(username):
-    if supabase:
-        supabase.table("users").delete().eq("username", username).execute()
-    else:
-        users_memori.pop(username, None)
-    return jsonify({"ok": True, "msg": f"Member {username} dihapus!"})
-
-@app.route("/api/sos", methods=["POST"])
-def sos():
-    print("SOS:", request.json)
-    return jsonify({"ok": True})
-
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
+<script>
+function show(id){['hal-login','hal-daftar','hal-utama'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
+async function daftar(){
+  let r=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:document.getElementById('reg-user').value,password:document.getElementById('reg-pass').value,nohp:document.getElementById('reg-nohp').value,nik:document.getElementById('reg-nik').value})});
+  let j=await r.json(); alert(j.msg); if(j.ok) show('hal-login');
+}
+async function login(){
+  let u=document.getElementById('login-user').value, p=document.getElementById('login-pass').value;
+  if(u==='admin'&&p==='admin123'){document.getElementById('nama-user').innerText='ADMIN';document.getElementById('nik-user').innerText='-';document.getElementById('hp-user').innerText='-';localStorage.setItem('isAdmin','1');show('hal-utama');loadMember();return;}
+  let r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})});
+  let j=await r.json(); if(!j.ok){alert(j.msg);return;}
+  document.getElementById('nama-user').innerText=j.username;document.getElementById('nik-user').innerText=j.nik;document.getElementById('hp-user').innerText=j.nohp;localStorage.setItem('isAdmin','0');show('hal-utama');loadMember();
+}
+async function loadMember(){
+  let r=await fetch('/api/users'); let list=await r.json();
+  let isAdmin=localStorage.getItem('isAdmin')==='1';
+  document.getElementById('list-member').innerHTML=list.map(m=>`<div class="member"><span><b>${m.username}</b><br><span class="small">${m.nohp||''} - ${m.nik||''}</span></span>${isAdmin?`<button style="width:auto;background:#ef4444;color:white;padding:6px 10px" onclick="hapus('${m.username}')">Hapus</button>`:''}</div>`).join('')||'Belum ada member';
+}
+async function hapus(u){if(!confirm('Hapus '+u+'?'))return;await fetch('/api/users/'+u,{method:'DELETE'});loadMember();}
+function sos(){if(navigator.geolocation){navigator.geolocation.getCurrentPosition(async pos=>{await fetch('/api/sos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lat:pos.coords.latitude,lng:pos.coords.longitude,user:document.getElementById('nama-user').innerText})});alert('SOS terkirim! Lokasi: '+pos.coords.latitude+','+pos.coords.longitude);},()=>alert('Aktifkan GPS!')); }else alert('GPS tidak didukung');}
+function logout(){localStorage.removeItem('isAdmin');show('hal-login');}
+</script>
+</body>
+</html>
