@@ -48,20 +48,18 @@ input::placeholder{color:#64748b}
 <body>
 <div id="wrap">
 <h1>💰⚽ SIAPA MAU JADI<br>JUTAWAN BOLA ⚽💰</h1>
-<p class="sub">Bank 100 Soal • 20 Soal: 5 Gampang, 5 Agak Susah, 5 Susah, 5 Susah Banget • 15 Detik • Bantuan 50:50 cuma 2x!</p>
-
+<p class="sub">Bank 300 Soal • 20 Soal: 5 Gampang, 5 Agak Susah, 5 Susah, 5 Susah Banget • 15 Detik • Bantuan 50:50 cuma 2x!</p>
 <div id="startBox" class="card">
 <h2>Selamat Datang!</h2>
 <p>Isi nama kamu dulu ya, biar masuk Papan Skor!</p>
 <input id="usernameInput" type="text" placeholder="Tulis Nama Kamu... Contoh: Budi" maxlength="15">
 <p id="userWarn" style="color:#ff5252;font-weight:bold;min-height:20px;margin:6px 0"></p>
-<p style="font-size:14px">20 Soal! Makin ke atas makin susah!<br>Soal Aman: 5, 10, 15, 20<br>💡 Bantuan 50:50: 1x di SUSAH + 1x di SUSAH BANGET!<br>Hadiah Rp 1.000 sampai Rp 50.000!</p>
+<p style="font-size:14px">20 Soal! Makin ke atas makin susah!<br>Soal Aman: 5, 10, 15, 20<br>💡 Bantuan 50:50: 1x di SUSAH + 1x di SUSAH BANGET!<br>Hadiah Rp 1.000 sampai Rp 50.000! Bank 300 Soal!</p>
 <p>🎵 Musik Tegang + GOOOLLL + Taraaa!</p>
 <button class="btn-gold" onclick="startGame()" style="font-size:18px;padding:15px 30px">▶️ MULAI MAIN</button>
 <div style="margin-top:15px;text-align:left"><b>🏆 PAPAN SKOR</b><div id="scoreStart"></div></div>
 <div id="ladderStart" style="margin-top:15px"></div>
 </div>
-
 <div id="gameBox" class="card" style="display:none">
 <div id="playerName" style="color:#ffd700;font-weight:bold;font-size:16px"></div>
 <div id="money">Hadiah: Rp 0</div>
@@ -81,22 +79,20 @@ input::placeholder{color:#64748b}
 <div id="opts"></div>
 <div id="help"></div>
 </div>
-
 <div id="endBox" class="card" style="display:none">
 <h2 id="endTitle"></h2>
 <p id="endDesc" style="font-size:18px"></p>
 <div style="text-align:left;margin:12px 0"><b>🏆 PAPAN SKOR TERBARU</b><div id="scoreEnd"></div></div>
 <button class="btn-gold" onclick="playAgain()">🔄 MAIN LAGI</button>
 </div>
-
 <div class="card"><b>🏆 TANGGA HADIAH - AMAN DI 5, 10, 15, 20</b><div id="ladder"></div></div>
 <div class="card"><b>🏆 PAPAN SKOR</b><div id="scoreMain"></div><button class="btn-gray" onclick="clearScore()">🗑️ Hapus Papan Skor</button></div>
 <p class="small">NUSABAYA • Musik dibuat pakai nada, bukan lagu asli</p>
 </div>
-
 <script>
 const prizes=[1000,1500,2000,2500,3000,4000,5000,6000,7500,10000,12500,15000,17500,20000,25000,30000,35000,40000,45000,50000];
 const SAFE_IDX=[4,9,14,19];
+// BANK 300 SOAL - 75 PER LEVEL
 const EASY=[
 {q:"Berapa pemain 1 tim di lapangan?",a:["9","10","11","12"],c:2},
 {q:"Berapa lama waktu normal pertandingan?",a:["60 menit","80 menit","90 menit","120 menit"],c:2},
@@ -123,6 +119,56 @@ const EASY=[
 {q:"Berapa gawang dalam 1 lapangan?",a:["1","2","3","4"],c:1},
 {q:"Posisi yang boleh pegang bola pakai tangan?",a:["Striker","Bek","Kiper","Gelandang"],c:2},
 {q:"Siapa yang memimpin pertandingan?",a:["Pelatih","Wasit","Kapten","Kiper"],c:1},
+{q:"Arema FC dari kota mana?",a:["Malang","Surabaya","Kediri","Madiun"],c:0},
+{q:"Persebaya Surabaya julukannya?",a:["Macan Kemayoran","Bajul Ijo","Maung Bandung","Singo Edan"],c:1},
+{q:"Klub mana yang dijuluki The Blues London?",a:["Arsenal","Chelsea","Tottenham","Fulham"],c:1},
+{q:"Warna jersey Timnas Indonesia?",a:["Biru","Merah","Hijau","Kuning"],c:1},
+{q:"Siapa yang dijuluki Si Anak Ajaib?",a:["Ronaldo","Messi","Neymar","Mbappe"],c:1},
+{q:"Berapa babak dalam pertandingan?",a:["1","2","3","4"],c:1},
+{q:"Istirahat antar babak berapa menit?",a:["5","10","15","20"],c:2},
+{q:"Klub mana yang dijuluki Setan Merah?",a:["Man City","Man United","Liverpool","Chelsea"],c:1},
+{q:"Liga Jerman disebut?",a:["La Liga","Bundesliga","Serie A","Ligue 1"],c:1},
+{q:"Liga Prancis disebut?",a:["Ligue 1","Serie A","La Liga","Premier League"],c:0},
+{q:"Siapa yang dijuluki The Pharaoh?",a:["Mane","Salah","Hazard","Mahrez"],c:1},
+{q:"Negara mana yang dijuluki Azzurri?",a:["Spanyol","Italia","Prancis","Belgia"],c:1},
+{q:"Klub mana yang bermarkas di Camp Nou?",a:["Real Madrid","Barcelona","Sevilla","Valencia"],c:1},
+{q:"Klub mana yang bermarkas di Santiago Bernabeu?",a:["Barcelona","Real Madrid","Atletico","Sevilla"],c:1},
+{q:"Siapa yang dijuluki GOAT?",a:["Ronaldo","Messi","Neymar","Mbappe"],c:1},
+{q:"Apa warna kartu peringatan pertama?",a:["Merah","Kuning","Hijau","Hitam"],c:1},
+{q:"Siapa yang mencetak gol disebut?",a:["Penjaga gawang","Pencetak gol","Wasit","Pelatih"],c:1},
+{q:"Apa nama tempat penonton duduk?",a:["Lapangan","Tribun","Gawang","Ruang ganti"],c:1},
+{q:"Berapa jumlah wasit garis?",a:["1","2","3","4"],c:1},
+{q:"Klub mana yang dijuluki Meriam London?",a:["Chelsea","Arsenal","Tottenham","West Ham"],c:1},
+{q:"Negara mana yang dijuluki Panser?",a:["Italia","Jerman","Prancis","Belanda"],c:1},
+{q:"Siapa yang menjaga gawang?",a:["Striker","Kiper","Bek","Gelandang"],c:1},
+{q:"Posisi paling depan disebut?",a:["Bek","Kiper","Striker","Gelandang"],c:2},
+{q:"Posisi paling belakang disebut?",a:["Striker","Bek","Gelandang","Sayap"],c:1},
+{q:"Bola yang masuk gawang disebut?",a:["Offside","Gol","Foul","Corner"],c:1},
+{q:"Tendangan dari sudut disebut?",a:["Penalti","Corner","Free kick","Kick off"],c:1},
+{q:"Tendangan bebas disebut?",a:["Corner","Free Kick","Penalti","Throw in"],c:1},
+{q:"Lemparan ke dalam disebut?",a:["Throw In","Corner","Penalti","Offside"],c:0},
+{q:"Apa yang dipakai pemain untuk tendang bola?",a:["Tangan","Kaki","Kepala saja","Siku"],c:1},
+{q:"Berapa jumlah pemain cadangan biasanya?",a:["3","5","7","11"],c:2},
+{q:"Klub mana yang dijuluki Rossoneri?",a:["Inter","AC Milan","Juventus","Roma"],c:1},
+{q:"Klub mana yang dijuluki Nerazzurri?",a:["AC Milan","Inter","Juventus","Napoli"],c:1},
+{q:"Negara mana yang dijuluki La Albiceleste?",a:["Brasil","Argentina","Uruguay","Chile"],c:1},
+{q:"Siapa yang dijuluki El Bicho?",a:["Messi","Cristiano Ronaldo","Neymar","Mbappe"],c:1},
+{q:"Klub mana yang dijuluki The Citizens?",a:["Man United","Man City","Liverpool","Chelsea"],c:1},
+{q:"Klub mana yang dijuluki The Spurs?",a:["Arsenal","Tottenham","Chelsea","West Ham"],c:1},
+{q:"Stadion Wembley di negara mana?",a:["Spanyol","Inggris","Jerman","Italia"],c:1},
+{q:"Piala Dunia diadakan berapa tahun sekali?",a:["2","3","4","5"],c:2},
+{q:"Euro diadakan berapa tahun sekali?",a:["2","4","5","6"],c:1},
+{q:"Siapa yang dijuluki The King?",a:["Pele","Maradona","Messi","Cruyff"],c:0},
+{q:"Negara mana yang dijuluki Garuda?",a:["Malaysia","Indonesia","Thailand","Vietnam"],c:1},
+{q:"Klub mana yang dijuluki Macan Kemayoran?",a:["Persib","Persija","Arema","Persebaya"],c:1},
+{q:"Klub mana yang dijuluki Maung Bandung?",a:["Persija","Persib","Persebaya","Arema"],c:1},
+{q:"Apa yang dipakai wasit untuk bunyikan tanda?",a:["Bendera","Peluit","Bel","HP"],c:1},
+{q:"Apa warna baju wasit biasanya?",a:["Putih","Hitam","Merah","Kuning"],c:1},
+{q:"Siapa yang melatih tim?",a:["Wasit","Pelatih","Kiper","Kapten"],c:1},
+{q:"Berapa lebar gawang standar?",a:["5,5 m","7,32 m","9 m","11 m"],c:1},
+{q:"Berapa tinggi gawang standar?",a:["1,5 m","2,44 m","3 m","4 m"],c:1},
+{q:"Siapa yang dijuluki Dinho?",a:["Ronaldo","Ronaldinho","Rivaldo","Romario"],c:1},
+{q:"Klub mana yang dijuluki Los Rojiblancos?",a:["Real Madrid","Atletico Madrid","Sevilla","Valencia"],c:1},
 ];
 const MEDIUM=[
 {q:"Siapa juara Piala Dunia 2022?",a:["Prancis","Argentina","Brasil","Spanyol"],c:1},
@@ -150,6 +196,56 @@ const MEDIUM=[
 {q:"Siapa kiper Jerman yang suka maju ke tengah?",a:["Buffon","Casillas","Manuel Neuer","Courtois"],c:2},
 {q:"Siapa yang mencetak gol tangan Tuhan 1986?",a:["Pele","Maradona","Messi","Cruyff"],c:1},
 {q:"Siapa pelatih Real Madrid yang botak?",a:["Pep","Zinedine Zidane","Ancelotti","Mourinho"],c:1},
+{q:"Siapa juara Liga Champions 2023?",a:["Real Madrid","Man City","Inter","Chelsea"],c:1},
+{q:"Negara mana juara Piala Dunia 2018?",a:["Kroasia","Prancis","Belgia","Inggris"],c:1},
+{q:"Negara mana juara Piala Dunia 2014?",a:["Brasil","Jerman","Argentina","Belanda"],c:1},
+{q:"Siapa top skor Liga Inggris 2023-2024?",a:["Salah","Haaland","Palmer","Watkins"],c:1},
+{q:"Klub mana yang dijuluki The Hammers?",a:["Chelsea","West Ham","Fulham","Brentford"],c:1},
+{q:"Siapa pelatih Liverpool yang pakai kacamata?",a:["Pep","Klopp","Arteta","Ten Hag"],c:1},
+{q:"Siapa pelatih Man City?",a:["Klopp","Pep Guardiola","Arteta","Mourinho"],c:1},
+{q:"Siapa kiper Argentina juara 2022?",a:["Armani","Emiliano Martinez","Rulli","Musso"],c:1},
+{q:"Siapa pemain muda Spanyol juara Euro 2024 yang umur 17?",a:["Pedri","Lamine Yamal","Gavi","Olmo"],c:1},
+{q:"Klub mana yang dijuluki The Foxes?",a:["Leeds","Leicester","Wolves","Everton"],c:1},
+{q:"Klub mana yang dijuluki The Toffees?",a:["Liverpool","Everton","Leeds","Newcastle"],c:1},
+{q:"Siapa yang dijuluki The Rocket?",a:["Bale","Ronaldo","Mbappe","Salah"],c:0},
+{q:"Negara mana yang dijuluki Tim Tango?",a:["Brasil","Argentina","Uruguay","Chile"],c:1},
+{q:"Berapa kali Argentina juara Piala Dunia sampai 2022?",a:["2","3","4","5"],c:1},
+{q:"Siapa pencetak gol terbanyak Real Madrid?",a:["Raul","Cristiano Ronaldo","Benzema","Di Stefano"],c:1},
+{q:"Siapa pencetak gol terbanyak Barcelona?",a:["Xavi","Lionel Messi","Suarez","Neymar"],c:1},
+{q:"Siapa yang dijuluki El Pistolero?",a:["Cavani","Luis Suarez","Forlan","Nunez"],c:1},
+{q:"Klub mana yang dijuluki I Rossoneri?",a:["Inter","AC Milan","Juventus","Roma"],c:1},
+{q:"Klub mana yang dijuluki Los Che?",a:["Sevilla","Valencia","Villarreal","Getafe"],c:1},
+{q:"Siapa kiper Real Madrid dari Belgia?",a:["Navas","Courtois","Lunin","Kepa"],c:1},
+{q:"Siapa bek Real Madrid nomor 4 legendaris?",a:["Ramos","Pepe","Varane","Alaba"],c:0},
+{q:"Negara mana yang dijuluki The Red Devils?",a:["Inggris","Belgia","Wales","Skotlandia"],c:1},
+{q:"Siapa yang dijuluki King Kevin?",a:["De Bruyne","Haaland","Salah","Foden"],c:0},
+{q:"Klub mana yang dijuluki The Magpies?",a:["Leeds","Newcastle","Sunderland","Middlesbrough"],c:1},
+{q:"Siapa yang dijuluki The Egyptian King?",a:["Mane","Salah","Hazard","Mahrez"],c:1},
+{q:"Siapa pelatih Arsenal sekarang?",a:["Wenger","Arteta","Emery","Conte"],c:1},
+{q:"Negara mana yang dijuluki La Furia Roja?",a:["Portugal","Spanyol","Chile","Meksiko"],c:1},
+{q:"Siapa yang dijuluki The Professor di Arsenal dulu?",a:["Wenger","Ferguson","Mourinho","Ancelotti"],c:0},
+{q:"Siapa yang dijuluki Sir Alex?",a:["Ferguson","Wenger","Mourinho","Guardiola"],c:0},
+{q:"Klub mana yang dijuluki The Villans?",a:["Brighton","Aston Villa","Wolves","Leeds"],c:1},
+{q:"Siapa yang dijuluki El Nino?",a:["Villa","Fernando Torres","Morata","Pedro"],c:1},
+{q:"Klub mana yang dijuluki The Seagulls?",a:["Brentford","Brighton","Fulham","Palace"],c:1},
+{q:"Siapa pemain Timnas Indonesia nomor 10?",a:["Marselino","Egy","Witan","Rizky Ridho"],c:0},
+{q:"Siapa kiper Timnas Indonesia dari Dallas?",a:["Nadeo","Maarten Paes","Ernando","Adi Satryo"],c:1},
+{q:"Siapa bek Timnas Indonesia dari Inggris?",a:["Elkan Baggott","Justin Hubner","Jay Idzes","Sandy Walsh"],c:1},
+{q:"Negara mana yang dijuluki Socceroos?",a:["Selandia Baru","Australia","Jepang","Korea"],c:1},
+{q:"Negara mana yang dijuluki Taeguk Warriors?",a:["Jepang","Korea Selatan","China","Vietnam"],c:1},
+{q:"Siapa yang dijuluki CR7 Junior?",a:["Ronaldo Jr","Messi Jr","Neymar Jr","Mbappe Jr"],c:0},
+{q:"Klub mana yang dijuluki The Eagles?",a:["Brighton","Crystal Palace","Fulham","Brentford"],c:1},
+{q:"Siapa yang dijuluki The Saint?",a:["Iker Casillas","Buffon","Neuer","Courtois"],c:0},
+{q:"Klub mana yang dijuluki The Saints?",a:["Leeds","Southampton","Everton","Wolves"],c:1},
+{q:"Siapa yang dijuluki El Tigre?",a:["Suarez","Falcao","Cavani","Aguero"],c:1},
+{q:"Negara mana yang dijuluki Les Bleus?",a:["Belgia","Prancis","Italia","Spanyol"],c:1},
+{q:"Siapa yang dijuluki The Magician?",a:["Ozil","De Bruyne","Modric","Kroos"],c:0},
+{q:"Klub mana yang dijuluki The Cherries?",a:["Fulham","Bournemouth","Brentford","Brighton"],c:1},
+{q:"Siapa yang dijuluki The Wall?",a:["Neuer","Kahn","Lehmann","Ter Stegen"],c:1},
+{q:"Negara mana yang dijuluki The Pharaohs?",a:["Maroko","Mesir","Aljazair","Tunisia"],c:1},
+{q:"Siapa yang dijuluki The Prince?",a:["Kaka","Ronaldo","Messi","Neymar"],c:0},
+{q:"Klub mana yang dijuluki The Bees?",a:["Fulham","Brentford","Brighton","Palace"],c:1},
+{q:"Siapa yang dijuluki The Golden Boy?",a:["Owen","Rooney","Gerrard","Lampard"],c:0},
 ];
 const HARD=[
 {q:"Siapa top skor sepanjang masa Piala Dunia?",a:["Miroslav Klose","Ronaldo Nazario","Pele","Gerd Muller"],c:0},
@@ -177,6 +273,57 @@ const HARD=[
 {q:"Negara mana yang dijuluki Les Bleus?",a:["Belgia","Prancis","Italia","Spanyol"],c:1},
 {q:"Siapa yang dijuluki O Rei?",a:["Maradona","Pele","Cruyff","Di Stefano"],c:1},
 {q:"Klub mana yang dijuluki Rossoneri?",a:["Inter","AC Milan","Juventus","Roma"],c:1},
+{q:"Siapa yang mencetak gol terbanyak di 1 musim Liga Inggris?",a:["Salah","Haaland","Kane","Shearer"],c:1},
+{q:"Berapa gol Haaland di musim 2022-2023 Liga Inggris?",a:["32","36","40","28"],c:1},
+{q:"Siapa yang dijuluki El Capitano di Inter?",a:["Zanetti","Bergomi","Materazzi","Cambiasso"],c:0},
+{q:"Klub mana yang dijuluki Die Schwarzgelben?",a:["Bayern","Dortmund","Schalke","Leverkusen"],c:1},
+{q:"Negara mana yang dijuluki Vatreni?",a:["Serbia","Kroasia","Slovenia","Bosnia"],c:1},
+{q:"Siapa yang dijuluki Luka Magic?",a:["Kovacic","Modric","Rakitic","Perisic"],c:1},
+{q:"Siapa yang dijuluki The Croatian Sensation?",a:["Modric","Kramaric","Mandzukic","Perisic"],c:0},
+{q:"Klub mana yang dijuluki The Old Firm di Skotlandia?",a:["Celtic & Rangers","Hearts & Hibs","Aberdeen & Dundee","Kilmarnock & St Johnstone"],c:0},
+{q:"Siapa yang dijuluki The Flying Dutchman?",a:["Van Persie","Robben","Van Nistelrooy","Bergkamp"],c:1},
+{q:"Negara mana yang dijuluki De Rode Duivels?",a:["Belanda","Belgia","Luksemburg","Prancis"],c:1},
+{q:"Siapa yang dijuluki The Belgian Wall?",a:["Courtois","Kompany","Alderweireld","Vertonghen"],c:0},
+{q:"Klub mana yang dijuluki The Yellow Submarine?",a:["Sevilla","Villarreal","Valencia","Getafe"],c:1},
+{q:"Siapa yang dijuluki El Mago?",a:["Silva","Iniesta","Ozil","Isco"],c:0},
+{q:"Negara mana yang dijuluki La Celeste?",a:["Argentina","Uruguay","Paraguay","Chile"],c:1},
+{q:"Siapa yang dijuluki El Pistolero di Uruguay?",a:["Cavani","Suarez","Forlan","Nunez"],c:1},
+{q:"Klub mana yang dijuluki The Dragoes?",a:["Benfica","Porto","Sporting","Braga"],c:1},
+{q:"Siapa yang dijuluki The Special One di Portugal?",a:["Santos","Mourinho","Conceicao","Fonseca"],c:1},
+{q:"Negara mana yang dijuluki Selecao das Quinas?",a:["Brasil","Portugal","Spanyol","Italia"],c:1},
+{q:"Siapa yang dijuluki The Portuguese Magician?",a:["Figo","Rui Costa","Deco","Bruno Fernandes"],c:0},
+{q:"Klub mana yang dijuluki The Eagles di Portugal?",a:["Porto","Benfica","Sporting","Braga"],c:1},
+{q:"Siapa yang dijuluki El Cholo di Atletico?",a:["Simeone","Zidane","Conte","Allegri"],c:0},
+{q:"Negara mana yang dijuluki The Eagles di Afrika?",a:["Ghana","Nigeria","Senegal","Kamerun"],c:1},
+{q:"Siapa yang dijuluki The African King?",a:["Eto'o","Drogba","Adebayor","Essien"],c:1},
+{q:"Klub mana yang dijuluki The Red Devils di Belgia?",a:["Anderlecht","Standard Liege","Club Brugge","Genk"],c:0},
+{q:"Siapa yang dijuluki The Dutch Master?",a:["Cruyff","Van Basten","Gullit","Rijkaard"],c:0},
+{q:"Negara mana yang dijuluki Oranje Leeuwen?",a:["Belgia","Belanda","Jerman","Denmark"],c:1},
+{q:"Siapa yang dijuluki The Ice Man?",a:["Bergkamp","Van Nistelrooy","Van Persie","Sneijder"],c:0},
+{q:"Klub mana yang dijuluki The Bhoys?",a:["Rangers","Celtic","Hearts","Hibs"],c:1},
+{q:"Siapa yang dijuluki The King of Rome?",a:["Totti","Del Piero","Baggio","Pirlo"],c:0},
+{q:"Negara mana yang dijuluki Gli Azzurri?",a:["Spanyol","Italia","Prancis","Belgia"],c:1},
+{q:"Siapa yang dijuluki The Italian Wall?",a:["Buffon","Maldini","Cannavaro","Nesta"],c:0},
+{q:"Klub mana yang dijuluki The Zebras?",a:["Inter","Juventus","AC Milan","Roma"],c:1},
+{q:"Siapa yang dijuluki El Principito?",a:["Griezmann","Torres","Villa","Morata"],c:0},
+{q:"Negara mana yang dijuluki Les Coqs?",a:["Belgia","Prancis","Italia","Spanyol"],c:1},
+{q:"Siapa yang dijuluki The French Prince?",a:["Zidane","Platini","Henry","Benzema"],c:0},
+{q:"Klub mana yang dijuluki The Parisians?",a:["Lyon","PSG","Marseille","Monaco"],c:1},
+{q:"Siapa yang dijuluki Le Professeur?",a:["Wenger","Deschamps","Blanc","Domenech"],c:0},
+{q:"Negara mana yang dijuluki The Three Lions U-21?",a:["Skotlandia","Inggris","Wales","Irlandia"],c:1},
+{q:"Siapa yang dijuluki The English Rose?",a:["Beckham","Rooney","Gerrard","Lampard"],c:0},
+{q:"Klub mana yang dijuluki The Red Devils di Inggris?",a:["Man City","Man United","Liverpool","Chelsea"],c:1},
+{q:"Siapa yang dijuluki The German Machine?",a:["Kroos","Muller","Kimmich","Goretzka"],c:0},
+{q:"Negara mana yang dijuluki Die Mannschaft?",a:["Austria","Jerman","Swiss","Belgia"],c:1},
+{q:"Siapa yang dijuluki Der Bomber?",a:["Klose","Gerd Muller","Rummenigge","Voller"],c:1},
+{q:"Klub mana yang dijuluki The Bavarians?",a:["Dortmund","Bayern","Leverkusen","Schalke"],c:1},
+{q:"Siapa yang dijuluki The Bavarian King?",a:["Muller","Lahm","Schweinsteiger","Ribery"],c:0},
+{q:"Negara mana yang dijuluki La Roja U-21?",a:["Portugal","Spanyol","Chile","Meksiko"],c:1},
+{q:"Siapa yang dijuluki The Spanish Magician?",a:["Iniesta","Xavi","Silva","Fabregas"],c:0},
+{q:"Klub mana yang dijuluki The Catalans?",a:["Real Madrid","Barcelona","Espanyol","Girona"],c:1},
+{q:"Siapa yang dijuluki The Catalan King?",a:["Messi","Xavi","Puyol","Iniesta"],c:0},
+{q:"Negara mana yang dijuluki The Samba Kings?",a:["Argentina","Brasil","Uruguay","Chile"],c:1},
+{q:"Siapa yang dijuluki The Brazilian Magician?",a:["Ronaldinho","Neymar","Kaka","Rivaldo"],c:0},
 ];
 const VHARD=[
 {q:"Siapa yang mencetak gol tercepat di Piala Dunia?",a:["Hakan Sukur","Klose","Pele","Ronaldo"],c:0},
@@ -204,24 +351,75 @@ const VHARD=[
 {q:"Siapa yang dijuluki El Cholo?",a:["Simeone","Zidane","Conte","Allegri"],c:0},
 {q:"Tahun berapa Brasil kalah 1-7 dari Jerman di Piala Dunia?",a:["2010","2014","2018","2006"],c:1},
 {q:"Siapa yang dijuluki The Maestro Pirlo?",a:["Gattuso","Andrea Pirlo","Seedorf","De Rossi"],c:1},
+{q:"Siapa yang dijuluki The White Pelé?",a:["Cruyff","Zico","Platini","Beckenbauer"],c:0},
+{q:"Tahun berapa Jerman Barat juara Piala Dunia pertama?",a:["1950","1954","1958","1962"],c:1},
+{q:"Siapa yang dijuluki The Kaiser di Bayern?",a:["Beckenbauer","Muller","Rummenigge","Hoeness"],c:0},
+{q:"Klub mana yang dijuluki The Royal Club?",a:["Barcelona","Real Madrid","Atletico","Sevilla"],c:1},
+{q:"Siapa yang dijuluki El Galactico?",a:["Zidane","Figo","Beckham","Ronaldo"],c:0},
+{q:"Tahun berapa Liga Champions pertama diadakan?",a:["1950","1955","1960","1965"],c:1},
+{q:"Siapa yang dijuluki The Black Panther?",a:["Pele","Eusebio","Garrincha","Vava"],c:1},
+{q:"Negara mana yang dijuluki The Black Stars?",a:["Nigeria","Ghana","Senegal","Kamerun"],c:1},
+{q:"Siapa yang dijuluki The King of Africa?",a:["Eto'o","Drogba","Weah","Okocha"],c:2},
+{q:"Tahun berapa Pele pensiun dari Timnas Brasil?",a:["1970","1971","1972","1974"],c:1},
+{q:"Siapa yang dijuluki The Little Magician?",a:["Messi","Maradona","Aguero","Dybala"],c:1},
+{q:"Klub mana yang dijuluki The Little Magicians?",a:["Napoli","Inter","AC Milan","Roma"],c:0},
+{q:"Siapa yang dijuluki The Golden Boy di Argentina?",a:["Messi","Maradona","Aguero","Riquelme"],c:1},
+{q:"Tahun berapa Maradona mencetak gol tangan Tuhan?",a:["1982","1986","1990","1994"],c:1},
+{q:"Siapa yang dijuluki The Hand of God?",a:["Messi","Maradona","Aguero","Riquelme"],c:1},
+{q:"Negara mana yang dijuluki The Hand of God lawan?",a:["Brasil","Inggris","Jerman","Italia"],c:1},
+{q:"Siapa yang dijuluki The Magician of Rosario?",a:["Messi","Di Maria","Aguero","Dybala"],c:0},
+{q:"Klub mana yang dijuluki The Red and Blacks di Brasil?",a:["Flamengo","Santos","Corinthians","Palmeiras"],c:0},
+{q:"Siapa yang dijuluki The King of Santos?",a:["Pele","Neymar","Robinho","Garrincha"],c:0},
+{q:"Tahun berapa Brasil juara Piala Dunia pertama?",a:["1950","1958","1962","1970"],c:1},
+{q:"Siapa yang dijuluki The King of Football?",a:["Maradona","Pele","Messi","Cruyff"],c:1},
+{q:"Negara mana yang dijuluki The Selecao?",a:["Argentina","Brasil","Uruguay","Chile"],c:1},
+{q:"Siapa yang dijuluki The Brazilian King?",a:["Pele","Ronaldinho","Neymar","Kaka"],c:0},
+{q:"Klub mana yang dijuluki The White Ballet?",a:["Barcelona","Real Madrid","Atletico","Sevilla"],c:1},
+{q:"Siapa yang dijuluki The Galactico King?",a:["Perez","Zidane","Figo","Beckham"],c:0},
+{q:"Tahun berapa Real Madrid juara UCL ke-10 La Decima?",a:["2012","2014","2016","2018"],c:1},
+{q:"Siapa yang dijuluki The Decima Hero?",a:["Ramos","Bale","Ronaldo","Di Maria"],c:0},
+{q:"Negara mana yang dijuluki The Red Fury?",a:["Portugal","Spanyol","Chile","Meksiko"],c:1},
+{q:"Siapa yang dijuluki The Spanish King?",a:["Xavi","Iniesta","Casillas","Ramos"],c:2},
+{q:"Klub mana yang dijuluki The Blaugrana King?",a:["Real Madrid","Barcelona","Atletico","Sevilla"],c:1},
+{q:"Siapa yang dijuluki The Catalan Magician?",a:["Messi","Xavi","Iniesta","Puyol"],c:0},
+{q:"Tahun berapa Barcelona juara treble pertama?",a:["2009","2011","2015","2019"],c:0},
+{q:"Siapa yang dijuluki The Treble King?",a:["Pep","Mourinho","Ancelotti","Ferguson"],c:0},
+{q:"Negara mana yang dijuluki The Bavarian Kings?",a:["Austria","Jerman","Swiss","Belgia"],c:1},
+{q:"Siapa yang dijuluki The German Kaiser?",a:["Beckenbauer","Muller","Rummenigge","Matthaus"],c:0},
+{q:"Klub mana yang dijuluki The Bavarian Giants?",a:["Dortmund","Bayern","Leverkusen","Schalke"],c:1},
+{q:"Siapa yang dijuluki The Bavarian Magician?",a:["Muller","Ribery","Robben","Kroos"],c:1},
+{q:"Tahun berapa Jerman juara Piala Dunia ke-4?",a:["2010","2014","2018","2006"],c:1},
+{q:"Siapa yang dijuluki The German Wall?",a:["Neuer","Kahn","Lehmann","Ter Stegen"],c:1},
+{q:"Negara mana yang dijuluki The Azzurri Kings?",a:["Spanyol","Italia","Prancis","Belgia"],c:1},
+{q:"Siapa yang dijuluki The Italian Kaiser?",a:["Baresi","Maldini","Cannavaro","Nesta"],c:0},
+{q:"Klub mana yang dijuluki The Italian Giants?",a:["Inter","Juventus","AC Milan","Roma"],c:1},
+{q:"Siapa yang dijuluki The Italian Magician?",a:["Pirlo","Totti","Del Piero","Baggio"],c:0},
+{q:"Tahun berapa Italia juara Piala Dunia ke-4?",a:["2002","2006","2010","2014"],c:1},
+{q:"Siapa yang dijuluki The Italian Wall?",a:["Buffon","Maldini","Cannavaro","Nesta"],c:0},
+{q:"Negara mana yang dijuluki The French Kings?",a:["Belgia","Prancis","Italia","Spanyol"],c:1},
+{q:"Siapa yang dijuluki The French Kaiser?",a:["Zidane","Platini","Henry","Benzema"],c:0},
+{q:"Klub mana yang dijuluki The French Giants?",a:["Lyon","PSG","Marseille","Monaco"],c:1},
+{q:"Siapa yang dijuluki The French Magician?",a:["Zidane","Platini","Henry","Benzema"],c:0},
+{q:"Tahun berapa Prancis juara Piala Dunia kedua?",a:["2014","2018","2022","2006"],c:1},
+{q:"Siapa yang dijuluki The French Wall?",a:["Lloris","Barthez","Maignan","Areola"],c:0},
 ];
 let questions=[], idx=0, timerInt, timeLeft=15, audioCtx=null, musicOn=true, musicTimer=null, locked=false, playerName="";
 let helpHardUsed=false, helpVHardUsed=false, fiftyUsedThisQ=false;
-
 function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ let j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
-function pickFrom(list, n, usedSet){
-  let pool=list.filter((_,i)=>!usedSet.has(list[i].q));
-  if(pool.length<n) pool=[...list];
+function getUsedFor(key){ try{ return new Set(JSON.parse(localStorage.getItem(key)||'[]')); }catch(e){ return new Set(); } }
+function saveUsedFor(key, set){ try{ localStorage.setItem(key, JSON.stringify([...set])); }catch(e){} }
+function pickFrom(list, n, key){
+  let used=getUsedFor(key);
+  let pool=list.filter(q=>!used.has(q.q));
+  if(pool.length<n){ used=new Set(); pool=[...list]; }
   shuffle(pool);
   let picked=pool.slice(0,n);
-  picked.forEach(q=>usedSet.add(q.q));
+  picked.forEach(q=>used.add(q.q));
+  saveUsedFor(key, used);
   return picked;
 }
 function pickQuestions(){
-  let usedSet=new Set();
-  try{ let prev=JSON.parse(localStorage.getItem('jutawan_last_q')||'[]'); prev.forEach(q=>usedSet.add(q)); }catch(e){}
-  let all=[...pickFrom(EASY,5,usedSet),...pickFrom(MEDIUM,5,usedSet),...pickFrom(HARD,5,usedSet),...pickFrom(VHARD,5,usedSet)];
-  try{ localStorage.setItem('jutawan_last_q', JSON.stringify(all.map(q=>q.q))); }catch(e){}
+  let all=[...pickFrom(EASY,5,'jutawan_used_easy'),...pickFrom(MEDIUM,5,'jutawan_used_med'),...pickFrom(HARD,5,'jutawan_used_hard'),...pickFrom(VHARD,5,'jutawan_used_vhard')];
   return all.map((q,i)=>{
     let level = i<5 ? 'GAMPANG' : i<10 ? 'AGAK SUSAH' : i<15 ? 'SUSAH' : 'SUSAH BANGET';
     let items=q.a.map((txt,ix)=>({txt,isCorrect:ix===q.c}));
@@ -257,7 +455,6 @@ function renderScores(){
   document.getElementById('scoreEnd').innerHTML=h;
 }
 function clearScore(){ if(confirm('Hapus semua papan skor?')){ localStorage.removeItem('jutawan_scores'); renderScores(); } }
-// === AUDIO - JANGAN DIHAPUS ===
 function ensureAudio(){
   if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
   if(audioCtx.state==='suspended') audioCtx.resume();
@@ -307,12 +504,10 @@ function sfxHelp(){
   ensureAudio();
   tone(880,0.15,'sine',0.2,0); tone(1100,0.2,'sine',0.2,0.15); tone(1320,0.25,'sine',0.2,0.3);
 }
-// === BANTUAN 50:50 - 2x AJA ===
 function updateHelpBox(){
   let box=document.getElementById('helpBox');
   let btn=document.getElementById('helpBtn');
   let left=document.getElementById('helpLeft');
-  // Cuma muncul di soal 11-20 (idx >=10)
   if(idx<10){ box.style.display='none'; return; }
   box.style.display='block';
   let isHard = idx>=10 && idx<15;
@@ -335,12 +530,10 @@ function useFiftyFifty(){
   if(isHard && helpHardUsed) return;
   if(isVHard && helpVHardUsed) return;
   if(idx<10) return;
-  // Tandai terpakai
   if(isHard) helpHardUsed=true;
   if(isVHard) helpVHardUsed=true;
   fiftyUsedThisQ=true;
   sfxHelp();
-  // Hilangkan 2 jawaban salah secara acak
   let correct=questions[idx].c;
   let wrongIdx=[0,1,2,3].filter(i=>i!==correct);
   shuffle(wrongIdx);
