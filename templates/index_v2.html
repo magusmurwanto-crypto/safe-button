@@ -3,100 +3,190 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PATROLI WARGA - V2</title>
+<title>NBP - SAFE BUTTON</title>
 <style>
-*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#0f172a;color:white}
-.header{background:#1e293b;padding:15px;text-align:center;border-bottom:3px solid #facc15}
-.header h1{margin:0;color:#facc15;font-size:22px}
-.header p{margin:5px 0 0;font-size:13px;color:#cbd5e1}
-.box{max-width:480px;margin:15px auto;padding:0 12px}
-.card{background:#1e293b;padding:16px;border-radius:12px;margin-bottom:12px}
-input{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #334155;background:#0f172a;color:white}
-button{width:100%;padding:12px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:6px}
-.btn-kuning{background:#facc15;color:black} .btn-hijau{background:#22c55e;color:white} .btn-merah{background:#ef4444;color:white} .btn-biru{background:#3b82f6;color:white}
-.note{background:#0f172a;border-left:4px solid #facc15;padding:10px;margin:8px 0;border-radius:6px;font-size:13px;line-height:1.5}
-.hidden{display:none} .member{background:#0f172a;padding:10px;border-radius:8px;margin:6px 0;display:flex;justify-content:space-between;align-items:center}
-.small{font-size:12px;color:#94a3b8}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#ffffff;min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:0}
+.kotak{width:100%;max-width:900px;min-height:100vh;background:#ffffff;padding:20px;display:flex;flex-direction:column;align-items:center}
+.logo-wrap{text-align:center;width:100%}
+.logo-img{width:100%;max-width:300px;height:auto;max-height:320px;object-fit:contain;margin:0 auto;display:block;cursor:pointer}
+.safe-title{font-size:clamp(26px,6vw,42px);font-weight:900;letter-spacing:2px;margin:8px 0 0;white-space:nowrap;line-height:1}
+.safe-title span:nth-child(1){color:#d32f2f}.safe-title span:nth-child(2){color:#f57c00}.safe-title span:nth-child(3){color:#fbc02d}.safe-title span:nth-child(4){color:#388e3c}.safe-title span:nth-child(5){color:#1976d2}.safe-title span:nth-child(6){color:#7b1fa2}.safe-title span:nth-child(7){color:#d32f2f}.safe-title span:nth-child(8){color:#f57c00}.safe-title span:nth-child(9){color:#388e3c}.safe-title span:nth-child(10){color:#1976d2}.safe-title span:nth-child(11){color:#7b1fa2}
+.sub{color:#666;font-size:13px;margin:4px 0 14px}
+.isi{width:100%;max-width:480px}
+.tab{display:flex;gap:10px;margin:10px 0}
+.tab button{flex:1;padding:12px;border:none;border-radius:10px;font-weight:800;cursor:pointer;font-size:15px}
+.btn-login{background:#1b5e20;color:#fff}.btn-reg{background:#ffca28;color:#000}.btn-admin{background:#1565c0;color:#fff}
+label{display:block;text-align:left;font-weight:700;margin:10px 0 5px;font-size:14px}
+input{width:100%;padding:12px;border:2px solid #ddd;border-radius:10px;font-size:15px;outline:none}
+.btn-hijau{width:100%;padding:14px;margin-top:15px;background:#2e7d32;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer}
+.btn-kuning{width:100%;padding:14px;margin-top:10px;background:#ffca28;color:#000;border:none;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer}
+.btn-biru{width:100%;padding:14px;margin-top:10px;background:#1565c0;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer}
+.pesan{margin-top:12px;font-weight:700;color:#1b5e20;min-height:20px;text-align:center}
+.sembunyi{display:none!important}
+.dash{background:#f1f8e9;border-radius:12px;padding:15px;margin-top:10px;text-align:center}
+.btn-panik{width:160px;height:160px;border-radius:50%;background:#d32f2f;color:#fff;border:6px solid #ffca28;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(211,47,47,.4)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th,td{border:1px solid #ddd;padding:8px;text-align:left}
+th{background:#1b5e20;color:#fff}
+.btn-hapus{background:#d32f2f;color:#fff;border:none;padding:7px 12px;border-radius:8px;font-weight:800;cursor:pointer}
+.sos-ok{background:#e8f5e9;border:3px solid #2e7d32;border-radius:16px;padding:22px;text-align:center;margin-top:10px}
+.sos-ok h2{color:#1b5e20;font-size:24px;margin:0 0 10px}
+.sos-ok p{color:#333;font-size:15px;line-height:1.6;margin:6px 0}
+.cek{font-size:48px}
+@media (max-width:600px), (orientation:portrait){
+.kotak{padding:16px}
+.logo-img{max-width:280px;max-height:300px}
+.btn-panik{width:170px;height:170px;font-size:22px}
+.safe-title{font-size:30px}
+}
+@media (min-width:601px) and (orientation:landscape){
+.kotak{max-width:900px}
+.logo-img{max-width:320px;max-height:340px}
+.btn-panik{width:140px;height:140px;font-size:18px;border-width:4px}
+.isi{max-width:520px}
+}
 </style>
 </head>
 <body>
-<div class="header"><h1>🚨 PATROLI WARGA - V2</h1><p>Batam | Aman, Cepat, Gotong Royong</p></div>
-
-<div class="box" id="hal-login">
-  <div class="card"><h3>Login Member</h3>
-  <input id="login-user" placeholder="Username">
-  <input id="login-pass" type="password" placeholder="Password">
-  <button class="btn-kuning" onclick="login()">MASUK</button>
-  <button class="btn-biru" onclick="show('hal-daftar')">DAFTAR BARU</button>
-  <p class="small">Admin: username admin / password admin123</p>
-  </div>
-  <div class="card"><h3>📋 11 Catatan Penting</h3>
-  <div class="note">1. Wajib lapor ke grup sebelum patroli.</div>
-  <div class="note">2. Patroli minimal 2 orang, jangan sendiri.</div>
-  <div class="note">3. Bawa senter, peluit & HP full baterai.</div>
-  <div class="note">4. Jangan main hakim sendiri, hubungi RT/RW.</div>
-  <div class="note">5. Foto / video jika ada kejadian mencurigakan.</div>
-  <div class="note">6. Cek pos, lampu jalan & portal setiap shift.</div>
-  <div class="note">7. Tamu di atas jam 22.00 wajib lapor.</div>
-  <div class="note">8. Dilarang minum / tidur saat jaga.</div>
-  <div class="note">9. SOS hanya untuk darurat beneran.</div>
-  <div class="note">10. Serah terima shift harus dicatat.</div>
-  <div class="note">11. Jaga nama baik warga, sopan & ramah.</div>
-  </div>
+<div class="kotak">
+<div class="logo-wrap">
+<img src="/static/logo.jpg" class="logo-img" alt="Logo NUSABAYA" onclick="klikLogo()">
+<div id="safeTitle" class="safe-title"><span>S</span><span>A</span><span>F</span><span>E</span><span> </span><span>B</span><span>U</span><span>T</span><span>T</span><span>O</span><span>N</span></div>
+<p class="sub">Nusabaya Patroli - Aman, Cepat, Gotong Royong</p>
 </div>
 
-<div class="box hidden" id="hal-daftar">
-  <div class="card"><h3>Daftar Member Baru</h3>
-  <input id="reg-user" placeholder="Username">
-  <input id="reg-pass" type="password" placeholder="Password">
-  <input id="reg-nohp" placeholder="No HP / WA">
-  <input id="reg-nik" placeholder="NIK">
-  <button class="btn-hijau" onclick="daftar()">DAFTAR</button>
-  <button class="btn-biru" onclick="show('hal-login')">KEMBALI KE LOGIN</button></div>
+<div class="isi">
+<!-- PAGE 1: LOGIN / REGISTER / DASH -->
+<div id="page-home">
+<div class="tab" id="tabBtns">
+<button type="button" class="btn-login" onclick="showTab('login')">LOGIN</button>
+<button type="button" class="btn-reg" onclick="showTab('register')">REGISTER</button>
+</div>
+<div id="tab-login">
+<label>Username</label><input id="loginUser" type="text" placeholder="Masukkan Username">
+<label>Password</label><input id="loginPass" type="password" placeholder="********">
+<button type="button" class="btn-hijau" onclick="doLogin()">MASUK & LACAK LOKASI</button>
+<div id="pesanLogin" class="pesan"></div>
+</div>
+<div id="tab-register" class="sembunyi">
+<label>Buat Username</label><input id="regUser" type="text" placeholder="Buat Username Baru">
+<label>Buat Password</label><input id="regPass" type="password" placeholder="Buat Password Baru">
+<label>No HP Kamu</label><input id="regHP" type="tel" placeholder="Contoh: 08**********">
+<label>NIK / Passport</label><input id="regNIK" type="text" placeholder="Isi NIK atau No Passport">
+<button type="button" class="btn-hijau" onclick="doRegister()">DAFTAR</button>
+<div id="pesanReg" class="pesan"></div>
+</div>
+<div id="tab-dash" class="sembunyi">
+<div class="dash">
+<b style="font-size:18px">Halo, <span id="namaUser">User</span>!</b><br><span style="color:green;font-weight:800">● AKTIF & AMAN - DATABASE ON</span><br><br>
+<label>No HP Tujuan SOS (WA Admin)</label><input id="hpTujuan" type="tel" value="082322025693">
+<br><span style="font-size:13px">Kalau ada bahaya, pencet tombol merah di bawah ini ya!</span><br><br>
+<button type="button" class="btn-panik" onclick="doSOS()">🚨<br>PANIK<br>SOS</button><br><br>
+Lokasi: <span id="lokasiTxt">Belum dikirim</span><br><br>
+<button type="button" class="btn-hijau" onclick="cekLokasi()">CEK LOKASI SAYA</button>
+<button type="button" class="btn-kuning" onclick="showTab('login')">KELUAR / LOGOUT</button>
+</div>
+</div>
 </div>
 
-<div class="box hidden" id="hal-utama">
-  <div class="card"><h3>Halo, <span id="nama-user"></span> 👋</h3>
-  <p class="small">NIK: <span id="nik-user"></span> | HP: <span id="hp-user"></span></p>
-  <button class="btn-merah" onclick="sos()">🚨 SOS DARURAT - KIRIM LOKASI</button>
-  <button class="btn-biru" onclick="logout()">KELUAR</button></div>
-  <div class="card"><h3>👥 Daftar Member</h3><div id="list-member"></div></div>
-  <div class="card"><h3>📋 11 Catatan Penting</h3>
-  <div class="note">1. Wajib lapor ke grup sebelum patroli.</div>
-  <div class="note">2. Patroli minimal 2 orang, jangan sendiri.</div>
-  <div class="note">3. Bawa senter, peluit & HP full baterai.</div>
-  <div class="note">4. Jangan main hakim sendiri, hubungi RT/RW.</div>
-  <div class="note">5. Foto / video jika ada kejadian mencurigakan.</div>
-  <div class="note">6. Cek pos, lampu jalan & portal setiap shift.</div>
-  <div class="note">7. Tamu di atas jam 22.00 wajib lapor.</div>
-  <div class="note">8. Dilarang minum / tidur saat jaga.</div>
-  <div class="note">9. SOS hanya untuk darurat beneran.</div>
-  <div class="note">10. Serah terima shift harus dicatat.</div>
-  <div class="note">11. Jaga nama baik warga, sopan & ramah.</div>
-  </div>
+<!-- PAGE 2: ADMIN -->
+<div id="page-admin" class="sembunyi">
+<h2 style="text-align:center;color:#1565c0">HALAMAN ADMIN</h2>
+<label>Password Admin</label><input id="adminPass" type="password" placeholder="Password Admin">
+<button type="button" class="btn-biru" onclick="doAdmin()">LIHAT DATA MEMBER</button>
+<div id="listUser"></div>
+<button type="button" class="btn-kuning" onclick="showPage('home')">KEMBALI KE HOME</button>
 </div>
 
+<!-- PAGE 3: SOS TERKIRIM -->
+<div id="page-sos" class="sembunyi">
+<div class="sos-ok">
+<div class="cek">✅</div>
+<h2>SOS BERHASIL TERKIRIM!</h2>
+<p>Mohon tenang, laporan darurat Anda sudah kami terima.</p>
+<p>Lokasi Anda sudah terkirim ke Admin.</p>
+<p>Tim kami akan segera membantu Anda.</p>
+<p>Tetap di tempat yang aman, jangan panik, kami segera datang!</p>
+<p><b>Lokasi:</b> <span id="sosLokasiTxt">-</span></p>
+<button type="button" class="btn-hijau" onclick="showPage('home');showTab('dash')">KEMBALI KE DASHBOARD</button>
+</div>
+</div>
+
+</div>
+</div>
 <script>
-function show(id){['hal-login','hal-daftar','hal-utama'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
-async function daftar(){
-  let r=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:document.getElementById('reg-user').value,password:document.getElementById('reg-pass').value,nohp:document.getElementById('reg-nohp').value,nik:document.getElementById('reg-nik').value})});
-  let j=await r.json(); alert(j.msg); if(j.ok) show('hal-login');
+let curUser="",curNIK="",curHP="",klik=0;
+function showPage(p){
+["home","admin","sos"].forEach(x=>document.getElementById("page-"+x).classList.add("sembunyi"));
+document.getElementById("page-"+p).classList.remove("sembunyi");
+let st=document.getElementById("safeTitle");
+if(p==="admin"){st.classList.add("sembunyi")}else{st.classList.remove("sembunyi")}
+if(p==="home"){showTab(window._lastTab||"login")}
 }
-async function login(){
-  let u=document.getElementById('login-user').value, p=document.getElementById('login-pass').value;
-  if(u==='admin'&&p==='admin123'){document.getElementById('nama-user').innerText='ADMIN';document.getElementById('nik-user').innerText='-';document.getElementById('hp-user').innerText='-';localStorage.setItem('isAdmin','1');show('hal-utama');loadMember();return;}
-  let r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})});
-  let j=await r.json(); if(!j.ok){alert(j.msg);return;}
-  document.getElementById('nama-user').innerText=j.username;document.getElementById('nik-user').innerText=j.nik;document.getElementById('hp-user').innerText=j.nohp;localStorage.setItem('isAdmin','0');show('hal-utama');loadMember();
+function showTab(t){
+window._lastTab=t;
+["login","register","dash"].forEach(x=>document.getElementById("tab-"+x).classList.add("sembunyi"));
+document.getElementById("tab-"+t).classList.remove("sembunyi");
+document.getElementById("tabBtns").style.display=(t==="dash")?"none":"flex";
 }
-async function loadMember(){
-  let r=await fetch('/api/users'); let list=await r.json();
-  let isAdmin=localStorage.getItem('isAdmin')==='1';
-  document.getElementById('list-member').innerHTML=list.map(m=>`<div class="member"><span><b>${m.username}</b><br><span class="small">${m.nohp||''} - ${m.nik||''}</span></span>${isAdmin?`<button style="width:auto;background:#ef4444;color:white;padding:6px 10px" onclick="hapus('${m.username}')">Hapus</button>`:''}</div>`).join('')||'Belum ada member';
+function klikLogo(){
+klik++;
+if(klik>=5){showPage("admin");alert("Mode Admin Terbuka!");klik=0;}
+setTimeout(()=>{klik=0},2000);
 }
-async function hapus(u){if(!confirm('Hapus '+u+'?'))return;await fetch('/api/users/'+u,{method:'DELETE'});loadMember();}
-function sos(){if(navigator.geolocation){navigator.geolocation.getCurrentPosition(async pos=>{await fetch('/api/sos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lat:pos.coords.latitude,lng:pos.coords.longitude,user:document.getElementById('nama-user').innerText})});alert('SOS terkirim! Lokasi: '+pos.coords.latitude+','+pos.coords.longitude);},()=>alert('Aktifkan GPS!')); }else alert('GPS tidak didukung');}
-function logout(){localStorage.removeItem('isAdmin');show('hal-login');}
+async function doRegister(){
+let u=document.getElementById("regUser").value, p=document.getElementById("regPass").value, h=document.getElementById("regHP").value, n=document.getElementById("regNIK").value;
+if(!u||!p||!h||!n){document.getElementById("pesanReg").innerText="Isi semua ya!";return;}
+let r=await fetch("/api/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:u,password:p,nohp:h,nik:n})});
+let j=await r.json();
+document.getElementById("pesanReg").innerText=j.msg;
+if(j.ok) alert(j.msg);
+}
+async function doLogin(){
+let u=document.getElementById("loginUser").value, p=document.getElementById("loginPass").value;
+let r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:u,password:p})});
+let j=await r.json();
+if(j.ok){curUser=j.username;curNIK=j.nik;curHP=j.nohp;document.getElementById("namaUser").innerText=j.username;showTab("dash");}
+else document.getElementById("pesanLogin").innerText=j.msg;
+}
+async function doAdmin(){
+if(document.getElementById("adminPass").value!=="admin123"){alert("Password Admin salah!");return;}
+let r=await fetch("/api/users");
+let data=await r.json();
+let html="<table><tr><th>Username</th><th>No HP</th><th>NIK</th><th>Aksi</th></tr>";
+data.forEach(x=>{html+="<tr><td>"+x.username+"</td><td>"+x.nohp+"</td><td>"+x.nik+"</td><td><button class='btn-hapus' onclick=\"hapusMember('"+x.username+"')\">HAPUS</button></td></tr>"});
+html+="</table><p>Total: "+data.length+" member</p>";
+document.getElementById("listUser").innerHTML=html;
+}
+async function hapusMember(u){
+if(!confirm("Hapus member "+u+"?"))return;
+let r=await fetch("/api/users/"+u,{method:"DELETE"});
+let j=await r.json(); alert(j.msg); doAdmin();
+}
+function cekLokasi(){
+if(navigator.geolocation){navigator.geolocation.getCurrentPosition(pos=>{document.getElementById("lokasiTxt").innerText="Lat: "+pos.coords.latitude+", Lon: "+pos.coords.longitude;alert("Lokasi Ketemu!")})}
+}
+async function doSOS(){
+let hp=document.getElementById("hpTujuan").value;
+let hp62=hp; if(hp.charAt(0)==="0") hp62="62"+hp.substring(1);
+document.getElementById("lokasiTxt").innerText="Mengirim SOS...";
+if(navigator.geolocation){
+navigator.geolocation.getCurrentPosition(async pos=>{
+let lat=pos.coords.latitude, lon=pos.coords.longitude;
+await fetch("/api/sos",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:curUser,nik:curNIK,nohp:curHP,lat:lat,lon:lon})});
+let link="https://maps.google.com/?q="+lat+","+lon;
+let pesan="SOS DARURAT - SAFE BUTTON NBP - Nama: "+curUser+" - NIK: "+curNIK+" - No HP: "+curHP+" - Lokasi: "+link;
+document.getElementById("sosLokasiTxt").innerText=lat+", "+lon+" - "+link;
+showPage("sos");
+window.open("https://wa.me/"+hp62+"?text="+encodeURIComponent(pesan),"_blank");
+});
+} else {
+showPage("sos");
+window.open("https://wa.me/"+hp62+"?text="+encodeURIComponent("SOS DARURAT! Nama: "+curUser),"_blank");
+}
+}
+showPage("home");
 </script>
 </body>
 </html>
