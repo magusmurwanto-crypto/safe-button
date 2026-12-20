@@ -58,7 +58,7 @@ th{background:#1b5e20;color:#fff}
 <div class="kotak">
 <div class="logo-wrap">
 <img src="/static/logo.jpg" class="logo-img" alt="Logo NUSABAYA" onclick="klikLogo()">
-<img src="/static/Safe.png" style="width:100%;max-witdh:520px;display:block;margin:4px auto 0 auto">
+<img src="/static/Safe.png" style="width:100%;max-width:320px;display:block;margin:4px auto 0 auto">
 </div>
 <div class="isi">
 <div id="page-home">
@@ -181,10 +181,9 @@ setTimeout(()=>{klik=0},2000);
 }
 async function doRegister(){
 let u=document.getElementById("regUser").value, p=document.getElementById("regPass").value;
-let kode=document.getElementById("regKode").value;
-if(kode==="custom") kode=document.getElementById("regKodeLain").value.trim();
 let hpRaw=document.getElementById("regHP").value.trim();
-let h = hpRaw.startsWith("0") ? kode + hpRaw.substring(1) : kode + hpRaw;
+let h = hpRaw;
+if(!h.startsWith("+")){document.getElementById("pesanReg").innerText="No HP harus pakai kode negara, contoh +62812...";return;}
 let tipe=document.getElementById("regIdType").value;
 let idVal=document.getElementById("regId").value.trim();
 let n = tipe==="nik" ? idVal : "";
