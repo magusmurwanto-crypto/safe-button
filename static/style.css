@@ -9,18 +9,18 @@ body { font-family: Arial, sans-serif; background: white; }
 .isi{width:100%;max-width:480px}
 
 /* TULISAN SAFE BUTTON - PERSIS KAYAK YANG AYAH KIRIM */
-.safe-title{font-family:'fredoka',Arial,sans-serif;font-size:clamp(38px,10vw,52px);font-weight:900;text-align:center;width:100%;line-height:1;margin:4px 0;letter-spacing:0}
-.safe-title span:nth-child(1){color:#e53935}
-.safe-title span:nth-child(2){color:#fb8c00}
-.safe-title span:nth-child(3){color:#fdd835}
-.safe-title span:nth-child(4){color:#43a047}
+.safe-title{font-family:'Algerian',serif;font-size:clamp(28px,8vw,44px);font-weight:400;text-align:center;width:100%;line-height:1.1;margin:4px 0;letter-spacing:0;white-space:nowrap;overflow:visible}
+.safe-title span:nth-child(1){color:#0d2a6b}
+.safe-title span:nth-child(2){color:#d4a017}
+.safe-title span:nth-child(3){color:#c62828}
+.safe-title span:nth-child(4){color:#1b5e20}
 .safe-title span:nth-child(5){color:#fff}
-.safe-title span:nth-child(6){color:#8e24aa}
-.safe-title span:nth-child(7){color:#e53935}
-.safe-title span:nth-child(8){color:#fb8c00}
-.safe-title span:nth-child(9){color:#43a047}
-.safe-title span:nth-child(10){color:#1e88e5}
-.safe-title span:nth-child(11){color:#8e24aa}
+.safe-title span:nth-child(6){color:#0d2a6b}
+.safe-title span:nth-child(7){color:#d4a017}
+.safe-title span:nth-child(8){color:#c62828}
+.safe-title span:nth-child(9){color:#1b5e20}
+.safe-title span:nth-child(10){color:#0d2a6b}
+.safe-title span:nth-child(11){color:#d4a017}
 
 .tab{display:flex;gap:10px;margin:10px 0}
 .tab button{flex:1;padding:12px;border:none;border-radius:10px;font-weight:800;cursor:pointer;font-size:15px}
