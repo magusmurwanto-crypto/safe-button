@@ -58,7 +58,7 @@ th{background:#1b5e20;color:#fff}
 <div class="kotak">
 <div class="logo-wrap">
 <img src="/static/logo.jpg" class="logo-img" alt="Logo NUSABAYA" onclick="klikLogo()">
-<img src="/static/Safe.png style="width:100%;max-witdh:520px;display:block;margin:4px auto 0 auto">
+<img src="/static/Safe.png" style="width:100%;max-witdh:520px;display:block;margin:4px auto 0 auto">
 </div>
 <div class="isi">
 <div id="page-home">
@@ -86,13 +86,15 @@ th{background:#1b5e20;color:#fff}
 </select>
 <label>No HP Kamu</label>
 <div class="hp-row">
-<select id="regKode">
+<select id="regKode" onchange="tampilKodeLain()">
 <option value="+62">+62 ID</option>
 <option value="+65">+65 SG</option>
 <option value="+60">+60 MY</option>
 <option value="+61">+61 AU</option>
 <option value="+1">+1 US</option>
+<option value="custom">🌍 Lainnya / Ketik Kode Sendiri</option>
 </select>
+<input id="regKodeLain" type="text" placeholder="Ketik kode, misal +66" style=display:none">
 <input id="regHP" type="tel" placeholder="8123456789">
 </div>
 <label>NIK / Passport - Pilih dulu!</label>
@@ -152,6 +154,8 @@ if(n==="Singapura") k.value="+65";
 if(n==="Malaysia") k.value="+60";
 if(n==="Australia") k.value="+61";
 if(n==="Amerika") k.value="+1";
+if(n==="Lainnya") k.value="custom";
+tampilKodeLain();  
 }
 function gantiId(){
 let t=document.getElementById("regIdType").value;
@@ -159,6 +163,12 @@ let inp=document.getElementById("regId");
 if(t==="nik"){inp.placeholder="Isi 16 angka NIK";}
 else{inp.placeholder="Isi Passport, Contoh: X1234567";}
 inp.value="";
+}
+function tampilKodeLain(){
+let kode=document.getElementById("regKode").value;
+let lain=document.getElementById("regKodeLain");
+if(kode==="custom"){lain.style.display="block";}
+else{lain.style.display="none";}
 }
 function showPage(p){
 ["home","admin","sos"].forEach(x=>document.getElementById("page-"+x).classList.add("sembunyi"));
