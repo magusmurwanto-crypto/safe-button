@@ -191,6 +191,7 @@ setTimeout(()=>{klik=0},2000);
 async function doRegister(){
 let u=document.getElementById("regUser").value, p=document.getElementById("regPass").value;
 let kode=document.getElementById("regKode").value;
+if(kode==="custom") kode=document.getElementById("regKodeLain").value.trim();
 let hpRaw=document.getElementById("regHP").value.trim();
 let h = hpRaw.startsWith("0") ? kode + hpRaw.substring(1) : kode + hpRaw;
 let tipe=document.getElementById("regIdType").value;
