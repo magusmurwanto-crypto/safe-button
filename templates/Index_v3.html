@@ -38,7 +38,7 @@ th{background:#1b5e20;color:#fff}
 .btn-hapus{background:#d32f2f;color:#fff;border:none;padding:7px 12px;border-radius:8px;font-weight:800;cursor:pointer}
 .sos-ok{background:#e8f5e9;border:3px solid #2e7d32;border-radius:16px;padding:22px;text-align:center;margin-top:10px}
 .sos-ok h2{color:#1b5e20;font-size:24px;margin:0 0 10px}
-.sos-ok p{color:#333;font-size:38px;line-height:1.6;margin:6px 0}
+.sos-ok p{color:#333;font-size:15px;line-height:1.6;margin:6px 0}
 .cek{font-size:48px}
 @media (max-width:600px), (orientation:portrait){
 .kotak{padding:16px}
@@ -123,7 +123,7 @@ Lokasi: <span id="lokasiTxt">Belum dikirim</span><br><br>
 <div id="page-admin" class="sembunyi">
 <h2 style="text-align:center;color:#1565c0">ADMIN</h2>
 <label>Password Admin</label><input id="adminPass" type="password" placeholder="Password Admin">
-<button type="button" class="btn-biru" onclick="doAdmin()">LIHAT DATA MEMBER</button>
+<button type="button" class="btn-biru" onclick="doAdmin()">LOGIN</button>
 <div id="listUser"></div>
 <button type="button" class="btn-kuning" onclick="showPage('home')">KEMBALI KE HOME</button>
 </div>
@@ -200,7 +200,7 @@ async function doLogin(){
 let u=document.getElementById("loginUser").value, p=document.getElementById("loginPass").value;
 let r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:u,password:p})});
 let j=await r.json();
-if(j.ok){curUser=j.username;curNIK=j.nik;curHP=j.nohp;document.getElementById("namaUser").innerText=j.username;showTab("dash");}
+if(j.ok){curUser=j.username;curNIK=j.nik || j.passport || "-";curHP=j.nohp;document.getElementById("namaUser").innerText=j.username;showTab("dash");}
 else document.getElementById("pesanLogin").innerText=j.msg;
 }
 async function doAdmin(){
@@ -229,7 +229,7 @@ navigator.geolocation.getCurrentPosition(async pos=>{
 let lat=pos.coords.latitude, lon=pos.coords.longitude;
 await fetch("/api/sos",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:curUser,nik:curNIK,nohp:curHP,lat:lat,lon:lon})});
 let link="https://maps.google.com/?q="+lat+","+lon;
-let pesan="SOS DARURAT - SAFE BUTTON NBP - Nama: "+curUser+" - NIK: "+curNIK+" - No HP: "+curHP+" - Lokasi: "+link;
+let pesan="SOS DARURAT - SAFE BUTTON NBP - Nama: "+curUser+" - NIK / Passport: "+curNIK+" - No HP: "+curHP+" - Lokasi: "+link;
 document.getElementById("sosLokasiTxt").innerText=lat+", "+lon+" - "+link;
 showPage("sos");
 window.open("https://wa.me/"+hp62+"?text="+encodeURIComponent(pesan),"_blank");
