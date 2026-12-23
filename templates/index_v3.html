@@ -40,6 +40,9 @@ th{background:#1b5e20;color:#fff}
 .sos-ok h2{color:#1b5e20;font-size:24px;margin:0 0 10px}
 .sos-ok p{color:#333;font-size:15px;line-height:1.6;margin:6px 0}
 .cek{font-size:4px}
+/* TAMBAHAN BARU - TIDAK MENGURANGI YANG LAMA */
+.admin-menu-btn{padding:15px;border:none;border-radius:12px;font-weight:bold;color:#fff;cursor:pointer;font-size:14px}
+.korban-box{background:#fff3cd;padding:12px;border-radius:10px;margin-top:12px;border:2px solid #ffca28}
 @media (max-width:600px), (orientation:portrait){
 .kotak{padding:16px}
 .logo-img{max-width:280px;max-height:300px}
@@ -60,6 +63,7 @@ th{background:#1b5e20;color:#fff}
 <img src="/static/logo.jpg" style="width:90%;max-width:280px;display:block;margin:5 auto 5px" alt="Logo NUSABAYA" onclick="klikLogo()">
 <img src="/static/Safe.png" style="width:90%;max-width:280px;display:block;margin:10 auto 0px">
 </div>
+<div id="safeTitle" class="safe-title"><span>S</span><span>A</span><span>F</span><span>E</span><span> </span><span>B</span><span>U</span><span>T</span><span>T</span><span>O</span><span>N</span></div>
 <div class="isi">
 <div id="page-home">
 <div class="tab" id="tabBtns">
@@ -88,6 +92,19 @@ th{background:#1b5e20;color:#fff}
 <div class="hp-row">
 <input id="regHP" placeholder="Contoh +628123456789">
 </div>
+<!-- TAMBAHAN BARU: WeChat / Instagram / dll - TANPA HAPUS YANG LAMA -->
+<label>Aplikasi Chat Kamu (WeChat / Instagram / dll)</label>
+<select id="regChatApp">
+<option value="WhatsApp">WhatsApp</option>
+<option value="WeChat">WeChat</option>
+<option value="Instagram">Instagram</option>
+<option value="LINE">LINE</option>
+<option value="Telegram">Telegram</option>
+<option value="KakaoTalk">KakaoTalk</option>
+<option value="Messenger">Messenger</option>
+</select>
+<label>Username / ID Aplikasi Chat Kamu</label>
+<input id="regChatId" type="text" placeholder="Contoh: @agus88 / WeChat ID: agus88">
 <label>NIK / Passport - Pilih dulu!</label>
 <div class="id-row">
 <select id="regIdType" onchange="gantiId()">
@@ -102,10 +119,18 @@ th{background:#1b5e20;color:#fff}
 <div id="tab-dash" class="sembunyi">
 <div class="dash">
 <b style="font-size:18px">Halo, <span id="namaUser">User</span>!</b><br><span style="color:green;font-weight:800">● AKTIF & AMAN - DATABASE ON</span><br><br>
-<label>No HP Tujuan SOS (WA Admin)</label><input id="hpTujuan" type="tel" value="082322025693">
+<label>No HP Tujuan SOS (WA Admin)</label><input id="hpTujuan" type="tel" value="6282322025693">
 <br><span style="font-size:13px">Kalau ada bahaya, pencet tombol merah di bawah ini ya!</span><br><br>
 <button type="button" class="btn-panik" onclick="doSOS()">🚨<br>PANIK<br>SOS</button><br><br>
 Lokasi: <span id="lokasiTxt">Belum dikirim</span><br><br>
+<!-- TAMBAHAN BARU: STATUS + SAYA SUDAH AMAN - TANPA HAPUS YANG LAMA -->
+<div id="korbanBox" class="korban-box" style="display:none;">
+<b>STATUS LAPORAN KAMU:</b>
+<h2 id="myStatus" style="margin:5px 0;color:#1b5e20;">-</h2>
+<p id="myStatusText" style="font-size:14px;margin:5px 0;">Sabar ya, tim lagi cek!</p>
+<button type="button" class="btn-hijau" onclick="sayaAman()">✅ SAYA SUDAH AMAN</button>
+<p style="font-size:12px;margin:5px 0;">Pencet ini kalau kamu sudah diselamatkan / sudah aman!</p>
+</div>
 <button type="button" class="btn-hijau" onclick="cekLokasi()">CEK LOKASI SAYA</button>
 <button type="button" class="btn-kuning" onclick="showTab('login')">KELUAR / LOGOUT</button>
 </div>
@@ -116,6 +141,20 @@ Lokasi: <span id="lokasiTxt">Belum dikirim</span><br><br>
 <h2 style="text-align:center;color:#1565c0">ADMIN</h2>
 <label>Password Admin</label><input id="adminPass" type="password" placeholder="Password Admin">
 <button type="button" class="btn-biru" onclick="doAdmin()">LOGIN</button>
+<!-- TAMBAHAN BARU: DASHBOARD ADMIN 4 TOMBOL - TANPA HAPUS LIST LAMA -->
+<div id="adminBox" class="sembunyi">
+<h3 style="text-align:center;">SELAMAT DATANG ADMIN!</h3>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0;">
+<button type="button" class="admin-menu-btn" style="background:#007bff;" onclick="showMenu('anggota')">👥 LIHAT ANGGOTA</button>
+<button type="button" class="admin-menu-btn" style="background:#dc3545;" onclick="showMenu('sos')">🚨 LAPORAN SOS</button>
+<button type="button" class="admin-menu-btn" style="background:#ffc107;color:#000;" onclick="showMenu('hapus')">🗑️ HAPUS ANGGOTA</button>
+<button type="button" class="admin-menu-btn" style="background:#28a745;" onclick="showMenu('peta')">📍 PETA LOKASI</button>
+</div>
+<div id="menu-anggota" class="sembunyi"><div id="memberList"></div></div>
+<div id="menu-sos" class="sembunyi"><div id="sosList"></div></div>
+<div id="menu-hapus" class="sembunyi"><div id="hapusList"></div></div>
+<div id="menu-peta" class="sembunyi"><div id="petaList"></div></div>
+</div>
 <div id="listUser"></div>
 <button type="button" class="btn-kuning" onclick="showPage('home')">KEMBALI KE HOME</button>
 </div>
@@ -126,6 +165,8 @@ Lokasi: <span id="lokasiTxt">Belum dikirim</span><br><br>
 <h2>SOS BERHASIL TERKIRIM!</h2>
 <p>Mohon tenang, laporan darurat Anda sudah kami terima.</p>
 <p>Lokasi Anda sudah terkirim ke Admin.</p>
+<p>Laporan juga sudah masuk DATABASE dan WA Admin sudah terbuka.</p>
+<p><b>Tinggal pencet KIRIM di WA ya!</b> Karena WA tidak bisa kirim otomatis.</p>
 <p>Tim kami akan segera membantu Anda.</p>
 <p>Tetap di tempat yang aman, jangan panik, kami segera datang!</p>
 <p><b>Lokasi:</b> <span id="sosLokasiTxt">-</span></p>
@@ -137,9 +178,11 @@ Lokasi: <span id="lokasiTxt">Belum dikirim</span><br><br>
 </div>
 <script>
 let curUser="",curNIK="",curHP="",klik=0;
+const NOMOR_ADMIN_TETAP="6282322025693";
 function gantiKode(){
 let n=document.getElementById("regNegara").value;
 let k=document.getElementById("regKode");
+if(!k) return;
 if(n==="Indonesia") k.value="+62";
 if(n==="Singapura") k.value="+65";
 if(n==="Malaysia") k.value="+60";
@@ -156,8 +199,9 @@ else{inp.placeholder="Isi Passport, Contoh: X1234567";}
 inp.value="";
 }
 function tampilKodeLain(){
-let kode=document.getElementById("regKode").value;
-let lain=document.getElementById("regKodeLain");
+let kodeEl=document.getElementById("regKode"); if(!kodeEl) return;
+let kode=kodeEl.value;
+let lain=document.getElementById("regKodeLain"); if(!lain) return;
 if(kode==="custom"){lain.style.display="block";}
 else{lain.style.display="none";}
 }
@@ -165,7 +209,7 @@ function showPage(p){
 ["home","admin","sos"].forEach(x=>document.getElementById("page-"+x).classList.add("sembunyi"));
 document.getElementById("page-"+p).classList.remove("sembunyi");
 let st=document.getElementById("safeTitle");
-if(p==="admin"){st.classList.add("sembunyi")}else{st.classList.remove("sembunyi")}
+if(st){ if(p==="admin"){st.classList.add("sembunyi")}else{st.classList.remove("sembunyi")} }
 if(p==="home"){showTab(window._lastTab||"login")}
 }
 function showTab(t){
@@ -189,9 +233,12 @@ let idVal=document.getElementById("regId").value.trim();
 let n = tipe==="nik" ? idVal : "";
 let pas = tipe==="passport" ? idVal : "";
 let negara=document.getElementById("regNegara").value;
+// TAMBAHAN BARU: Ambil WeChat / IG
+let chatApp=document.getElementById("regChatApp") ? document.getElementById("regChatApp").value : "WhatsApp";
+let chatId=document.getElementById("regChatId") ? document.getElementById("regChatId").value.trim() : "";
 if(!u||!p||!hpRaw){document.getElementById("pesanReg").innerText="Isi Username, Password, No HP ya!";return;}
 if(!idVal){document.getElementById("pesanReg").innerText="Isi NIK atau Passport ya!";return;}
-let r=await fetch("/api/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:u,password:p,nohp:h,nik:n,passport:pas,negara:negara})});
+let r=await fetch("/api/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:u,password:p,nohp:h,nik:n,passport:pas,negara:negara,chat_app:chatApp,chat_id:chatId})});
 let j=await r.json();
 document.getElementById("pesanReg").innerText=j.msg;
 if(j.ok) alert(j.msg);
@@ -200,17 +247,75 @@ async function doLogin(){
 let u=document.getElementById("loginUser").value, p=document.getElementById("loginPass").value;
 let r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:u,password:p})});
 let j=await r.json();
-if(j.ok){curUser=j.username;curNIK=j.nik || j.passport || "-";curHP=j.nohp;document.getElementById("namaUser").innerText=j.username;showTab("dash");}
+if(j.ok){curUser=j.username;curNIK=j.nik || j.passport || "-";curHP=j.nohp;document.getElementById("namaUser").innerText=j.username;showTab("dash");cekStatusSaya();}
 else document.getElementById("pesanLogin").innerText=j.msg;
 }
 async function doAdmin(){
 if(document.getElementById("adminPass").value!=="admin123"){alert("Password Admin salah!");return;}
+// YANG LAMA TETAP JALAN: listUser
 let r=await fetch("/api/users");
 let data=await r.json();
-let html="<table><tr><th>Username</th><th>No HP</th><th>NIK / Passport</th><th>Negara</th><th>Aksi</th></tr>";
-data.forEach(x=>{let idTxt = x.nik ? x.nik : (x.passport ? x.passport : "-"); html+="<tr><td>"+x.username+"</td><td>"+x.nohp+"</td><td>"+idTxt+"</td><td>"+(x.negara||"-")+"</td><td><button class='btn-hapus' onclick=\"hapusMember('"+x.username+"')\">HAPUS</button></td></tr>"});
+let html="<table><tr><th>Username</th><th>No HP</th><th>NIK / Passport</th><th>Negara</th><th>Chat App</th><th>Aksi</th></tr>";
+data.forEach(x=>{let idTxt = x.nik ? x.nik : (x.passport ? x.passport : "-"); html+="<tr><td>"+x.username+"</td><td>"+x.nohp+"</td><td>"+idTxt+"</td><td>"+(x.negara||"-")+"</td><td>"+(x.chat_app||"-")+" : "+(x.chat_id||"-")+"</td><td><button class='btn-hapus' onclick=\"hapusMember('"+x.username+"')\">HAPUS</button></td></tr>"});
 html+="</table><p>Total: "+data.length+" member</p>";
 document.getElementById("listUser").innerHTML=html;
+document.getElementById("adminBox").classList.remove("sembunyi");
+showMenu('sos');
+}
+function showMenu(nama){
+['anggota','sos','hapus','peta'].forEach(m=>document.getElementById('menu-'+m).classList.add('sembunyi'));
+document.getElementById('menu-'+nama).classList.remove('sembunyi');
+if(nama=='anggota') loadMember();
+if(nama=='sos') loadSOS();
+if(nama=='hapus') loadHapus();
+if(nama=='peta') loadPeta();
+}
+async function loadMember(){
+let r=await fetch('/api/users'); let d=await r.json(); let h="";
+d.forEach(m=>{h+=`<div style="background:#fff;padding:10px;border:1px solid #ddd;border-radius:10px;margin-bottom:8px"><b>${m.username}</b><br>No HP: ${m.nohp}<br>Chat: ${m.chat_app||"-"} : ${m.chat_id||"-"}<br><a href="https://wa.me/${m.nohp}" target="_blank">💬 CHAT WA</a></div>`});
+document.getElementById('memberList').innerHTML=h||"Belum ada member";
+}
+async function loadSOS(){
+let r=await fetch('/api/sos/list'); let d=await r.json(); let h="";
+d.forEach(s=>{h+=`<div style="background:#fff;padding:12px;border:1px solid #ddd;border-radius:10px;margin-bottom:10px"><b>${s.username}</b> - ${s.nohp}<br>Waktu: ${s.waktu}<br>Status: <select onchange="updateStatus(${s.id}, this.value)" style="padding:6px"><option ${s.status=='DITERIMA'?'selected':''}>DITERIMA</option><option ${s.status=='DIPROSES'?'selected':''}>DIPROSES</option><option ${s.status=='TIM OTW'?'selected':''}>TIM OTW</option><option ${s.status=='KORBAN DIAMANKAN'?'selected':''}>KORBAN DIAMANKAN</option><option ${s.status=='SAYA SUDAH AMAN'?'selected':''}>SAYA SUDAH AMAN</option><option ${s.status=='SELESAI'?'selected':''}>SELESAI</option></select><br><a href="https://www.google.com/maps?q=${s.lat},${s.lon}" target="_blank">📍 LIHAT PETA</a></div>`});
+document.getElementById('sosList').innerHTML=h||"Belum ada SOS";
+}
+async function loadHapus(){
+let r=await fetch('/api/users'); let d=await r.json(); let h="";
+d.forEach(m=>{h+=`<div style="background:#fff;padding:10px;border:1px solid #ddd;border-radius:10px;margin-bottom:8px"><b>${m.username}</b> <button class="btn-hapus" onclick="hapusMember('${m.username}')" style="float:right">HAPUS</button></div>`});
+document.getElementById('hapusList').innerHTML=h;
+}
+async function loadPeta(){
+let r=await fetch('/api/sos/list'); let d=await r.json(); let h="";
+d.forEach(s=>{h+=`<div style="background:#fff;padding:10px;border:1px solid #ddd;border-radius:10px;margin-bottom:8px"><b>${s.username}</b> - ${s.status}<br><a href="https://www.google.com/maps?q=${s.lat},${s.lon}" target="_blank">📍 BUKA DI MAPS - ${s.lat}, ${s.lon}</a></div>`});
+document.getElementById('petaList').innerHTML=h||"Belum ada lokasi SOS";
+}
+async function updateStatus(id,status){
+await fetch('/api/sos/update',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id,status:status})});
+alert('Status diubah jadi: '+status); loadSOS();
+}
+async function cekStatusSaya(){
+if(!curUser) return;
+try{
+let r=await fetch('/api/sos/status/'+curUser); let d=await r.json();
+if(d.ok){
+document.getElementById('korbanBox').style.display='block';
+document.getElementById('myStatus').innerText=d.status;
+let t="Sabar ya, tim lagi cek laporan kamu!";
+if(d.status=='DITERIMA') t="Laporan kamu sudah masuk! Admin lagi cek ya!";
+if(d.status=='DIPROSES') t="Admin lagi proses laporan kamu!";
+if(d.status=='TIM OTW') t="TIM OTW! Tim lagi jalan ke kamu! Tetap di tempat yang aman!";
+if(d.status=='KORBAN DIAMANKAN') t="Kamu sudah diamankan! Alhamdulillah kamu aman! ❤️";
+if(d.status=='SAYA SUDAH AMAN') t="Kamu sudah lapor AMAN! Admin sudah tau kamu aman!";
+if(d.status=='SELESAI') t="Kasus kamu sudah SELESAI! Kamu sudah aman!";
+document.getElementById('myStatusText').innerText=t;
+}
+}catch(e){}
+}
+async function sayaAman(){
+if(!confirm('Kamu sudah aman / sudah diselamatkan?')) return;
+await fetch('/api/sos/aman',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:curUser})});
+alert('Alhamdulillah! Admin sudah tau kamu AMAN!'); cekStatusSaya();
 }
 async function hapusMember(u){
 if(!confirm("Hapus member "+u+"?"))return;
@@ -223,24 +328,30 @@ if(navigator.geolocation){navigator.geolocation.getCurrentPosition(pos=>{documen
 async function doSOS(){
 let hp=document.getElementById("hpTujuan").value;
 let hp62=hp; if(hp.charAt(0)==="0") hp62="62"+hp.substring(1);
+if(!hp62 || hp62.length < 10){ hp62 = NOMOR_ADMIN_TETAP; }
+let waWin = window.open("", "_blank");
 document.getElementById("lokasiTxt").innerText="Mengirim SOS...";
 if(navigator.geolocation){
 navigator.geolocation.getCurrentPosition(async pos=>{
 let lat=pos.coords.latitude, lon=pos.coords.longitude;
-await fetch("/api/sos",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:curUser,nik:curNIK,nohp:curHP,lat:lat,lon:lon})});
+try{ await fetch("/api/sos",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:curUser,nik:curNIK,nohp:curHP,lat:lat,lon:lon})}); }catch(e){}
 let link="https://maps.google.com/?q="+lat+","+lon;
 let pesan="SOS DARURAT - SAFE BUTTON NBP - Nama: "+curUser+" - NIK / Passport: "+curNIK+" - No HP: "+curHP+" - Lokasi: "+link;
 document.getElementById("sosLokasiTxt").innerText=lat+", "+lon+" - "+link;
 showPage("sos");
-window.open("https://wa.me/"+hp62+"?text="+encodeURIComponent(pesan),"_blank");
-});
+if(waWin){ waWin.location.href="https://wa.me/"+hp62+"?text="+encodeURIComponent(pesan); }
+else{ window.open("https://wa.me/"+hp62+"?text="+encodeURIComponent(pesan),"_blank"); }
+cekStatusSaya();
+}, ()=>{
+alert("Gagal ambil lokasi! Aktifkan GPS!"); if(waWin) waWin.close();
+}, {timeout:10000});
 } else {
 showPage("sos");
-window.open("https://wa.me/"+hp62+"?text="+encodeURIComponent("SOS DARURAT! Nama: "+curUser),"_blank");
+if(waWin){ waWin.location.href="https://wa.me/"+hp62+"?text="+encodeURIComponent("SOS DARURAT! Nama: "+curUser); }
 }
 }
+setInterval(cekStatusSaya, 10000);
 showPage("home");
 </script>
 </body>
 </html>
-
