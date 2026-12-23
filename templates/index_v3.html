@@ -119,7 +119,7 @@ th{background:#1b5e20;color:#fff}
 <div id="tab-dash" class="sembunyi">
 <div class="dash">
 <b style="font-size:18px">Halo, <span id="namaUser">User</span>!</b><br><span style="color:green;font-weight:800">● AKTIF & AMAN - DATABASE ON</span><br><br>
-<label>No HP Tujuan SOS (WA Admin)</label><input id="hpTujuan" type="tel" value="6282322025693">
+<input id="hpTujuan" type="hidden" value="6282322025693">
 <br><span style="font-size:13px">Kalau ada bahaya, pencet tombol merah di bawah ini ya!</span><br><br>
 <button type="button" class="btn-panik" onclick="doSOS()">🚨<br>SOS</button><br><br>
 Lokasi: <span id="lokasiTxt">Belum dikirim</span><br><br>
@@ -329,7 +329,7 @@ async function doSOS(){
 let hp=document.getElementById("hpTujuan").value;
 let hp62=hp; if(hp.charAt(0)==="0") hp62="62"+hp.substring(1);
 if(!hp62 || hp62.length < 10){ hp62 = NOMOR_ADMIN_TETAP; }
-let waWin = window.open("", "_blank");
+
 document.getElementById("lokasiTxt").innerText="Mengirim SOS...";
 if(navigator.geolocation){
 navigator.geolocation.getCurrentPosition(async pos=>{
@@ -339,9 +339,8 @@ let link="https://maps.google.com/?q="+lat+","+lon;
 let pesan="SOS DARURAT - SAFE BUTTON NBP - Nama: "+curUser+" - NIK / Passport: "+curNIK+" - No HP: "+curHP+" - Lokasi: "+link;
 document.getElementById("sosLokasiTxt").innerText=lat+", "+lon+" - "+link;
 showPage("sos");
-if(waWin){ waWin.location.href="https://wa.me/"+hp62+"?text="+encodeURIComponent(pesan); }
-else{ window.open("https://wa.me/"+hp62+"?text="+encodeURIComponent(pesan),"_blank"); }
-cekStatusSaya();
+window.open("https://wa.me/"+hp62+"?text="+encodeURIComponent(pesan),"blank");
+  cekStatusSaya();
 }, ()=>{
 alert("Gagal ambil lokasi! Aktifkan GPS!"); if(waWin) waWin.close();
 }, {timeout:10000});
