@@ -71,8 +71,8 @@ input::placeholder{color:#64748b}
 <button class="btn-blue" onclick="toggleMusic()" id="musicBtn">🔊 Musik: ON</button>
 <button class="btn-red" onclick="quitGame()">🏳️ MENYERAH</button>
 <div id="helpBox" class="helpBox" style="display:none">
-<div style="font-size:13px;color:#d8b4fe">💡 BANTUAN 50:50 - Hilangkan 2 Jawaban Salah!</div>
-<button class="btn-help" id="helpBtn" onclick="useFiftyFifty()">💡 PAKAI BANTUAN - HILANGKAN 2 JAWABAN SALAH!</button>
+<div style="font-size:13px;color:#d8b4fe">💡 BANTUAN 50:50 - Hilangkan 3 Jawaban Salah!</div>
+<button class="btn-help" id="helpBtn" onclick="useFiftyFifty()">💡 PAKAI BANTUAN - HILANGKAN 3 JAWABAN SALAH!</button>
 <div id="helpLeft" style="font-size:12px;color:#d8b4fe"></div>
 </div>
 <div id="q"></div>
@@ -516,11 +516,11 @@ function updateHelpBox(){
   if(used || fiftyUsedThisQ){
     btn.disabled=true;
     btn.innerText="💡 BANTUAN UDAH DIPAKAI DI LEVEL INI!";
-    left.innerText = `Sisa: SUSAH ${helpHardUsed?'0/1 - HABIS':'1/1'}, SUSAH BANGET ${helpVHardUsed?'0/1 - HABIS':'1/1'}`;
+    left.innerText = `Sisa: SUSAH ${helpHardUsed?'0/1 - HABIS':'3/1'}, SUSAH BANGET ${helpVHardUsed?'0/1 - HABIS':'1/1'}`;
   } else {
     btn.disabled=false;
     btn.innerText = isHard ? "💡 PAKAI BANTUAN SUSAH - HILANGKAN 2 JAWABAN SALAH!" : "💡 PAKAI BANTUAN SUSAH BANGET - HILANGKAN 2 JAWABAN SALAH!";
-    left.innerText = `Sisa: SUSAH ${helpHardUsed?'0/1 - HABIS':'1/1'}, SUSAH BANGET ${helpVHardUsed?'0/1 - HABIS':'1/1'}`;
+    left.innerText = `Sisa: SUSAH ${helpHardUsed?'0/1 - HABIS':'3/1'}, SUSAH BANGET ${helpVHardUsed?'0/1 - HABIS':'1/1'}`;
   }
 }
 function useFiftyFifty(){
@@ -542,7 +542,7 @@ function useFiftyFifty(){
     let el=document.getElementById('opt'+i);
     if(el){ el.classList.add('hiddenOpt'); el.disabled=true; }
   });
-  document.getElementById('help').innerText='💡 2 JAWABAN SALAH UDAH DIHILANGKAN! Tinggal 2 pilihan!';
+  document.getElementById('help').innerText='💡 3 JAWABAN SALAH UDAH DIHILANGKAN! Tinggal 1 pilihan!';
   updateHelpBox();
 }
 function startGame(){
