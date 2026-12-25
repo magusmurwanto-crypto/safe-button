@@ -1,1 +1,87 @@
-
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>PIANO TILES NUSABAYA</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#020617;color:#fff;text-align:center;overflow:hidden}
+h1{color:#ffd700;font-size:22px;margin:8px}
+#score{font-size:28px;font-weight:bold;color:#22ff88}
+#best{font-size:13px;color:#94a3b8}
+#game{position:relative;width:100%;max-width:420px;height:70vh;margin:8px auto;background:#fff;border:4px solid #ffd700;border-radius:16px;overflow:hidden;touch-action:none}
+.col{position:absolute;top:0;width:25%;height:100%;border-right:1px solid #ddd}
+.tile{position:absolute;width:25%;height:25%;background:#111;border-radius:8px;border:2px solid #fff;cursor:pointer}
+.tile:active{background:#9333ea}
+#startBox{position:absolute;inset:0;background:rgba(2,6,23,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;padding:20px}
+button{padding:15px 30px;border:none;border-radius:12px;background:#ffd700;color:#000;font-size:18px;font-weight:bold;cursor:pointer;margin:8px}
+input{padding:13px;border-radius:10px;border:2px solid #ffd700;background:#020617;color:#fff;font-size:17px;text-align:center;width:90%}
+</style>
+</head>
+<body>
+<h1>🎹 PIANO TILES 🎹</h1>
+<div id="score">Skor: 0</div>
+<div id="best">Terbaik: 0</div>
+<div id="game">
+<div id="startBox">
+<h2 id="title">Siap Main?</h2>
+<p id="desc">Pencet kotak HITAM nya aja!<br>Jangan pencet putih, jangan sampai lewat!</p>
+<input id="nama" placeholder="Tulis Nama Kamu..." maxlength="15">
+<button onclick="mulai()">▶️ MULAI MAIN</button>
+</div>
+</div>
+<p style="font-size:12px;color:#94a3b8">NUSABAYA • Makin lama makin cepet!</p>
+<script>
+let game=document.getElementById('game'),score=0,best=+localStorage.getItem('piano_best')||0,playing=false,speed=3,tiles=[],spawnTimer,moveTimer,noteIdx=0,audioCtx=null;
+let notes=[261.6,293.7,329.6,349.2,392,440,493.9,523.3,587.3,659.3,698.5,784,880,987.8,1046.5];
+document.getElementById('best').innerText='Terbaik: '+best;
+for(let i=0;i<4;i++){let c=document.createElement('div');c.className='col';c.style.left=(i*25)+'%';c.onclick=()=>{if(playing)gameOver('Pencet putih!')};game.appendChild(c)}
+function bunyi(){
+  if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  let o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type='triangle';o.frequency.value=notes[noteIdx%notes.length];noteIdx++;
+  g.gain.setValueAtTime(.25,audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.6);
+  o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.65);
+}
+function buatTile(){
+  let col=Math.floor(Math.random()*4);
+  let t=document.createElement('div');t.className='tile';
+  t.style.left=(col*25)+'%';t.style.top='-25%';
+  t.onpointerdown=function(e){e.stopPropagation();if(!playing)return;score++;document.getElementById('score').innerText='Skor: '+score;bunyi();t.remove();tiles=tiles.filter(x=>x!==t);if(score%10===0)speed+=0.7};
+  game.appendChild(t);tiles.push(t);
+}
+function mulai(){
+  let nama=document.getElementById('nama').value.trim();
+  if(!nama){alert('Isi nama dulu ya!');return}
+  tiles.forEach(t=>t.remove());tiles=[];score=0;speed=3;noteIdx=0;playing=true;
+  document.getElementById('score').innerText='Skor: 0';
+  document.getElementById('startBox').style.display='none';
+  buatTile();
+  clearInterval(spawnTimer);clearInterval(moveTimer);
+  spawnTimer=setInterval(()=>{if(playing)buatTile()},650);
+  moveTimer=setInterval(()=>{
+    if(!playing)return;
+    let h=game.clientHeight;
+    for(let t of [...tiles]){
+      let top=t.offsetTop+speed;
+      t.style.top=top+'px';
+      if(top>h){gameOver('Kotak hitam lewat!');break}
+    }
+    if(score>20){clearInterval(spawnTimer);spawnTimer=setInterval(()=>{if(playing)buatTile()},500)}
+  },16);
+}
+function gameOver(alasan){
+  if(!playing)return;playing=false;
+  clearInterval(spawnTimer);clearInterval(moveTimer);
+  if(score>best){best=score;localStorage.setItem('piano_best',best)}
+  document.getElementById('best').innerText='Terbaik: '+best;
+  document.getElementById('title').innerText='😭 GAME OVER!';
+  document.getElementById('desc').innerHTML=alasan+'<br><br>Skor Kamu: <b style="color:#22ff88;font-size:24px">'+score+'</b><br>Terbaik: '+best;
+  document.getElementById('startBox').style.display='flex';
+}
+</script>
+</body>
+</html>
