@@ -504,48 +504,42 @@ function sfxHelp(){
   ensureAudio();
   tone(880,0.15,'sine',0.2,0); tone(1100,0.2,'sine',0.2,0.15); tone(1320,0.25,'sine',0.2,0.3);
 }
+function sisaBantuan(){
+  if(idx>=5 && idx<10) return helpMedLeft;
+  if(idx>=10 && idx<15) return helpHardLeft;
+  if(idx>=15) return helpVHardLeft;
+  return 0;
+}
 function updateHelpBox(){
   let box=document.getElementById('helpBox');
   let btn=document.getElementById('helpBtn');
   let left=document.getElementById('helpLeft');
-  if(idx<10){ box.style.display='none'; return; }
+  if(idx<5){ box.style.display='none'; return; }
   box.style.display='block';
-  let isHard = idx>=10 && idx<15;
-  let isVHard = idx>=15;
-  let used = isHard ? helpHardUsed : helpVHardUsed;
-  if(used || fiftyUsedThisQ){
-    btn.disabled=true;
-    btn.innerText="💡 BANTUAN UDAH DIPAKAI DI LEVEL INI!";
-    left.innerText = `Sisa: SUSAH ${helpHardUsed?'0/1 - HABIS':'3/1'}, SUSAH BANGET ${helpVHardUsed?'0/1 - HABIS':'1/1'}`;
-  } else {
-    btn.disabled=false;
-    btn.innerText = isHard ? "💡 PAKAI BANTUAN SUSAH - HILANGKAN 2 JAWABAN SALAH!" : "💡 PAKAI BANTUAN SUSAH BANGET - HILANGKAN 2 JAWABAN SALAH!";
-    left.innerText = `Sisa: SUSAH ${helpHardUsed?'0/1 - HABIS':'3/1'}, SUSAH BANGET ${helpVHardUsed?'0/1 - HABIS':'1/1'}`;
-  }
+  let sisa=sisaBantuan();
+  let total=helpMedLeft+helpHardLeft+helpVHardLeft;
+  btn.disabled=(sisa<=0 || fiftyUsedThisQ);
+  btn.innerText=fiftyUsedThisQ?"💡 BANTUAN UDAH DIPAKAI DI SOAL INI!":sisa<=0?"💡 BANTUAN DI LEVEL INI HABIS!":"💡 PAKAI BANTUAN 50:50 - SISA "+sisa+"x DI LEVEL INI";
+  left.innerText=`AGAK SUSAH ${helpMedLeft}/2 • SUSAH ${helpHardLeft}/3 • SUSAH BANGET ${helpVHardLeft}/3 • Total ${total}/8`;
 }
 function useFiftyFifty(){
-  if(locked || fiftyUsedThisQ) return;
-  let isHard = idx>=10 && idx<15;
-  let isVHard = idx>=15;
-  if(isHard && helpHardUsed) return;
-  if(isVHard && helpVHardUsed) return;
-  if(idx<10) return;
-  if(isHard) helpHardUsed=true;
-  if(isVHard) helpVHardUsed=true;
+  if(locked || fiftyUsedThisQ || idx<5 || sisaBantuan()<=0) return;
+  if(idx>=5 && idx<10) helpMedLeft--;
+  if(idx>=10 && idx<15) helpHardLeft--;
+  if(idx>=15) helpVHardLeft--;
   fiftyUsedThisQ=true;
   sfxHelp();
   let correct=questions[idx].c;
   let wrongIdx=[0,1,2,3].filter(i=>i!==correct);
   shuffle(wrongIdx);
-  let toHide=wrongIdx.slice(0,2);
-  toHide.forEach(i=>{
+  wrongIdx.slice(0,2).forEach(i=>{
     let el=document.getElementById('opt'+i);
     if(el){ el.classList.add('hiddenOpt'); el.disabled=true; }
   });
-  document.getElementById('help').innerText='💡 3 JAWABAN SALAH UDAH DIHILANGKAN! Tinggal 1 pilihan!';
+  document.getElementById('help').innerText='💡 2 JAWABAN SALAH DIHILANGKAN! Tinggal 2 pilihan!';
   updateHelpBox();
 }
-function startGame(){
+  function startGame(){
   let v=document.getElementById('usernameInput').value.trim();
   if(!v){ document.getElementById('userWarn').innerText="⚠️ Isi nama kamu dulu ya!"; document.getElementById('usernameInput').focus(); return; }
   playerName=v;
