@@ -3,109 +3,129 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>PIANO TILES NUSABAYA</title>
+<title>DASH NUSABAYA</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#020617;color:#fff;text-align:center;overflow:hidden}
-h1{color:#ffd700;font-size:22px;margin:8px}
-#score{font-size:28px;font-weight:bold;color:#22ff88}
-#best{font-size:13px;color:#94a3b8}
-#laguNow{color:#ffd700;font-weight:bold;font-size:14px}
-#game{position:relative;width:100%;max-width:420px;height:66vh;margin:8px auto;background:#fff;border:4px solid #ffd700;border-radius:16px;overflow:hidden;touch-action:none}
-.col{position:absolute;top:0;width:25%;height:100%;border-right:1px solid #ddd;color:#bbb;font-weight:bold;padding-top:8px}
-.tile{position:absolute;width:25%;height:25%;background:#111;border-radius:8px;border:2px solid #fff;cursor:pointer;z-index:2}
-#startBox{position:absolute;inset:0;background:rgba(2,6,23,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;padding:15px;overflow-y:auto}
-button{padding:14px 28px;border:none;border-radius:12px;background:#ffd700;color:#000;font-size:18px;font-weight:bold;cursor:pointer;margin:8px}
-.laguBtn{padding:10px 12px;font-size:13px;background:#1e293b;color:#fff;border:2px solid #475569;margin:4px}
-.laguBtn.aktif{background:#ffd700;color:#000;border-color:#ffd700}
-input{padding:12px;border-radius:10px;border:2px solid #ffd700;background:#020617;color:#fff;font-size:17px;text-align:center;width:90%}
-.keys{display:flex;max-width:420px;margin:0 auto}
-.keys div{flex:1;color:#ffd700;font-weight:bold}
+body{margin:0;background:#2a0033;color:#fff;text-align:center;overflow:hidden}
+h1{color:#ff00cc;margin:6px;font-size:22px;text-shadow:0 0 12px #ff00cc}
+#info{font-weight:bold;color:#ffd700}
+canvas{display:block;margin:6px auto;background:#e600b8;border:4px solid #fff;border-radius:14px;width:96vw;max-width:800px;height:58vh;touch-action:none}
+button{padding:11px 16px;border:none;border-radius:10px;background:#1e293b;color:#fff;font-weight:bold;margin:4px;border:2px solid #475569;cursor:pointer}
+button.aktif{background:#ffd700;color:#000;border-color:#ffd700}
+#mulai{background:#22ff88;color:#000;font-size:18px;padding:14px 30px}
 </style>
 </head>
 <body>
-<h1>🎹 PIANO TILES 🎹</h1>
-<div id="score">Skor: 0</div>
-<div id="best">Terbaik: 0</div>
-<div id="laguNow">🎵 Wali - Yank</div>
-<div id="game">
-<div id="startBox">
-<h2 id="title">Pilih Lagu Dulu 🎵</h2>
-<div id="daftarLagu"></div>
-<p id="desc" style="font-size:13px">Pencet kotak HITAM nya!<br>Laptop pakai D F J K, HP sentuh aja</p>
-<input id="nama" placeholder="Tulis Nama Kamu..." maxlength="15">
-<button onclick="mulai()">▶️ MULAI MAIN</button>
+<h1>💥 DASH NUSABAYA 💥</h1>
+<div id="info">ATTEMPT 1 • Skor: 0</div>
+<canvas id="c" width="800" height="450"></canvas>
+<div>
+<button class="char" onclick="pilih('bulat',this)">🔵 Bulat</button>
+<button class="char aktif" onclick="pilih('orang',this)">🧍 Orang</button>
+<button class="char" onclick="pilih('bola',this)">⚽ Bola</button>
+<button class="char" onclick="pilih('kotak',this)">🟩 Kotak</button>
 </div>
-</div>
-<div class="keys"><div>D</div><div>F</div><div>J</div><div>K</div></div>
+<button id="mulai" onclick="mulai()">▶️ MULAI</button>
+<p style="font-size:12px;color:#f0abfc">Pencet layar / klik / Spasi buat loncat. Jangan kena duri!</p>
 <script>
-let LAGU={
-"Wali - Yank":[392,329.6,392,440,392,329.6,293.7,261.6,293.7,329.6,392,329.6,293.7,261.6,261.6,293.7,329.6,349.2,392,440,493.9,440,392,349.2,329.6,293.7,329.6,392,329.6,392,440,392,329.6,293.7,261.6,293.7,329.6,392,440,392,349.2,329.6,293.7,261.6],
-"Wali - Cari Jodoh":[523.3,493.9,440,392,440,493.9,523.3,587.3,523.3,493.9,440,392,329.6,392,440,440,493.9,523.3,493.9,440,392,440,392,329.6,293.7,329.6,392,440,392,329.6,293.7,261.6,293.7,329.6,392,523.3,493.9,440,392,440,493.9,523.3,587.3,659.3,587.3,523.3,493.9,440,392,440],
-"Wali - Tobat Maksiat":[329.6,329.6,392,440,392,329.6,293.7,329.6,261.6,293.7,329.6,392,440,493.9,440,392,349.2,329.6,293.7,261.6,293.7,329.6,329.6,392,440,523.3,493.9,440,392,440,392,329.6,293.7,261.6],
-"Wali - Bang Toyib":[392,392,440,392,329.6,392,440,440,493.9,440,392,329.6,293.7,329.6,392,392,440,523.3,493.9,440,392,349.2,329.6,293.7,261.6,293.7,329.6,392,440,392,329.6,261.6],
-"Komang":[329.6,392,440,493.9,440,392,329.6,293.7,329.6,392,440,392,329.6,261.6,293.7,329.6,392,440,523.3,493.9,440,392,440,392,349.2,329.6,293.7,329.6,261.6,293.7,329.6],
-"Balonku":[261.6,293.7,329.6,349.2,392,392,440,392,349.2,329.6,293.7,329.6,261.6,261.6,293.7,329.6,349.2,392,392,440,392,349.2,329.6,293.7,261.6]
-};
-let laguPilih="Wali - Yank",notes=LAGU[laguPilih];
-let daftar=document.getElementById('daftarLagu');
-Object.keys(LAGU).forEach(nama=>{
-  let b=document.createElement('button');b.className='laguBtn'+(nama===laguPilih?' aktif':'');b.innerText='🎵 '+nama;
-  b.onclick=()=>{laguPilih=nama;notes=LAGU[nama];document.getElementById('laguNow').innerText='🎵 '+nama;document.querySelectorAll('.laguBtn').forEach(x=>x.classList.remove('aktif'));b.classList.add('aktif')};
-  daftar.appendChild(b);
-});
-let game=document.getElementById('game'),score=0,best=+localStorage.getItem('piano_best')||0,playing=false,speed=2,tiles=[],spawnTimer,moveTimer,noteIdx=0,audioCtx=null,lastCol=-1;
-document.getElementById('best').innerText='Terbaik: '+best;
-['D','F','J','K'].forEach((k,i)=>{let c=document.createElement('div');c.className='col';c.style.left=(i*25)+'%';c.innerText=k;game.appendChild(c)});
-function bunyi(){
+let cv=document.getElementById('c'),ctx=cv.getContext('2d');
+let karakter='orang',playing=false,attempt=1,skor=0,best=+localStorage.getItem('dash_best')||0;
+let y=350,vy=0,rot=0,diTanah=true,rintangan=[],timer=0,speed=6;
+let audioCtx=null,musicTimer=null,beat=0;
+let nadaMusik=[261.6,261.6,392,392,440,440,392,349.2,349.2,329.6,329.6,293.7,293.7,261.6,392,440,523.3,493.9,440,392,349.2,392,440,392,329.6,293.7,261.6,261.6];
+function bunyiNada(freq,dur,type,vol){
+  let o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type;o.frequency.value=freq;
+  g.gain.setValueAtTime(vol,audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);
+  o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur);
+}
+function mulaiMusik(){
   if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
   if(audioCtx.state==='suspended')audioCtx.resume();
-  let o=audioCtx.createOscillator(),g=audioCtx.createGain();
-  o.type='triangle';o.frequency.value=notes[noteIdx%notes.length];noteIdx++;
-  g.gain.setValueAtTime(.25,audioCtx.currentTime);
-  g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.6);
-  o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.65);
+  berhentiMusik();beat=0;
+  musicTimer=setInterval(()=>{
+    if(!playing)return;
+    bunyiNada(nadaMusik[beat%nadaMusik.length],0.22,'square',0.08);
+    if(beat%2===0)bunyiNada(65.4,0.18,'sine',0.25);
+    if(beat%4===2)bunyiNada(800,0.05,'sawtooth',0.03);
+    beat++;
+  },210);
 }
-function kena(t){score++;document.getElementById('score').innerText='Skor: '+score;bunyi();t.remove();tiles=tiles.filter(x=>x!==t);if(score%10===0)speed+=0.5}
-function buatTile(){
-  let col;do{col=Math.floor(Math.random()*4)}while(col===lastCol);lastCol=col;
-  let t=document.createElement('div');t.className='tile';t.dataset.col=col;
-  t.style.left=(col*25)+'%';t.style.top='-25%';
-  t.onpointerdown=function(e){e.stopPropagation();if(playing)kena(t)};
-  game.appendChild(t);tiles.push(t);
-}
-document.addEventListener('keydown',e=>{
-  if(!playing)return;
-  let map={d:0,f:1,j:2,k:3},col=map[e.key.toLowerCase()];
-  if(col===undefined)return;
-  let calon=tiles.filter(t=>+t.dataset.col===col).sort((a,b)=>b.offsetTop-a.offsetTop)[0];
-  if(calon)kena(calon);
-});
+function berhentiMusik(){if(musicTimer)clearInterval(musicTimer)}
+function pilih(k,btn){karakter=k;document.querySelectorAll('.char').forEach(b=>b.classList.remove('aktif'));btn.classList.add('aktif');gambar()}
+function loncat(){if(playing&&diTanah){vy=-14;diTanah=false;if(audioCtx)bunyiNada(600,0.12,'sine',0.12)}}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();loncat()});
+document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();loncat()}});
 function mulai(){
-  let nama=document.getElementById('nama').value.trim();
-  if(!nama){alert('Isi nama dulu ya!');return}
-  tiles.forEach(t=>t.remove());tiles=[];score=0;speed=2;noteIdx=0;playing=true;
-  document.getElementById('score').innerText='Skor: 0';
-  document.getElementById('startBox').style.display='none';
-  buatTile();clearInterval(spawnTimer);clearInterval(moveTimer);
-  spawnTimer=setInterval(()=>{if(playing)buatTile()},850);
-  moveTimer=setInterval(()=>{
-    if(!playing)return;let h=game.clientHeight;
-    for(let t of [...tiles]){
-      let top=t.offsetTop+speed;t.style.top=top+'px';
-      if(top>h){gameOver('Kotak hitam lewat!');break}
+  playing=true;mulaiMusik();
+  y=350;vy=0;rot=0;skor=0;speed=6;rintangan=[];timer=0;
+  document.getElementById('info').innerText='ATTEMPT '+attempt+' • Skor: 0 • Terbaik: '+best;
+  requestAnimationFrame(loop);
+}
+function mati(){
+  playing=false;berhentiMusik();
+  if(audioCtx)bunyiNada(110,0.4,'sawtooth',0.2);
+  attempt++;
+  if(skor>best){best=skor;localStorage.setItem('dash_best',best)}
+  document.getElementById('info').innerText='💥 MELEDAK! Skor: '+skor+' • Terbaik: '+best+' • Pencet MULAI lagi';
+  gambar(true);
+}
+function buatRintangan(){
+  let jenis=Math.random()<0.7?'duri':'blok';
+  let jumlah=jenis==='duri'?1+Math.floor(Math.random()*3):1;
+  rintangan.push({x:820,jenis:jenis,jumlah:jumlah});
+}
+function gambar(meledak){
+  ctx.fillStyle='#e600b8';ctx.fillRect(0,0,800,450);
+  ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=3;
+  for(let i=0;i<8;i++){ctx.strokeRect((i*140-(skor*3)%140),40+(i%3)*70,110,90)}
+  ctx.fillStyle='#b3008f';ctx.fillRect(0,390,800,60);
+  ctx.fillStyle='#fff';ctx.fillRect(0,388,800,4);
+  ctx.fillStyle='#fff';ctx.font='bold 28px Arial';ctx.textAlign='left';ctx.fillText('ATTEMPT '+attempt,25,45);
+  rintangan.forEach(r=>{
+    if(r.jenis==='duri'){
+      for(let i=0;i<r.jumlah;i++){
+        ctx.beginPath();ctx.moveTo(r.x+i*38,390);ctx.lineTo(r.x+i*38+19,348);ctx.lineTo(r.x+i*38+38,390);ctx.closePath();
+        ctx.fillStyle='#2a0033';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();
+      }
+    }else{
+      ctx.fillStyle='#2a0033';ctx.fillRect(r.x,330,55,60);ctx.strokeStyle='#fff';ctx.strokeRect(r.x,330,55,60);
     }
-  },16);
+  });
+  if(meledak){ctx.font='50px Arial';ctx.fillText('💥',110,y);return}
+  ctx.save();ctx.translate(140,y+20);ctx.rotate(rot);
+  if(karakter==='bulat'){
+    ctx.beginPath();ctx.arc(0,0,21,0,7);ctx.fillStyle='#22ff88';ctx.fill();ctx.lineWidth=4;ctx.strokeStyle='#fff';ctx.stroke();
+    ctx.fillStyle='#000';ctx.beginPath();ctx.arc(8,-6,4,0,7);ctx.fill();
+  }else if(karakter==='orang'){
+    ctx.font='56px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(diTanah?'🏃‍♂️':'🦸‍♂️',0,-6);
+  }else if(karakter==='bola'){
+    ctx.font='42px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('⚽',0,0);
+  }else{
+    ctx.fillStyle='#22ff88';ctx.fillRect(-20,-20,40,40);ctx.lineWidth=4;ctx.strokeStyle='#fff';ctx.strokeRect(-20,-20,40,40);
+    ctx.fillStyle='#7c3aed';ctx.fillRect(-8,-8,18,18);
+  }
+  ctx.restore();
 }
-function gameOver(alasan){
-  if(!playing)return;playing=false;
-  clearInterval(spawnTimer);clearInterval(moveTimer);
-  if(score>best){best=score;localStorage.setItem('piano_best',best)}
-  document.getElementById('best').innerText='Terbaik: '+best;
-  document.getElementById('title').innerText='😭 GAME OVER! Skor: '+score;
-  document.getElementById('desc').innerHTML=alasan+'<br>Pilih lagu lagi, terus MULAI MAIN';
-  document.getElementById('startBox').style.display='flex';
+function loop(){
+  if(!playing)return;
+  vy+=0.75;y+=vy;
+  if(y>=350){y=350;vy=0;diTanah=true;rot=0}else{rot=karakter==='orang'?-0.15:rot+0.11}
+  timer++;skor=Math.floor(timer/6);
+  if(timer%85===0)buatRintangan();
+  rintangan.forEach(r=>r.x-=speed);
+  rintangan=rintangan.filter(r=>r.x>-160);
+  document.getElementById('info').innerText='ATTEMPT '+attempt+' • Skor: '+skor+' • Terbaik: '+best;
+  for(let r of rintangan){
+    let lebar=r.jenis==='duri'?r.jumlah*38:55;
+    let atas=r.jenis==='duri'?355:335;
+    if(140+16>r.x+6&&140-16<r.x+lebar-6&&y+38>atas){mati();return}
+  }
+  gambar();
+  requestAnimationFrame(loop);
 }
+gambar();
 </script>
 </body>
 </html>
