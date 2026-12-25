@@ -272,7 +272,7 @@ let data=await r.json();
 let html="<table><tr><th>Username</th><th>No HP</th><th>NIK / Passport</th><th>Negara</th><th>Chat App</th><th>Aksi</th></tr>";
 data.forEach(x=>{let idTxt = x.nik ? x.nik : (x.passport ? x.passport : "-"); html+="<tr><td>"+x.username+"</td><td>"+x.nohp+"</td><td>"+idTxt+"</td><td>"+(x.negara||"-")+"</td><td>"+(x.chat_app||"-")+" : "+(x.chat_id||"-")+"</td><td><button class='btn-hapus' onclick=\"hapusMember('"+x.username+"')\">HAPUS</button></td></tr>"});
 html+="</table><p>Total: "+data.length+" member</p>";
-document.getElementById("listUser").innerHTML=html;
+document.getElementById("listUser").innerHTML="";
 document.getElementById("adminBox").classList.remove("sembunyi");
 showMenu('sos');
 }
