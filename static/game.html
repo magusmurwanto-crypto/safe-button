@@ -404,7 +404,7 @@ const VHARD=[
 {q:"Siapa yang dijuluki The French Wall?",a:["Lloris","Barthez","Maignan","Areola"],c:0},
 ];
 let questions=[], idx=0, timerInt, timeLeft=15, audioCtx=null, musicOn=true, musicTimer=null, locked=false, playerName="";
-let helpHardUsed=false, helpVHardUsed=false, fiftyUsedThisQ=false;
+let helpMedLeft=2 , helpHardLeft=3, helpVHardLeft=3 fiftyUsedThisQ=false;
 function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ let j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
 function getUsedFor(key){ try{ return new Set(JSON.parse(localStorage.getItem(key)||'[]')); }catch(e){ return new Set(); } }
 function saveUsedFor(key, set){ try{ localStorage.setItem(key, JSON.stringify([...set])); }catch(e){} }
@@ -545,7 +545,7 @@ function useFiftyFifty(){
   playerName=v;
   ensureAudio(); tone(440,0.15,'sine',0.1,0);
   questions=pickQuestions(); idx=0;
-  helpHardUsed=false; helpVHardUsed=false; fiftyUsedThisQ=false;
+  helpMedLeft=2; helpHardLeft=3; helpVHardLeft=3 fiftyUsedThisQ=false;
   document.getElementById('startBox').style.display='none';
   document.getElementById('gameBox').style.display='block';
   document.getElementById('endBox').style.display='none';
