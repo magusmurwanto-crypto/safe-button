@@ -10,33 +10,53 @@ body{margin:0;background:#020617;color:#fff;text-align:center;overflow:hidden}
 h1{color:#ffd700;font-size:22px;margin:8px}
 #score{font-size:28px;font-weight:bold;color:#22ff88}
 #best{font-size:13px;color:#94a3b8}
-#game{position:relative;width:100%;max-width:420px;height:70vh;margin:8px auto;background:#fff;border:4px solid #ffd700;border-radius:16px;overflow:hidden;touch-action:none}
-.col{position:absolute;top:0;width:25%;height:100%;border-right:1px solid #ddd}
-.tile{position:absolute;width:25%;height:25%;background:#111;border-radius:8px;border:2px solid #fff;cursor:pointer}
-.tile:active{background:#9333ea}
-#startBox{position:absolute;inset:0;background:rgba(2,6,23,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;padding:20px}
-button{padding:15px 30px;border:none;border-radius:12px;background:#ffd700;color:#000;font-size:18px;font-weight:bold;cursor:pointer;margin:8px}
-input{padding:13px;border-radius:10px;border:2px solid #ffd700;background:#020617;color:#fff;font-size:17px;text-align:center;width:90%}
+#laguNow{color:#ffd700;font-weight:bold;font-size:14px}
+#game{position:relative;width:100%;max-width:420px;height:66vh;margin:8px auto;background:#fff;border:4px solid #ffd700;border-radius:16px;overflow:hidden;touch-action:none}
+.col{position:absolute;top:0;width:25%;height:100%;border-right:1px solid #ddd;color:#bbb;font-weight:bold;padding-top:8px}
+.tile{position:absolute;width:25%;height:25%;background:#111;border-radius:8px;border:2px solid #fff;cursor:pointer;z-index:2}
+#startBox{position:absolute;inset:0;background:rgba(2,6,23,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;padding:15px;overflow-y:auto}
+button{padding:14px 28px;border:none;border-radius:12px;background:#ffd700;color:#000;font-size:18px;font-weight:bold;cursor:pointer;margin:8px}
+.laguBtn{padding:10px 12px;font-size:13px;background:#1e293b;color:#fff;border:2px solid #475569;margin:4px}
+.laguBtn.aktif{background:#ffd700;color:#000;border-color:#ffd700}
+input{padding:12px;border-radius:10px;border:2px solid #ffd700;background:#020617;color:#fff;font-size:17px;text-align:center;width:90%}
+.keys{display:flex;max-width:420px;margin:0 auto}
+.keys div{flex:1;color:#ffd700;font-weight:bold}
 </style>
 </head>
 <body>
 <h1>🎹 PIANO TILES 🎹</h1>
 <div id="score">Skor: 0</div>
 <div id="best">Terbaik: 0</div>
+<div id="laguNow">🎵 Wali - Yank</div>
 <div id="game">
 <div id="startBox">
-<h2 id="title">Siap Main?</h2>
-<p id="desc">Pencet kotak HITAM nya aja!<br>Jangan pencet putih, jangan sampai lewat!</p>
+<h2 id="title">Pilih Lagu Dulu 🎵</h2>
+<div id="daftarLagu"></div>
+<p id="desc" style="font-size:13px">Pencet kotak HITAM nya!<br>Laptop pakai D F J K, HP sentuh aja</p>
 <input id="nama" placeholder="Tulis Nama Kamu..." maxlength="15">
 <button onclick="mulai()">▶️ MULAI MAIN</button>
 </div>
 </div>
-<p style="font-size:12px;color:#94a3b8">NUSABAYA • Makin lama makin cepet!</p>
+<div class="keys"><div>D</div><div>F</div><div>J</div><div>K</div></div>
 <script>
-let game=document.getElementById('game'),score=0,best=+localStorage.getItem('piano_best')||0,playing=false,speed=3,tiles=[],spawnTimer,moveTimer,noteIdx=0,audioCtx=null;
-let notes=[261.6,293.7,329.6,349.2,392,440,493.9,523.3,587.3,659.3,698.5,784,880,987.8,1046.5];
+let LAGU={
+"Wali - Yank":[392,329.6,392,440,392,329.6,293.7,261.6,293.7,329.6,392,329.6,293.7,261.6,261.6,293.7,329.6,349.2,392,440,493.9,440,392,349.2,329.6,293.7,329.6,392,329.6,392,440,392,329.6,293.7,261.6,293.7,329.6,392,440,392,349.2,329.6,293.7,261.6],
+"Wali - Cari Jodoh":[523.3,493.9,440,392,440,493.9,523.3,587.3,523.3,493.9,440,392,329.6,392,440,440,493.9,523.3,493.9,440,392,440,392,329.6,293.7,329.6,392,440,392,329.6,293.7,261.6,293.7,329.6,392,523.3,493.9,440,392,440,493.9,523.3,587.3,659.3,587.3,523.3,493.9,440,392,440],
+"Wali - Tobat Maksiat":[329.6,329.6,392,440,392,329.6,293.7,329.6,261.6,293.7,329.6,392,440,493.9,440,392,349.2,329.6,293.7,261.6,293.7,329.6,329.6,392,440,523.3,493.9,440,392,440,392,329.6,293.7,261.6],
+"Wali - Bang Toyib":[392,392,440,392,329.6,392,440,440,493.9,440,392,329.6,293.7,329.6,392,392,440,523.3,493.9,440,392,349.2,329.6,293.7,261.6,293.7,329.6,392,440,392,329.6,261.6],
+"Komang":[329.6,392,440,493.9,440,392,329.6,293.7,329.6,392,440,392,329.6,261.6,293.7,329.6,392,440,523.3,493.9,440,392,440,392,349.2,329.6,293.7,329.6,261.6,293.7,329.6],
+"Balonku":[261.6,293.7,329.6,349.2,392,392,440,392,349.2,329.6,293.7,329.6,261.6,261.6,293.7,329.6,349.2,392,392,440,392,349.2,329.6,293.7,261.6]
+};
+let laguPilih="Wali - Yank",notes=LAGU[laguPilih];
+let daftar=document.getElementById('daftarLagu');
+Object.keys(LAGU).forEach(nama=>{
+  let b=document.createElement('button');b.className='laguBtn'+(nama===laguPilih?' aktif':'');b.innerText='🎵 '+nama;
+  b.onclick=()=>{laguPilih=nama;notes=LAGU[nama];document.getElementById('laguNow').innerText='🎵 '+nama;document.querySelectorAll('.laguBtn').forEach(x=>x.classList.remove('aktif'));b.classList.add('aktif')};
+  daftar.appendChild(b);
+});
+let game=document.getElementById('game'),score=0,best=+localStorage.getItem('piano_best')||0,playing=false,speed=2,tiles=[],spawnTimer,moveTimer,noteIdx=0,audioCtx=null,lastCol=-1;
 document.getElementById('best').innerText='Terbaik: '+best;
-for(let i=0;i<4;i++){let c=document.createElement('div');c.className='col';c.style.left=(i*25)+'%';c.onclick=()=>{if(playing)gameOver('Pencet putih!')};game.appendChild(c)}
+['D','F','J','K'].forEach((k,i)=>{let c=document.createElement('div');c.className='col';c.style.left=(i*25)+'%';c.innerText=k;game.appendChild(c)});
 function bunyi(){
   if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
   if(audioCtx.state==='suspended')audioCtx.resume();
@@ -46,31 +66,35 @@ function bunyi(){
   g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.6);
   o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.65);
 }
+function kena(t){score++;document.getElementById('score').innerText='Skor: '+score;bunyi();t.remove();tiles=tiles.filter(x=>x!==t);if(score%10===0)speed+=0.5}
 function buatTile(){
-  let col=Math.floor(Math.random()*4);
-  let t=document.createElement('div');t.className='tile';
+  let col;do{col=Math.floor(Math.random()*4)}while(col===lastCol);lastCol=col;
+  let t=document.createElement('div');t.className='tile';t.dataset.col=col;
   t.style.left=(col*25)+'%';t.style.top='-25%';
-  t.onpointerdown=function(e){e.stopPropagation();if(!playing)return;score++;document.getElementById('score').innerText='Skor: '+score;bunyi();t.remove();tiles=tiles.filter(x=>x!==t);if(score%10===0)speed+=0.7};
+  t.onpointerdown=function(e){e.stopPropagation();if(playing)kena(t)};
   game.appendChild(t);tiles.push(t);
 }
+document.addEventListener('keydown',e=>{
+  if(!playing)return;
+  let map={d:0,f:1,j:2,k:3},col=map[e.key.toLowerCase()];
+  if(col===undefined)return;
+  let calon=tiles.filter(t=>+t.dataset.col===col).sort((a,b)=>b.offsetTop-a.offsetTop)[0];
+  if(calon)kena(calon);
+});
 function mulai(){
   let nama=document.getElementById('nama').value.trim();
   if(!nama){alert('Isi nama dulu ya!');return}
-  tiles.forEach(t=>t.remove());tiles=[];score=0;speed=3;noteIdx=0;playing=true;
+  tiles.forEach(t=>t.remove());tiles=[];score=0;speed=2;noteIdx=0;playing=true;
   document.getElementById('score').innerText='Skor: 0';
   document.getElementById('startBox').style.display='none';
-  buatTile();
-  clearInterval(spawnTimer);clearInterval(moveTimer);
-  spawnTimer=setInterval(()=>{if(playing)buatTile()},650);
+  buatTile();clearInterval(spawnTimer);clearInterval(moveTimer);
+  spawnTimer=setInterval(()=>{if(playing)buatTile()},850);
   moveTimer=setInterval(()=>{
-    if(!playing)return;
-    let h=game.clientHeight;
+    if(!playing)return;let h=game.clientHeight;
     for(let t of [...tiles]){
-      let top=t.offsetTop+speed;
-      t.style.top=top+'px';
+      let top=t.offsetTop+speed;t.style.top=top+'px';
       if(top>h){gameOver('Kotak hitam lewat!');break}
     }
-    if(score>20){clearInterval(spawnTimer);spawnTimer=setInterval(()=>{if(playing)buatTile()},500)}
   },16);
 }
 function gameOver(alasan){
@@ -78,8 +102,8 @@ function gameOver(alasan){
   clearInterval(spawnTimer);clearInterval(moveTimer);
   if(score>best){best=score;localStorage.setItem('piano_best',best)}
   document.getElementById('best').innerText='Terbaik: '+best;
-  document.getElementById('title').innerText='😭 GAME OVER!';
-  document.getElementById('desc').innerHTML=alasan+'<br><br>Skor Kamu: <b style="color:#22ff88;font-size:24px">'+score+'</b><br>Terbaik: '+best;
+  document.getElementById('title').innerText='😭 GAME OVER! Skor: '+score;
+  document.getElementById('desc').innerHTML=alasan+'<br>Pilih lagu lagi, terus MULAI MAIN';
   document.getElementById('startBox').style.display='flex';
 }
 </script>
