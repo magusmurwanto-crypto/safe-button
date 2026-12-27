@@ -13,8 +13,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 #skor{position:absolute;top:44px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:8px}
 .kartu{background:rgba(0,0,0,.6);border:3px solid #fff;border-radius:12px;padding:5px 14px;font-weight:bold;font-size:15px}
 .kartu.giliran{outline:4px solid #ffd700;transform:scale(1.08)}
-#menuBtn{position:absolute;top:44px;right:8px;z-index:7;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.45);color:#fff;font-size:20px}
-#fullBtn{position:absolute;top:44px;left:8px;z-index:7;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.45);color:#fff;font-size:20px}
+#menuBtn{position:absolute;top:44px;right:8px;z-index:12;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.45);color:#fff;font-size:20px}
+#fullBtn{position:absolute;top:44px;left:8px;z-index:12;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.45);color:#fff;font-size:20px}
+#exitBtn{position:absolute;top:96px;right:8px;z-index:12;min-width:64px;height:44px;border-radius:22px;border:3px solid #fff;background:#dc2626;color:#fff;font-size:15px;font-weight:bold;box-shadow:0 4px 0 #7f1d1d}
 #menu{position:absolute;inset:0;z-index:10;background:rgba(30,27,75,.92);overflow-y:auto;padding:40px 10px 16px}
 #menu h2{margin:4px;color:#ffd700;font-size:32px}
 button{padding:10px 14px;border:none;border-radius:10px;color:#fff;font-weight:bold;margin:3px;cursor:pointer;font-size:14px;background:#334155}
@@ -23,6 +24,7 @@ input{padding:11px;border-radius:10px;border:3px solid #ffd700;background:#11182
 #nama0{border-color:#00e5ff}#nama1{border-color:#ffeb00}
 label{font-weight:bold;color:#ffd700}
 #mulai{background:#22ff88;color:#000;font-size:24px;padding:16px 40px;border-radius:14px}
+#exitMenuBtn{background:#dc2626;color:#fff;font-size:20px;padding:14px 34px;border-radius:14px;border:3px solid #fff}
 #kontrol{position:absolute;left:0;right:0;bottom:10px;z-index:6;display:none;align-items:flex-end;justify-content:space-between;padding:0 14px;pointer-events:none}
 .grup{display:flex;flex-direction:column;gap:8px;pointer-events:auto;align-items:center}
 .grup .ket{font-size:11px;font-weight:bold;background:rgba(0,0,0,.55);padding:2px 8px;border-radius:10px}
@@ -46,6 +48,7 @@ label{font-weight:bold;color:#ffd700}
 </div>
 <button id="fullBtn" onclick="fullLayar()">⛶</button>
 <button id="menuBtn" onclick="bukaMenu()">☰</button>
+<button id="exitBtn" onclick="keluar()">❌ EXIT</button>
 <div id="tenagaBox"><div id="tenaga"></div></div>
 <div id="kontrol">
 <div class="grup"><span class="ket">ARAHIN</span>
@@ -77,8 +80,9 @@ label{font-weight:bold;color:#ffd700}
 <button class="ronde" onclick="pilihRonde(3,this)">3 Ronde</button>
 <button class="ronde aktif" onclick="pilihRonde(5,this)">5 Ronde</button>
 <button class="ronde" onclick="pilihRonde(10,this)">10 Ronde</button></div>
-<button id="mulai" onclick="mulai()">▶️ MULAI MAIN ⛶</button>
-<p style="font-size:12px">▲▼ arahin bola • ↩️↪️ bikin bola melengkung<br>Layar full terus kayak Stickman</p>
+<button id="mulai" onclick="mulai()">▶️ MULAI MAIN ⛶</button><br>
+<button id="exitMenuBtn" onclick="keluar()">❌ EXIT</button>
+<p style="font-size:12px">▲▼ arahin bola • ↩️↪️ bikin bola belok sendiri dekat pin<br>Lintasan lurus, bola nempel di garisnya</p>
 </div>
 </div>
 <script>
@@ -94,14 +98,24 @@ async function fullLayar(){
     if(screen.orientation&&screen.orientation.lock){try{await screen.orientation.lock('landscape')}catch(e){}}
   }catch(e){}
 }
-document.addEventListener('pointerdown',function(){
+async function keluar(){
+  mauFull=false;
+  playing=false;
+  document.getElementById('menu').style.display='block';
+  document.getElementById('kontrol').style.display='none';
+  document.getElementById('tenagaBox').style.display='none';
+  document.getElementById('hasilBox').style.display='none';
+  document.getElementById('info').innerText='❌ Keluar full layar';
+  try{
+    if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();
+    if(document.fullscreenElement&&document.exitFullscreen)await document.exitFullscreen();
+    else if(document.webkitFullscreenElement&&document.webkitExitFullscreen)document.webkitExitFullscreen();
+  }catch(e){}
+}
+document.addEventListener('pointerdown',function(e){
+  if(e.target.id==='exitBtn'||e.target.id==='exitMenuBtn')return;
   if(mauFull&&!document.fullscreenElement&&!document.webkitFullscreenElement)fullLayar();
 },true);
-document.addEventListener('fullscreenchange',function(){
-  if(mauFull&&!document.fullscreenElement){
-    document.getElementById('info').innerText='⛶ Pencet layar sekali buat full lagi';
-  }
-});
 let BOLA=[
 {nama:'Biru',emoji:'🔵',warna:'#0284c7'},{nama:'Kuning',emoji:'🟡',warna:'#eab308'},
 {nama:'Merah',emoji:'🔴',warna:'#dc2626'},{nama:'Hijau',emoji:'🟢',warna:'#16a34a'},
@@ -168,7 +182,7 @@ function mulaiGiliran(){
 }
 function siapLempar(){
   fase='arah';arahY=250;putaran=0;tenaga=0;tenagaArah=1;
-  bola={x:110,y:arahY,vx:0,vy:0,putar:0,warna:BOLA[bolaPilih[giliran]].warna,emoji:BOLA[bolaPilih[giliran]].emoji};
+  bola={x:110,y:arahY,vx:0,vy:0,putar:0,sudut:0,warna:BOLA[bolaPilih[giliran]].warna,emoji:BOLA[bolaPilih[giliran]].emoji};
   document.getElementById('kontrol').style.display=(mode===1&&giliran===1)?'none':'flex';
   document.getElementById('tenagaBox').style.display='block';
 }
@@ -202,6 +216,11 @@ function lemparBola(){
   document.getElementById('kontrol').style.display='none';
   document.getElementById('tenagaBox').style.display='none';
   bunyiGeser(300,90,.35,.18);
+}
+function gerakBola(b){
+  if(b.x>500)b.vy+=b.putar*0.055;
+  else b.vy+=b.putar*0.006;
+  b.x+=b.vx;b.y+=b.vy;
 }
 function selesaiLemparan(jatuh){
   skor[giliran]+=jatuh;updateSkor();
@@ -243,6 +262,18 @@ function selesaiGame(){
   document.getElementById('hasilBox').style.display='flex';
   bunyi(523,.2,.15);setTimeout(()=>bunyi(659,.2,.15),180);setTimeout(()=>bunyi(784,.4,.15),360);
 }
+function gambarGarisArah(){
+  let contoh={x:bola.x,y:arahY,vx:9,vy:0,putar:putaran};
+  ctx.strokeStyle='#22ff88';ctx.lineWidth=5;ctx.setLineDash([12,10]);
+  ctx.beginPath();ctx.moveTo(contoh.x,contoh.y);
+  for(let i=0;i<90&&contoh.x<730;i++){
+    gerakBola(contoh);
+    ctx.lineTo(contoh.x,contoh.y);
+  }
+  ctx.stroke();ctx.setLineDash([]);
+  ctx.font='32px Arial';ctx.textAlign='center';
+  ctx.fillText('🎯',contoh.x,contoh.y+11);
+}
 function gambar(){
   let grad=ctx.createLinearGradient(0,0,0,500);
   grad.addColorStop(0,'#312e81');grad.addColorStop(1,'#111827');
@@ -260,31 +291,36 @@ function gambar(){
   ctx.strokeStyle='rgba(255,255,255,.65)';ctx.lineWidth=3;
   ctx.beginPath();ctx.moveTo(180,120);ctx.lineTo(180,380);ctx.stroke();
   if(fase==='arah'&&bola){
-    ctx.strokeStyle='#22ff88';ctx.lineWidth=5;ctx.setLineDash([12,10]);
-    ctx.beginPath();ctx.moveTo(bola.x+28,arahY);
-    ctx.quadraticCurveTo(430,arahY+putaran*90,720,arahY+putaran*180);
-    ctx.stroke();ctx.setLineDash([]);
-    ctx.font='32px Arial';ctx.fillText('🎯',720,arahY+putaran*180+11);
+    gambarGarisArah();
     if(Math.abs(putaran)>0.15){
       ctx.fillStyle='#fff';ctx.font='bold 17px Arial';
-      ctx.fillText(putaran<0?'↩️ MELENGKUNG KE ATAS':'↪️ MELENGKUNG KE BAWAH',450,425);
+      ctx.fillText(putaran<0?'↩️ BELOK SENDIRI KE ATAS':'↪️ BELOK SENDIRI KE BAWAH',450,425);
     }
   }
   pin.forEach(p=>{
     if(!p.hidup&&p.jatuh<=0)return;
+    ctx.fillStyle='rgba(0,0,0,.28)';
+    ctx.beginPath();ctx.ellipse(p.x,p.y+19,17,6,0,0,Math.PI*2);ctx.fill();
     ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.sudut);
     ctx.font='42px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.fillText('🎳',0,0);
     ctx.restore();
   });
   if(bola){
+    ctx.fillStyle='rgba(0,0,0,.38)';
+    ctx.beginPath();ctx.ellipse(bola.x,bola.y+23,27,9,0,0,Math.PI*2);ctx.fill();
     ctx.beginPath();ctx.arc(bola.x,bola.y,27,0,Math.PI*2);
     ctx.fillStyle=bola.warna;ctx.fill();
     ctx.lineWidth=4;ctx.strokeStyle='#fff';ctx.stroke();
-    ctx.fillStyle='rgba(0,0,0,.55)';
-    ctx.beginPath();ctx.arc(bola.x-8,bola.y-7,5,0,Math.PI*2);ctx.fill();
-    ctx.beginPath();ctx.arc(bola.x+7,bola.y-10,5,0,Math.PI*2);ctx.fill();
-    ctx.beginPath();ctx.arc(bola.x+2,bola.y+5,5,0,Math.PI*2);ctx.fill();
+    ctx.save();
+    ctx.translate(bola.x,bola.y);ctx.rotate(bola.sudut||0);
+    ctx.fillStyle='rgba(0,0,0,.6)';
+    [[-8,-7],[7,-10],[2,5]].forEach(l=>{
+      ctx.beginPath();ctx.arc(l[0],l[1],5,0,Math.PI*2);ctx.fill();
+    });
+    ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=3;
+    ctx.beginPath();ctx.arc(0,0,18,0.3,2.2);ctx.stroke();
+    ctx.restore();
     ctx.font='20px Arial';ctx.textAlign='center';
     ctx.fillText(bola.emoji,bola.x,bola.y-36);
   }
@@ -305,8 +341,8 @@ function loop(){
     document.getElementById('tenaga').style.width=tenaga+'%';
   }
   if(fase==='jalan'&&bola){
-    bola.vy+=bola.putar*0.045;
-    bola.x+=bola.vx;bola.y+=bola.vy;
+    gerakBola(bola);
+    bola.sudut=(bola.sudut||0)+bola.vx/27;
     pin.forEach(p=>{
       if(p.hidup){
         let dx=bola.x-p.x,dy=bola.y-p.y;
@@ -346,7 +382,7 @@ function loop(){
   requestAnimationFrame(loop);
 }
 buatPin();
-bola={x:110,y:250,vx:0,vy:0,putar:0,warna:BOLA[0].warna,emoji:BOLA[0].emoji};
+bola={x:110,y:250,vx:0,vy:0,putar:0,sudut:0,warna:BOLA[0].warna,emoji:BOLA[0].emoji};
 gambar();updateSkor();
 </script>
 </body>
