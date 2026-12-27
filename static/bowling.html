@@ -82,7 +82,7 @@ label{font-weight:bold;color:#ffd700}
 <button class="ronde" onclick="pilihRonde(10,this)">10 Ronde</button></div>
 <button id="mulai" onclick="mulai()">▶️ MULAI MAIN ⛶</button><br>
 <button id="exitMenuBtn" onclick="keluar()">❌ EXIT</button>
-<p style="font-size:12px">▲▼ arahin bola • ↩️↪️ bikin bola belok sendiri dekat pin<br>Lintasan lurus, bola nempel di garisnya</p>
+<p style="font-size:12px">▲▼ arahin bola • ↩️↪️ bikin bola belok sendiri dekat pin<br>Ada orangnya yang lempar, lintasannya banyak</p>
 </div>
 </div>
 <script>
@@ -99,8 +99,7 @@ async function fullLayar(){
   }catch(e){}
 }
 async function keluar(){
-  mauFull=false;
-  playing=false;
+  mauFull=false;playing=false;
   document.getElementById('menu').style.display='block';
   document.getElementById('kontrol').style.display='none';
   document.getElementById('tenagaBox').style.display='none';
@@ -127,7 +126,7 @@ let cv=document.getElementById('c'),ctx=cv.getContext('2d');
 let playing=false,ronde=1,giliran=0,lemparan=1;
 let skor=[0,0],nama=['P1','P2'];
 let pin=[],bola=null,arahY=250,putaran=0,tenaga=0,tenagaArah=1,fase='arah';
-let jatuhSebelumnya=0;
+let jatuhSebelumnya=0,jejak=[],lemparWaktu=0;
 let tahan={atas:0,bawah:0,putarKiri:0,putarKanan:0};
 let audioCtx=null;
 function namaPlayer(i){let v=document.getElementById('nama'+i).value.trim();return v||('P'+(i+1))}
@@ -181,8 +180,8 @@ function mulaiGiliran(){
   if(mode===1&&giliran===1)setTimeout(komputerLempar,900);
 }
 function siapLempar(){
-  fase='arah';arahY=250;putaran=0;tenaga=0;tenagaArah=1;
-  bola={x:110,y:arahY,vx:0,vy:0,putar:0,sudut:0,warna:BOLA[bolaPilih[giliran]].warna,emoji:BOLA[bolaPilih[giliran]].emoji};
+  fase='arah';arahY=250;putaran=0;tenaga=0;tenagaArah=1;jejak=[];lemparWaktu=0;
+  bola={x:118,y:arahY,vx:0,vy:0,putar:0,sudut:0,warna:BOLA[bolaPilih[giliran]].warna,emoji:BOLA[bolaPilih[giliran]].emoji};
   document.getElementById('kontrol').style.display=(mode===1&&giliran===1)?'none':'flex';
   document.getElementById('tenagaBox').style.display='block';
 }
@@ -209,7 +208,7 @@ function lempar(){
   lemparBola();
 }
 function lemparBola(){
-  fase='jalan';
+  fase='jalan';jejak=[{x:bola.x,y:arahY}];lemparWaktu=Date.now();
   let cepat=5+tenaga/100*9;
   if(tenaga>92)cepat=15;
   bola.y=arahY;bola.vx=cepat;bola.vy=0;bola.putar=putaran;
@@ -274,22 +273,76 @@ function gambarGarisArah(){
   ctx.font='32px Arial';ctx.textAlign='center';
   ctx.fillText('🎯',contoh.x,contoh.y+11);
 }
+function gambarJejak(){
+  if(jejak.length<2)return;
+  ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.strokeStyle='rgba(69,26,3,.42)';ctx.lineWidth=38;
+  ctx.beginPath();ctx.moveTo(jejak[0].x,jejak[0].y+14);
+  jejak.forEach(p=>ctx.lineTo(p.x,p.y+14));
+  ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,.30)';ctx.lineWidth=14;
+  ctx.beginPath();ctx.moveTo(jejak[0].x,jejak[0].y+14);
+  jejak.forEach(p=>ctx.lineTo(p.x,p.y+14));
+  ctx.stroke();
+}
+function gambarLintasanKecil(y,warnaBola){
+  ctx.fillStyle='#78350f';ctx.fillRect(60,y,790,52);
+  for(let i=0;i<3;i++){
+    ctx.fillStyle=i%2?'#92400e':'#b45309';
+    ctx.fillRect(60,y+i*17,790,17);
+  }
+  ctx.fillStyle='#1f2937';ctx.fillRect(60,y-9,790,9);ctx.fillRect(60,y+52,790,9);
+  ctx.font='24px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('🎳',790,y+26);ctx.fillText('🎳',820,y+14);ctx.fillText('🎳',820,y+38);
+  ctx.beginPath();ctx.arc(150,y+26,14,0,Math.PI*2);
+  ctx.fillStyle=warnaBola;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke();
+}
+function gambarOrang(){
+  let warna=giliran===0?'#00e5ff':'#ffeb00';
+  let y=fase==='arah'?arahY:bola?bola.y:250;
+  let maju=0,ayun=0;
+  if(fase==='jalan'&&lemparWaktu){
+    let t=Math.min(1,(Date.now()-lemparWaktu)/450);
+    maju=t*34;ayun=Math.sin(t*Math.PI);
+  }
+  let x=58+maju;
+  ctx.fillStyle='rgba(0,0,0,.35)';
+  ctx.beginPath();ctx.ellipse(x,y+48,28,8,0,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle=warna;ctx.lineWidth=9;ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.beginPath();ctx.moveTo(x,y-24);ctx.lineTo(x+6+ayun*10,y+12);ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x+6,y+12);ctx.lineTo(x-14,y+46);
+  ctx.moveTo(x+6,y+12);ctx.lineTo(x+24+ayun*18,y+42-ayun*10);
+  ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x,y-16);ctx.lineTo(x-22,y+8-ayun*18);ctx.stroke();
+  let tanganX,tanganY;
+  if(fase==='arah'){tanganX=bola.x-18;tanganY=bola.y+8}
+  else{tanganX=x+42+ayun*16;tanganY=y-6-ayun*34}
+  ctx.beginPath();ctx.moveTo(x,y-16);ctx.quadraticCurveTo(x+24,y+8,tanganX,tanganY);ctx.stroke();
+  ctx.font='38px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(giliran===0?'😀':'🥷',x,y-42);
+  ctx.fillStyle='#fff';ctx.font='bold 14px Arial';
+  ctx.fillText(nama[giliran],x,y-72);
+}
 function gambar(){
   let grad=ctx.createLinearGradient(0,0,0,500);
   grad.addColorStop(0,'#312e81');grad.addColorStop(1,'#111827');
   ctx.fillStyle=grad;ctx.fillRect(0,0,900,500);
-  ctx.font='34px Arial';ctx.textAlign='left';
-  ctx.fillText('🎳',30,55);ctx.fillText('⭐',430,50);ctx.fillText('🎳',820,55);
+  ctx.font='30px Arial';ctx.textAlign='left';
+  ctx.fillText('🎳',30,42);ctx.fillText('⭐',430,40);ctx.fillText('🎳',820,42);
+  gambarLintasanKecil(52,'#dc2626');
   ctx.fillStyle='#92400e';ctx.fillRect(60,120,790,260);
   for(let i=0;i<9;i++){
     ctx.fillStyle=i%2?'#b45309':'#d97706';
     ctx.fillRect(60,120+i*29,790,29);
   }
-  ctx.fillStyle='#1f2937';ctx.fillRect(60,95,790,25);ctx.fillRect(60,380,790,25);
+  ctx.fillStyle='#1f2937';ctx.fillRect(60,110,790,10);ctx.fillRect(60,380,790,10);
   ctx.fillStyle='#fff';ctx.font='bold 15px Arial';ctx.textAlign='center';
   [170,215,250,285,330].forEach(y=>ctx.fillText('▲',430,y));
   ctx.strokeStyle='rgba(255,255,255,.65)';ctx.lineWidth=3;
   ctx.beginPath();ctx.moveTo(180,120);ctx.lineTo(180,380);ctx.stroke();
+  gambarLintasanKecil(398,'#9333ea');
+  gambarJejak();
   if(fase==='arah'&&bola){
     gambarGarisArah();
     if(Math.abs(putaran)>0.15){
@@ -306,9 +359,10 @@ function gambar(){
     ctx.fillText('🎳',0,0);
     ctx.restore();
   });
+  gambarOrang();
   if(bola){
-    ctx.fillStyle='rgba(0,0,0,.38)';
-    ctx.beginPath();ctx.ellipse(bola.x,bola.y+23,27,9,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='rgba(0,0,0,.48)';
+    ctx.beginPath();ctx.ellipse(bola.x,bola.y+24,29,10,0,0,Math.PI*2);ctx.fill();
     ctx.beginPath();ctx.arc(bola.x,bola.y,27,0,Math.PI*2);
     ctx.fillStyle=bola.warna;ctx.fill();
     ctx.lineWidth=4;ctx.strokeStyle='#fff';ctx.stroke();
@@ -343,6 +397,7 @@ function loop(){
   if(fase==='jalan'&&bola){
     gerakBola(bola);
     bola.sudut=(bola.sudut||0)+bola.vx/27;
+    jejak.push({x:bola.x,y:bola.y});
     pin.forEach(p=>{
       if(p.hidup){
         let dx=bola.x-p.x,dy=bola.y-p.y;
@@ -382,7 +437,7 @@ function loop(){
   requestAnimationFrame(loop);
 }
 buatPin();
-bola={x:110,y:250,vx:0,vy:0,putar:0,sudut:0,warna:BOLA[0].warna,emoji:BOLA[0].emoji};
+bola={x:118,y:250,vx:0,vy:0,putar:0,sudut:0,warna:BOLA[0].warna,emoji:BOLA[0].emoji};
 gambar();updateSkor();
 </script>
 </body>
