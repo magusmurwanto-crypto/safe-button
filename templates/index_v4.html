@@ -389,8 +389,13 @@ let sudah = d.length - belum;
 let h=`<div style="background:#fff;padding:10px;border-radius:10px;border:1px solid #ddd;margin-bottom:10px;text-align:center;"><b>🔴 Belum Ditangani: ${belum} &nbsp; | &nbsp; ✅ Sudah Selesai: ${sudah}</b></div>`;
 d.forEach(s=>{
   let w=warnaStatus(s.status);
-  h+=`<div style="background:${w.bg};padding:12px;border:2px solid ${w.border};border-radius:10px;margin-bottom:10px"><b>${s.username}</b> - ${s.nohp} &nbsp; <span class="badge ${w.badge}">${w.label}</span><br>Waktu: ${formatWaktu(s.waktu)}<br>Status: <select onchange="updateStatus(${s.id}, this.value)" style="padding:6px"><option ${s.status=='DITERIMA'?'selected':''}>DITERIMA</option><option ${s.status=='DIPROSES'?'selected':''}>DIPROSES</option><option ${s.status=='TIM OTW'?'selected':''}>TIM OTW</option><option ${s.status=='KORBAN DIAMANKAN'?'selected':''}>KORBAN DIAMANKAN</option><option ${s.status=='SAYA SUDAH AMAN'?'selected':''}>SAYA SUDAH AMAN</option><option ${s.status=='SELESAI'?'selected':''}>SELESAI</option></select><br><a href="https://www.google.com/maps?q=${s.lat},${s.lon}" target="_blank">📍 LIHAT PETA</a></div>`});
+  h+=`<div style="background:${w.bg};padding:12px;border:2px solid ${w.border};border-radius:10px;margin-bottom:10px"><b>${s.username}</b> - ${s.nohp} &nbsp; <span class="badge ${w.badge}">${w.label}</span><br>Waktu: ${formatWaktu(s.waktu)}<br>Status: <select onchange="updateStatus(${s.id}, this.value)" style="padding:6px"><option ${s.status=='DITERIMA'?'selected':''}>DITERIMA</option><option ${s.status=='DIPROSES'?'selected':''}>DIPROSES</option><option ${s.status=='TIM OTW'?'selected':''}>TIM OTW</option><option ${s.status=='KORBAN DIAMANKAN'?'selected':''}>KORBAN DIAMANKAN</option><option ${s.status=='SAYA SUDAH AMAN'?'selected':''}>SAYA SUDAH AMAN</option><option ${s.status=='SELESAI'?'selected':''}>SELESAI</option></select><br><a href="https://www.google.com/maps?q=${s.lat},${s.lon}" target="_blank">📍 LIHAT PETA</a><br><br><button type="button" class="btn-hapus" onclick="hapusLaporan(${s.id},'${s.username}')">🗑️ HAPUS LAPORAN INI</button></div>`});
 document.getElementById('sosList').innerHTML=h||"Belum ada SOS";
+}
+async function hapusLaporan(id,username){
+if(!confirm("Hapus laporan SOS-nya "+username+" ini? Nggak bisa dibalikin ya!"))return;
+let r=await fetch("/api/sos/"+id,{method:"DELETE"});
+let j=await r.json(); alert(j.msg); loadSOS();
 }
 async function loadHapus(){
 let r=await fetch('/api/users'); let d=await r.json(); let h="";
@@ -438,9 +443,9 @@ await fetch('/api/sos/aman',{method:'POST',headers:{'Content-Type':'application/
 alert('Alhamdulillah! Admin sudah tau kamu AMAN!'); mauSOSlagi=false; cekStatusSaya();
 }
 async function hapusMember(u){
-if(!confirm("Hapus member "+u+"?"))return;
+if(!confirm("Hapus member "+u+"? Laporan SOS-nya ikut kehapus juga ya!"))return;
 let r=await fetch("/api/users/"+u,{method:"DELETE"});
-let j=await r.json(); alert(j.msg); doAdmin();
+let j=await r.json(); alert(j.msg); loadHapus();
 }
 function cekLokasi(){
 if(navigator.geolocation){navigator.geolocation.getCurrentPosition(pos=>{lokasiTerakhir={lat:pos.coords.latitude,lon:pos.coords.longitude};document.getElementById("lokasiTxt").innerText="Lat: "+pos.coords.latitude+", Lon: "+pos.coords.longitude;alert("Lokasi Ketemu!")})}
