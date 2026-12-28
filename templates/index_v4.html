@@ -32,6 +32,7 @@ select{width:100%;padding:12px;border:2px solid #ddd;border-radius:10px;font-siz
 .sembunyi{display:none!important}
 .dash{background:#f1f8e9;border-radius:12px;padding:15px;margin-top:10px;text-align:center}
 .btn-panik{width:160px;height:160px;border-radius:50%;background:#d32f2f;color:#fff;border:6px solid #ffca28;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(211,47,47,.4)}
+.lingkaran-selesai{width:160px;height:160px;border-radius:50%;background:#2e7d32;color:#fff;border:6px solid #a5d6a7;font-size:20px;font-weight:900;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:0 auto;box-shadow:0 8px 20px rgba(46,125,50,.4);line-height:1.3;padding:10px}
 table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
 th,td{border:1px solid #ddd;padding:8px;text-align:left}
 th{background:#1b5e20;color:#fff}
@@ -52,12 +53,14 @@ th{background:#1b5e20;color:#fff}
 .kotak{padding:16px}
 .logo-img{max-width:280px;max-height:300px}
 .btn-panik{width:170px;height:170px;font-size:22px}
+.lingkaran-selesai{width:170px;height:170px}
 .safe-title{font-size:30px}
 }
 @media (min-width:601px) and (orientation:landscape){
 .kotak{max-width:900px}
 .logo-img{max-width:320px;max-height:340px}
 .btn-panik{width:140px;height:140px;font-size:18px;border-width:4px}
+.lingkaran-selesai{width:140px;height:140px;font-size:16px;border-width:4px}
 .isi{max-width:520px}
 }
 </style>
@@ -124,9 +127,12 @@ th{background:#1b5e20;color:#fff}
 <div class="dash">
 <b style="font-size:18px">Halo, <span id="namaUser">User</span>!</b><br>
 <input id="hpTujuan" type="hidden" value="6282322025693">
-<br><span style="font-size:13px">Kalau ada bahaya, pencet tombol merah di bawah ini ya!</span><br><br>
-<button type="button" id="btnSOS" class="btn-panik" onclick="doSOS()">🚨<br>SOS</button><br><br>
-Lokasi: <span id="lokasiTxt">Belum dikirim</span><br><br>
+<br><span id="teksDash" style="font-size:13px">Kalau ada bahaya, pencet tombol merah di bawah ini ya!</span><br><br>
+<button type="button" id="btnSOS" class="btn-panik" onclick="doSOS()">🚨<br>SOS</button>
+<div id="lingkaranSelesai" class="lingkaran-selesai" style="display:none;">✅<br>SUDAH<br>SELESAI</div>
+<br>
+<button type="button" id="btnBantuanLagi" class="btn-kuning" style="display:none;" onclick="butuhBantuanLagi()">🆘 BUTUH BANTUAN LAGI</button>
+<br>Lokasi: <span id="lokasiTxt">Belum dikirim</span><br><br>
 <div id="korbanBox" class="korban-box" style="display:none;">
 <b>STATUS LAPORAN KAMU:</b>
 <h2 id="myStatus" style="margin:5px 0;color:#1b5e20;">-</h2>
@@ -134,7 +140,7 @@ Lokasi: <span id="lokasiTxt">Belum dikirim</span><br><br>
 <div id="selesaiBox" style="display:none;background:#e8f5e9;border:2px solid #2e7d32;border-radius:10px;padding:10px;margin-top:10px;">
 <b style="color:#2e7d32;font-size:16px;">✅ KASUS SUDAH SELESAI</b><br><span style="font-size:13px;">Terima kasih, kasus kamu sudah ditangani Admin. Kamu sudah aman!</span>
 </div>
-<button type="button" class="btn-hijau" onclick="sayaAman()">✅ SAYA SUDAH AMAN</button>
+<button type="button" id="btnSayaAman" class="btn-hijau" onclick="sayaAman()">✅ SAYA SUDAH AMAN</button>
 <p style="font-size:12px;margin:5px 0;">Pencet ini kalau kamu sudah diselamatkan / sudah aman!</p>
 </div>
 <button type="button" class="btn-hijau" onclick="cekLokasi()">CEK LOKASI SAYA</button>
@@ -181,15 +187,32 @@ Lokasi: <span id="lokasiTxt">Belum dikirim</span><br><br>
 <script>
 let curUser="",curNIK="",curHP="",klik=0;
 const NOMOR_ADMIN_TETAP="6282322025693";
-let lokasiTerakhir=null,pantauId=null;
+let lokasiTerakhir=null,pantauId=null,mauSOSlagi=false;
 function sudahSelesai(s){ return s=='SELESAI' || s=='SAYA SUDAH AMAN' || s=='KORBAN DIAMANKAN'; }
+function tampilSOS(){
+  document.getElementById("btnSOS").style.display="inline-block";
+  document.getElementById("lingkaranSelesai").style.display="none";
+  document.getElementById("btnBantuanLagi").style.display="none";
+  document.getElementById("teksDash").innerText="Kalau ada bahaya, pencet tombol merah di bawah ini ya!";
+}
+function tampilSelesai(){
+  document.getElementById("btnSOS").style.display="none";
+  document.getElementById("lingkaranSelesai").style.display="flex";
+  document.getElementById("btnBantuanLagi").style.display="block";
+  document.getElementById("teksDash").innerText="Kasus kamu sudah selesai ditangani. Kamu sudah aman!";
+}
+function butuhBantuanLagi(){
+  mauSOSlagi=true;
+  tampilSOS();
+  document.getElementById("korbanBox").style.display="none";
+}
 function formatWaktu(w){
   if(!w) return "-";
   let s=String(w);
   if(!/[zZ]$/.test(s) && !/[+-]\d\d:?\d\d$/.test(s)) s=s+"Z";
   let d=new Date(s);
   if(isNaN(d)) return w;
-  return d.toLocaleString("id-ID",{timeZone:"Asia/Jakarta",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}).replace(/\./g,".")+" WIB";
+  return d.toLocaleString("id-ID",{timeZone:"Asia/Jakarta",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})+" WIB";
 }
 function chatIdBener(m){
   let id=(m.chat_id||"").trim();
@@ -307,16 +330,17 @@ let u=document.getElementById("loginUser").value, p=document.getElementById("log
 let r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:u,password:p})});
 let j=await r.json();
 if(j.ok){
-  curUser=j.username;curNIK=j.nik || j.passport || "-";curHP=j.nohp;
+  curUser=j.username;curNIK=j.nik || j.passport || "-";curHP=j.nohp;mauSOSlagi=false;
   try{ localStorage.setItem("nbp_user", j.username); localStorage.setItem("nbp_nik", curNIK); localStorage.setItem("nbp_hp", curHP); localStorage.setItem("nbp_pass", p); }catch(e){}
   document.getElementById("namaUser").innerText=j.username;showTab("dash");cekStatusSaya();mulaiPantauLokasi();
 }
 else document.getElementById("pesanLogin").innerText=j.msg;
 }
 function doLogout(){
-  curUser="";curNIK="";curHP="";
+  curUser="";curNIK="";curHP="";mauSOSlagi=false;
   try{ localStorage.removeItem("nbp_user"); localStorage.removeItem("nbp_nik"); localStorage.removeItem("nbp_hp"); localStorage.removeItem("nbp_pass"); }catch(e){}
   document.getElementById("korbanBox").style.display="none";
+  tampilSOS();
   showTab("login");
 }
 async function doAdmin(){
@@ -386,7 +410,14 @@ async function cekStatusSaya(){
 if(!curUser) return;
 try{
 let r=await fetch('/api/sos/status/'+curUser); let d=await r.json();
-if(d.ok){
+if(!d.ok){ if(!mauSOSlagi) tampilSOS(); return; }
+if(sudahSelesai(d.status) && !mauSOSlagi){
+  tampilSelesai();
+  document.getElementById('korbanBox').style.display='none';
+  return;
+}
+if(mauSOSlagi) return;
+tampilSOS();
 document.getElementById('korbanBox').style.display='block';
 document.getElementById('myStatus').innerText=d.status;
 let t="Sabar ya, tim lagi cek laporan kamu!";
@@ -396,19 +427,15 @@ let warna="#1b5e20";
 if(d.status=='DITERIMA'){ t="Laporan kamu sudah masuk! Admin lagi cek ya!"; warna="#d32f2f"; box.className="korban-box status-baru"; }
 if(d.status=='DIPROSES'){ t="Admin lagi proses laporan kamu!"; warna="#e6a800"; box.className="korban-box status-diproses"; }
 if(d.status=='TIM OTW'){ t="TIM OTW! Tim lagi jalan ke kamu! Tetap di tempat yang aman!"; warna="#1565c0"; box.className="korban-box status-otw"; }
-if(d.status=='KORBAN DIAMANKAN'){ t="Kamu sudah diamankan! Alhamdulillah kamu aman! ❤️"; warna="#2e7d32"; box.className="korban-box status-selesai"; }
-if(d.status=='SAYA SUDAH AMAN'){ t="Kamu sudah lapor AMAN! Admin sudah tau kamu aman!"; warna="#2e7d32"; box.className="korban-box status-selesai"; }
-if(d.status=='SELESAI'){ t="Kasus kamu sudah SELESAI! Kamu sudah aman!"; warna="#2e7d32"; box.className="korban-box status-selesai"; }
 document.getElementById('myStatus').style.color=warna;
 document.getElementById('myStatusText').innerText=t;
-if(selesaiBox){ selesaiBox.style.display = sudahSelesai(d.status) ? 'block' : 'none'; }
-}
+if(selesaiBox){ selesaiBox.style.display='none'; }
 }catch(e){}
 }
 async function sayaAman(){
 if(!confirm('Kamu sudah aman / sudah diselamatkan?')) return;
 await fetch('/api/sos/aman',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:curUser})});
-alert('Alhamdulillah! Admin sudah tau kamu AMAN!'); cekStatusSaya();
+alert('Alhamdulillah! Admin sudah tau kamu AMAN!'); mauSOSlagi=false; cekStatusSaya();
 }
 async function hapusMember(u){
 if(!confirm("Hapus member "+u+"?"))return;
@@ -432,6 +459,7 @@ function ambilLokasi(){
   });
 }
 async function doSOS(){
+  mauSOSlagi=false;
   let btn=document.getElementById("btnSOS");
   if(btn){ btn.disabled=true; btn.innerHTML="⏳<br>MENCARI<br>LOKASI..."; }
   let el=document.getElementById("lokasiTxt");
