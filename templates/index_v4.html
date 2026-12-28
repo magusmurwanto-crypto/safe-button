@@ -124,7 +124,7 @@ th{background:#1b5e20;color:#fff}
 <b style="font-size:18px">Halo, <span id="namaUser">User</span>!</b><br>
 <input id="hpTujuan" type="hidden" value="6282322025693">
 <br><span style="font-size:13px">Kalau ada bahaya, pencet tombol merah di bawah ini ya!</span><br><br>
-<button type="button" class="btn-panik" onclick="doSOS()">🚨<br>SOS</button><br><br>
+<button type="button" id="btnSOS" class="btn-panik" onclick="doSOS()">🚨<br>SOS</button><br><br>
 Lokasi: <span id="lokasiTxt">Belum dikirim</span><br><br>
 <div id="korbanBox" class="korban-box" style="display:none;">
 <b>STATUS LAPORAN KAMU:</b>
@@ -387,17 +387,36 @@ let j=await r.json(); alert(j.msg); doAdmin();
 function cekLokasi(){
 if(navigator.geolocation){navigator.geolocation.getCurrentPosition(pos=>{lokasiTerakhir={lat:pos.coords.latitude,lon:pos.coords.longitude};document.getElementById("lokasiTxt").innerText="Lat: "+pos.coords.latitude+", Lon: "+pos.coords.longitude;alert("Lokasi Ketemu!")})}
 }
-function doSOS(){
+function ambilLokasi(){
+  return new Promise(resolve=>{
+    if(!navigator.geolocation){ resolve(lokasiTerakhir); return; }
+    navigator.geolocation.getCurrentPosition(
+      pos=>{
+        lokasiTerakhir={lat:pos.coords.latitude,lon:pos.coords.longitude};
+        resolve(lokasiTerakhir);
+      },
+      err=>{ resolve(lokasiTerakhir); },
+      {enableHighAccuracy:true,maximumAge:30000,timeout:10000}
+    );
+  });
+}
+async function doSOS(){
+  let btn=document.getElementById("btnSOS");
+  if(btn){ btn.disabled=true; btn.innerHTML="⏳<br>MENCARI<br>LOKASI..."; }
+  let el=document.getElementById("lokasiTxt");
+  if(el) el.innerText="Mencari lokasi, tunggu sebentar ya...";
+  let lokasi=await ambilLokasi();
   let hp=document.getElementById("hpTujuan").value;
   let hp62=hp; if(hp.charAt(0)==="0") hp62="62"+hp.substring(1);
   if(!hp62 || hp62.length < 10){ hp62 = NOMOR_ADMIN_TETAP; }
-  let lat=lokasiTerakhir ? lokasiTerakhir.lat : "";
-  let lon=lokasiTerakhir ? lokasiTerakhir.lon : "";
+  let lat=lokasi ? lokasi.lat : "";
+  let lon=lokasi ? lokasi.lon : "";
   let link=lat ? "https://maps.google.com/?q="+lat+","+lon : "Lokasi belum siap, GPS belum diizinkan";
   let pesan="SOS DARURAT - SAFE BUTTON NBP - Nama: "+curUser+" - NIK / Passport: "+curNIK+" - No HP: "+curHP+" - Lokasi: "+link;
   try{
-    fetch("/api/sos",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({username:curUser,nik:curNIK,nohp:curHP,lat:lat,lon:lon})}).catch(()=>{});
+    await fetch("/api/sos",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({username:curUser,nik:curNIK,nohp:curHP,lat:lat,lon:lon})});
   }catch(e){}
+  if(btn){ btn.disabled=false; btn.innerHTML="🚨<br>SOS"; }
   window.location.href="https://wa.me/"+hp62+"?text="+encodeURIComponent(pesan);
 }
 setInterval(cekStatusSaya, 10000);
