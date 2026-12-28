@@ -94,7 +94,7 @@ th{background:#1b5e20;color:#fff}
 </select>
 <label>No HP Kamu</label>
 <div class="hp-row">
-<input id="regHP" placeholder="Contoh +628123456789">
+<input id="regHP" type="tel" placeholder="Contoh 08123456789">
 </div>
 <label>Aplikasi Chat Kamu (WeChat / Instagram / dll)</label>
 <select id="regChatApp">
@@ -240,11 +240,25 @@ klik++;
 if(klik>=5){showPage("admin");alert("Mode Admin Terbuka!");klik=0;}
 setTimeout(()=>{klik=0},2000);
 }
+function normalHP(raw, negara){
+  let s=(raw||"").trim().replace(/[\s\-\.\(\)]/g,"");
+  let kode={"Indonesia":"62","Singapura":"65","Malaysia":"60","Australia":"61","Amerika":"1"}[negara]||"";
+  let d=s.startsWith("+")?s.slice(1).replace(/\D/g,""):s.replace(/\D/g,"");
+  if(d.startsWith("680")) d="62"+d.slice(3);
+  if(kode && d.startsWith(kode+"0")) d=kode+d.slice(kode.length+1);
+  else if(s.startsWith("0") && kode) d=kode+d.slice(1);
+  else if(!s.startsWith("+") && kode && !d.startsWith(kode)) d=kode+d;
+  return "+"+d;
+}
+function waNumber(nohp){
+  return normalHP(nohp,"Indonesia").replace("+","");
+}
 async function doRegister(){
 let u=document.getElementById("regUser").value, p=document.getElementById("regPass").value;
 let hpRaw=document.getElementById("regHP").value.trim();
-let h = hpRaw;
-if(!h.startsWith("+")){document.getElementById("pesanReg").innerText="No HP harus pakai kode negara, contoh +62812...";return;}
+let negaraAwal=document.getElementById("regNegara").value;
+let h=normalHP(hpRaw,negaraAwal);
+if(h.length<10){document.getElementById("pesanReg").innerText="No HP-nya kurang lengkap ya!";return;}
 let tipe=document.getElementById("regIdType").value;
 let idVal=document.getElementById("regId").value.trim();
 let n = tipe==="nik" ? idVal : "";
@@ -254,7 +268,7 @@ let chatApp=document.getElementById("regChatApp") ? document.getElementById("reg
 let chatId=document.getElementById("regChatId") ? document.getElementById("regChatId").value.trim() : "";
 if(!u||!p||!hpRaw){document.getElementById("pesanReg").innerText="Isi Username, Password, No HP ya!";return;}
 if(!idVal){document.getElementById("pesanReg").innerText="Isi NIK atau Passport ya!";return;}
-if(chatApp==="WhatsApp" && !chatId){ chatId = h; }
+if(chatApp==="WhatsApp"){ chatId = chatId ? normalHP(chatId,negara) : h; }
 let r=await fetch("/api/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:u,password:p,nohp:h,nik:n,passport:pas,negara:negara,chat_app:chatApp,chat_id:chatId})});
 let j=await r.json();
 document.getElementById("pesanReg").innerText=j.msg;
@@ -309,7 +323,7 @@ function warnaStatus(s){
 }
 async function loadMember(){
 let r=await fetch('/api/users'); let d=await r.json(); let h="";
-d.forEach(m=>{h+=`<div style="background:#fff;padding:10px;border:1px solid #ddd;border-radius:10px;margin-bottom:8px"><b>${m.username}</b><br>No HP: ${m.nohp}<br>Chat: ${m.chat_app||"-"} : ${m.chat_id||"-"}<br><a href="https://wa.me/${m.nohp}" target="_blank">💬 CHAT WA</a></div>`});
+d.forEach(m=>{h+=`<div style="background:#fff;padding:10px;border:1px solid #ddd;border-radius:10px;margin-bottom:8px"><b>${m.username}</b><br>No HP: ${m.nohp}<br>Chat: ${m.chat_app||"-"} : ${m.chat_id||"-"}<br><a href="https://wa.me/${waNumber(m.nohp)}" target="_blank">💬 CHAT WA</a></div>`});
 document.getElementById('memberList').innerHTML=h||"Belum ada member";
 }
 async function loadSOS(){
