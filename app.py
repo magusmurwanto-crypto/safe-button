@@ -101,7 +101,7 @@ def login():
         r = supabase.table("users").select("*").eq("username", u).eq("password", p).execute()
         if r.data:
             row = r.data[0]
-            return jsonify({"ok":True, "username":row["username"], "nohp":row.get("nohp"), "nik":row.get("nik"), "passport":row.get("passport")})
+            return jsonify({"ok":True, "username":row["username"], "nohp":row.get("nohp"), "nik":row.get("nik"), "passport":row.get("passport"), "negara":row.get("negara"), "chat_app":row.get("chat_app"), "chat_id":row.get("chat_id")})
     except Exception as e:
         print("Supabase login gagal:", e)
         return jsonify({"ok":False, "msg":"Gagal cek Supabase: "+str(e)})
@@ -122,6 +122,7 @@ def hapus_user(username):
     if not supabase: return db_error()
     try:
         supabase.table("users").delete().eq("username", username).execute()
+        supabase.table("sos_log").delete().eq("username", username).execute()
         return jsonify({"ok":True, "msg":f"Member {username} dihapus!"})
     except Exception as e:
         return jsonify({"ok":False, "msg":"Gagal hapus: "+str(e)})
@@ -156,6 +157,15 @@ def sos_update():
         return jsonify({"ok":True})
     except Exception as e:
         return jsonify({"ok":False, "msg":str(e)})
+
+@app.route("/api/sos/<int:sos_id>", methods=["DELETE"])
+def hapus_sos(sos_id):
+    if not supabase: return db_error()
+    try:
+        supabase.table("sos_log").delete().eq("id", sos_id).execute()
+        return jsonify({"ok":True, "msg":"Laporan SOS dihapus!"})
+    except Exception as e:
+        return jsonify({"ok":False, "msg":"Gagal hapus laporan: "+str(e)})
 
 @app.route("/api/sos/status/<username>")
 def sos_status(username):
