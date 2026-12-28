@@ -47,7 +47,7 @@ th{background:#1b5e20;color:#fff}
 .status-otw{background:#e3f2fd!important;border:2px solid #1565c0!important}
 .status-selesai{background:#e8f5e9!important;border:2px solid #2e7d32!important}
 .badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800;color:#fff}
-.badge-merah{background:#d32f2f}.badge-kuning{background:#ffca28;color:#000}.badge-biru{background:#1565c0}.badge-hijau{background:#2e7d32}
+.badge-merah{background:#d32f2f}.badge-kuning{background:#ffca28;color:#000}.badge-biru{background:#1565c0}.badge-hijau{background:#2e7d32}.badge-abu{background:#9e9e9e}
 @media (max-width:600px), (orientation:portrait){
 .kotak{padding:16px}
 .logo-img{max-width:280px;max-height:300px}
@@ -99,10 +99,11 @@ th{background:#1b5e20;color:#fff}
 <label>Aplikasi Chat Kamu (WeChat / Instagram / dll)</label>
 <select id="regChatApp">
 <option value="WhatsApp">WhatsApp</option>
-<option value="WeChat">WeChat</option>
 <option value="Instagram">Instagram</option>
-<option value="LINE">LINE</option>
+<option value="Facebook">Facebook</option>
 <option value="Telegram">Telegram</option>
+<option value="WeChat">WeChat</option>
+<option value="LINE">LINE</option>
 <option value="KakaoTalk">KakaoTalk</option>
 <option value="Messenger">Messenger</option>
 </select>
@@ -181,6 +182,29 @@ Lokasi: <span id="lokasiTxt">Belum dikirim</span><br><br>
 let curUser="",curNIK="",curHP="",klik=0;
 const NOMOR_ADMIN_TETAP="6282322025693";
 let lokasiTerakhir=null,pantauId=null;
+function sudahSelesai(s){ return s=='SELESAI' || s=='SAYA SUDAH AMAN' || s=='KORBAN DIAMANKAN'; }
+function formatWaktu(w){
+  if(!w) return "-";
+  let s=String(w);
+  if(!/[zZ]$/.test(s) && !/[+-]\d\d:?\d\d$/.test(s)) s=s+"Z";
+  let d=new Date(s);
+  if(isNaN(d)) return w;
+  return d.toLocaleString("id-ID",{timeZone:"Asia/Jakarta",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}).replace(/\./g,".")+" WIB";
+}
+function chatIdBener(m){
+  let id=(m.chat_id||"").trim();
+  if((m.chat_app||"WhatsApp")==="WhatsApp" && id.replace(/\D/g,"").length<10) return m.nohp||id;
+  return id;
+}
+function linkChat(m){
+  let app=m.chat_app||"WhatsApp";
+  let id=chatIdBener(m).replace(/^@/,"");
+  if(app==="Instagram") return {url:"https://instagram.com/"+id,label:"📷 CHAT INSTAGRAM"};
+  if(app==="Telegram") return {url:"https://t.me/"+id,label:"✈️ CHAT TELEGRAM"};
+  if(app==="Facebook") return {url:"https://facebook.com/"+id,label:"📘 BUKA FACEBOOK"};
+  if(app==="Messenger") return {url:"https://m.me/"+id,label:"💬 CHAT MESSENGER"};
+  return {url:"https://wa.me/"+waNumber(chatIdBener(m)),label:"💬 CHAT WA"};
+}
 function mulaiPantauLokasi(){
   if(!navigator.geolocation || pantauId!==null) return;
   pantauId=navigator.geolocation.watchPosition(
@@ -268,7 +292,7 @@ let chatApp=document.getElementById("regChatApp") ? document.getElementById("reg
 let chatId=document.getElementById("regChatId") ? document.getElementById("regChatId").value.trim() : "";
 if(!u||!p||!hpRaw){document.getElementById("pesanReg").innerText="Isi Username, Password, No HP ya!";return;}
 if(!idVal){document.getElementById("pesanReg").innerText="Isi NIK atau Passport ya!";return;}
-if(chatApp==="WhatsApp"){ chatId = chatId ? normalHP(chatId,negara) : h; }
+if(chatApp==="WhatsApp"){ chatId = chatId.replace(/\D/g,"").length>=9 ? normalHP(chatId,negara) : h; }
 let r=await fetch("/api/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:u,password:p,nohp:h,nik:n,passport:pas,negara:negara,chat_app:chatApp,chat_id:chatId})});
 let j=await r.json();
 document.getElementById("pesanReg").innerText=j.msg;
@@ -297,11 +321,6 @@ function doLogout(){
 }
 async function doAdmin(){
 if(document.getElementById("adminPass").value!=="admin123"){alert("Password Admin salah!");return;}
-let r=await fetch("/api/users");
-let data=await r.json();
-let html="<table><tr><th>Username</th><th>No HP</th><th>NIK / Passport</th><th>Negara</th><th>Chat App</th><th>Aksi</th></tr>";
-data.forEach(x=>{let idTxt = x.nik ? x.nik : (x.passport ? x.passport : "-"); html+="<tr><td>"+x.username+"</td><td>"+x.nohp+"</td><td>"+idTxt+"</td><td>"+(x.negara||"-")+"</td><td>"+(x.chat_app||"-")+" : "+(x.chat_id||"-")+"</td><td><button class='btn-hapus' onclick=\"hapusMember('"+x.username+"')\">HAPUS</button></td></tr>"});
-html+="</table><p>Total: "+data.length+" member</p>";
 document.getElementById("listUser").innerHTML="";
 document.getElementById("adminBox").classList.remove("sembunyi");
 showMenu('sos');
@@ -315,26 +334,38 @@ if(nama=='hapus') loadHapus();
 if(nama=='peta') loadPeta();
 }
 function warnaStatus(s){
-  if(s=='SELESAI' || s=='SAYA SUDAH AMAN') return {bg:'#e8f5e9',border:'#2e7d32',badge:'badge-hijau',label:'✅ SUDAH SELESAI / DITANGANI'};
+  if(sudahSelesai(s)) return {bg:'#e8f5e9',border:'#2e7d32',badge:'badge-hijau',label:'✅ SUDAH SELESAI / DITANGANI'};
   if(s=='TIM OTW') return {bg:'#e3f2fd',border:'#1565c0',badge:'badge-biru',label:'🔵 TIM OTW'};
   if(s=='DIPROSES') return {bg:'#fff8e1',border:'#ffca28',badge:'badge-kuning',label:'🟡 SEDANG DIPROSES'};
-  if(s=='KORBAN DIAMANKAN') return {bg:'#e8f5e9',border:'#2e7d32',badge:'badge-hijau',label:'✅ KORBAN DIAMANKAN'};
   return {bg:'#ffebee',border:'#d32f2f',badge:'badge-merah',label:'🔴 BELUM DITANGANI'};
 }
 async function loadMember(){
-let r=await fetch('/api/users'); let d=await r.json(); let h="";
-d.forEach(m=>{h+=`<div style="background:#fff;padding:10px;border:1px solid #ddd;border-radius:10px;margin-bottom:8px"><b>${m.username}</b><br>No HP: ${m.nohp}<br>Chat: ${m.chat_app||"-"} : ${m.chat_id||"-"}<br><a href="https://wa.me/${waNumber(m.nohp)}" target="_blank">💬 CHAT WA</a></div>`});
+let r=await fetch('/api/users'); let d=await r.json();
+let sos=[];
+try{ let r2=await fetch('/api/sos/list'); sos=await r2.json(); }catch(e){}
+let statusTerakhir={};
+sos.forEach(s=>{ if(!(s.username in statusTerakhir)) statusTerakhir[s.username]=s.status; });
+let h="";
+d.forEach(m=>{
+  let st=statusTerakhir[m.username];
+  let tanda,bg,border;
+  if(!st){ tanda='<span class="badge badge-abu">⚪ Belum pernah SOS</span>'; bg='#fff'; border='#ddd'; }
+  else if(sudahSelesai(st)){ tanda='<span class="badge badge-hijau">✅ SUDAH SELESAI</span>'; bg='#e8f5e9'; border='#2e7d32'; }
+  else { tanda='<span class="badge badge-merah">🔴 SOS BELUM SELESAI: '+st+'</span>'; bg='#ffebee'; border='#d32f2f'; }
+  let link=linkChat(m);
+  h+=`<div style="background:${bg};padding:10px;border:2px solid ${border};border-radius:10px;margin-bottom:8px"><b>${m.username}</b> ${tanda}<br>No HP: ${m.nohp}<br>Chat: ${m.chat_app||"-"} : ${chatIdBener(m)}<br><a href="${link.url}" target="_blank">${link.label}</a></div>`;
+});
 document.getElementById('memberList').innerHTML=h||"Belum ada member";
 }
 async function loadSOS(){
 let r=await fetch('/api/sos/list'); let d=await r.json();
-d.sort((a,b)=>{ let skor=(x)=> (x.status=='SELESAI'||x.status=='SAYA SUDAH AMAN') ? 2 : 0; return skor(a)-skor(b); });
-let belum = d.filter(s=> s.status!='SELESAI' && s.status!='SAYA SUDAH AMAN').length;
+d.sort((a,b)=>{ let skor=(x)=> sudahSelesai(x.status) ? 2 : 0; return skor(a)-skor(b); });
+let belum = d.filter(s=> !sudahSelesai(s.status)).length;
 let sudah = d.length - belum;
 let h=`<div style="background:#fff;padding:10px;border-radius:10px;border:1px solid #ddd;margin-bottom:10px;text-align:center;"><b>🔴 Belum Ditangani: ${belum} &nbsp; | &nbsp; ✅ Sudah Selesai: ${sudah}</b></div>`;
 d.forEach(s=>{
   let w=warnaStatus(s.status);
-  h+=`<div style="background:${w.bg};padding:12px;border:2px solid ${w.border};border-radius:10px;margin-bottom:10px"><b>${s.username}</b> - ${s.nohp} &nbsp; <span class="badge ${w.badge}">${w.label}</span><br>Waktu: ${s.waktu}<br>Status: <select onchange="updateStatus(${s.id}, this.value)" style="padding:6px"><option ${s.status=='DITERIMA'?'selected':''}>DITERIMA</option><option ${s.status=='DIPROSES'?'selected':''}>DIPROSES</option><option ${s.status=='TIM OTW'?'selected':''}>TIM OTW</option><option ${s.status=='KORBAN DIAMANKAN'?'selected':''}>KORBAN DIAMANKAN</option><option ${s.status=='SAYA SUDAH AMAN'?'selected':''}>SAYA SUDAH AMAN</option><option ${s.status=='SELESAI'?'selected':''}>SELESAI</option></select><br><a href="https://www.google.com/maps?q=${s.lat},${s.lon}" target="_blank">📍 LIHAT PETA</a></div>`});
+  h+=`<div style="background:${w.bg};padding:12px;border:2px solid ${w.border};border-radius:10px;margin-bottom:10px"><b>${s.username}</b> - ${s.nohp} &nbsp; <span class="badge ${w.badge}">${w.label}</span><br>Waktu: ${formatWaktu(s.waktu)}<br>Status: <select onchange="updateStatus(${s.id}, this.value)" style="padding:6px"><option ${s.status=='DITERIMA'?'selected':''}>DITERIMA</option><option ${s.status=='DIPROSES'?'selected':''}>DIPROSES</option><option ${s.status=='TIM OTW'?'selected':''}>TIM OTW</option><option ${s.status=='KORBAN DIAMANKAN'?'selected':''}>KORBAN DIAMANKAN</option><option ${s.status=='SAYA SUDAH AMAN'?'selected':''}>SAYA SUDAH AMAN</option><option ${s.status=='SELESAI'?'selected':''}>SELESAI</option></select><br><a href="https://www.google.com/maps?q=${s.lat},${s.lon}" target="_blank">📍 LIHAT PETA</a></div>`});
 document.getElementById('sosList').innerHTML=h||"Belum ada SOS";
 }
 async function loadHapus(){
@@ -370,7 +401,7 @@ if(d.status=='SAYA SUDAH AMAN'){ t="Kamu sudah lapor AMAN! Admin sudah tau kamu 
 if(d.status=='SELESAI'){ t="Kasus kamu sudah SELESAI! Kamu sudah aman!"; warna="#2e7d32"; box.className="korban-box status-selesai"; }
 document.getElementById('myStatus').style.color=warna;
 document.getElementById('myStatusText').innerText=t;
-if(selesaiBox){ selesaiBox.style.display = (d.status=='SELESAI' || d.status=='SAYA SUDAH AMAN' || d.status=='KORBAN DIAMANKAN') ? 'block' : 'none'; }
+if(selesaiBox){ selesaiBox.style.display = sudahSelesai(d.status) ? 'block' : 'none'; }
 }
 }catch(e){}
 }
