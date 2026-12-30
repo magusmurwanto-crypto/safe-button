@@ -9,10 +9,10 @@ body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif}
 header{padding:14px;font-size:22px;font-weight:bold;color:#29a7ff;border-bottom:1px solid #222;position:sticky;top:0;background:#000}
 header span{color:#ff7a00}
 .story{display:flex;gap:14px;padding:14px;overflow-x:auto}
-.story div{text-align:center;font-size:12px}
+.story div{text-align:center;font-size:12px;cursor:pointer}
 .ring{width:62px;height:62px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#00e5c7,#7CFC00,#ff00c8,#ff2a00,#ff8a00);margin-bottom:5px}
 .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#111}
-.post{border-top:1px solid #222;padding-bottom:16px}
+.post{border-top:1px solid #222;padding-bottom:70px}
 .nama{padding:12px;font-weight:bold}
 .foto{height:340px;background:linear-gradient(135deg,#001a33,#0077ff,#ff5e00);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;text-align:center;padding:20px}
 .aksi{padding:12px;font-size:24px}
@@ -20,16 +20,23 @@ header span{color:#ff7a00}
 .caption{padding:0 12px}
 input{width:88%;margin:10px 12px;padding:10px;border-radius:20px;border:1px solid #333;background:#111;color:#fff}
 nav{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:1px solid #222;display:flex;justify-content:space-around;padding:14px;font-size:24px}
+#layarStory{display:none;position:fixed;inset:0;background:#000;z-index:99;text-align:center;padding-top:60px}
+#layarStory img{width:88%;max-width:420px;border-radius:16px}
+#layarStory button{position:absolute;top:16px;right:16px;background:none;border:0;color:#fff;font-size:30px}
 </style>
 </head>
 <body>
 <header>NUSABAYA <span>NBP</span></header>
 
 <div class="story">
-  <div><div class="ring"><img src="Logo.jpg"></div>NBP</div>
-  <div><div class="ring"><img src="Logo.jpg"></div>Ayah</div>
-  <div><div class="ring"><img src="Logo.jpg"></div>Komunitas</div>
-  <div><div class="ring"><img src="Logo.jpg"></div>Safety</div>
+  <div onclick="bukaStory('NBP')"><div class="ring"><img src="logo.jpg"></div>NBP</div>
+  <div onclick="bukaStory('Komunitas')"><div class="ring"><img src="logo.jpg"></div>Komunitas</div>
+</div>
+
+<div id="layarStory">
+  <button onclick="tutupStory()">✕</button>
+  <h3 id="namaStory"></h3>
+  <img src="logo.jpg">
 </div>
 
 <div class="post">
@@ -47,6 +54,8 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:1px solid 
 let n=0;
 function like(b){n++;b.textContent='❤️';document.getElementById('jumlah').textContent=n+' suka'}
 function komen(e,i){if(e.key==='Enter'&&i.value){document.getElementById('komentar').innerHTML+='<br><b>Ayah</b> '+i.value;i.value=''}}
+function bukaStory(nama){document.getElementById('namaStory').textContent=nama;document.getElementById('layarStory').style.display='block'}
+function tutupStory(){document.getElementById('layarStory').style.display='none'}
 </script>
 </body>
 </html>
